@@ -97,6 +97,7 @@ func _tremer(angulo: float) -> void:
 func _investigar() -> void:
 	_cooldown = true
 	_tremer(0.16)
+	get_tree().call_group("sfx", "tocar_isca")
 	particulas.restart()
 	particulas.emitting = true
 	_mostrar_balao()

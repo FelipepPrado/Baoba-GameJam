@@ -20,6 +20,7 @@
 [ext_resource type="Script" path="res://scenes/vila/camada_paralaxe.gd" id="paralaxe"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/montanhas.png" id="montanhas"]
 [ext_resource type="Script" path="res://scenes/vila/atmosfera.gd" id="atmosfera"]
+[ext_resource type="Script" path="res://scenes/vila/efeitos_sonoros.gd" id="sfx"]
 [ext_resource type="PackedScene" path="res://scenes/isca/isca.tscn" id="isca"]
 
 [node name="Vila" type="Node2D"]
@@ -91,6 +92,9 @@ position = Vector2(128, 275)
 
 [node name="Atmosfera" type="Node2D" parent="."]
 script = ExtResource("atmosfera")
+
+[node name="EfeitosSonoros" type="Node" parent="."]
+script = ExtResource("sfx")
 
 [node name="Isca_oeste_moita" parent="." instance=ExtResource("isca")]
 position = Vector2(90, 274)

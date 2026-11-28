@@ -6,17 +6,58 @@ extends CharacterBody2D
 @export var espiar_baixo := 32.0
 var conversando := false
 var _zoom: Tween
+var _tempo := 0.0
+var _tempo_passo := 0.0
+var _estava_andando := false
+var _carregando: Sprite2D
+var _poeira: CPUParticles2D
 var aproximacao := 1.0:
 	set(valor):
 		aproximacao = valor
 		_enquadrar()
 @onready var camera: Camera2D = $Camera2D
+@onready var visual: Sprite2D = $Visual
 
 func _ready() -> void:
+	_carregando = Sprite2D.new()
+	_carregando.name = "Carregando"
+	_carregando.visible = false
+	_carregando.scale = Vector2(0.85, 0.85)
+	_carregando.z_index = 2
+	add_child(_carregando)
+
+	_poeira = CPUParticles2D.new()
+	_poeira.name = "PoeiraPassos"
+	_poeira.position = Vector2(0.0, 0.0)
+	_poeira.emitting = false
+	_poeira.amount = 4
+	_poeira.lifetime = 0.32
+	_poeira.one_shot = true
+	_poeira.explosiveness = 0.85
+	_poeira.direction = Vector2(0.0, -1.0)
+	_poeira.spread = 55.0
+	_poeira.gravity = Vector2(0.0, 45.0)
+	_poeira.initial_velocity_min = 8.0
+	_poeira.initial_velocity_max = 18.0
+	_poeira.scale_amount_min = 1.2
+	_poeira.scale_amount_max = 2.2
+	_poeira.color = Color(0.88, 0.84, 0.72, 0.55)
+	add_child(_poeira)
+
 	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void: _conversa(true))
 	Events.conversa_terminada.connect(func() -> void: _conversa(false))
+	Events.objeto_encontrado.connect(_atualizar_carregando)
+	Events.construcao_iniciada.connect(func(_p: ProblemaData, _o: OpcaoData) -> void: _atualizar_carregando())
 	get_viewport().size_changed.connect(_enquadrar)
 	_enquadrar()
+	_atualizar_carregando()
+
+func _atualizar_carregando() -> void:
+	if GameState.etapa == GameState.Etapa.RETORNANDO and GameState.escolhida:
+		_carregando.texture = GameState.escolhida.textura
+		_carregando.visible = true
+	else:
+		_carregando.visible = false
 
 func _enquadrar() -> void:
 	var tela := get_viewport_rect().size
@@ -28,11 +69,36 @@ func _enquadrar() -> void:
 	camera.zoom = Vector2.ONE * pixels / escala_tela * aproximacao
 
 func _physics_process(delta: float) -> void:
+	_tempo += delta
 	velocity.x = 0.0 if conversando else Input.get_axis("ui_left", "ui_right") * velocidade
 	move_and_slide()
 	position.x = clampf(position.x, 16, 1424)
-	if velocity.x != 0:
-		$Visual.flip_h = velocity.x < 0
+	var andando := velocity.x != 0.0
+	if andando:
+		visual.flip_h = velocity.x < 0.0
+		var fase_andar := _tempo * 14.0
+		visual.position.y = lerpf(visual.position.y, -16.0 - absf(sin(fase_andar)) * 2.2, minf(1.0, delta * 18.0))
+		visual.rotation = lerpf(visual.rotation, sin(fase_andar) * 0.045, minf(1.0, delta * 16.0))
+		visual.scale = visual.scale.lerp(Vector2(1.03, 0.97) if sin(fase_andar) > 0.0 else Vector2(0.98, 1.02), minf(1.0, delta * 14.0))
+		_tempo_passo += delta
+		if _tempo_passo >= 0.28:
+			_tempo_passo = 0.0
+			_poeira.direction = Vector2(0.7 if velocity.x < 0.0 else -0.7, -0.7)
+			_poeira.restart()
+			_poeira.emitting = true
+			get_tree().call_group("sfx", "tocar_passo")
+	else:
+		if _estava_andando:
+			visual.scale = Vector2(1.08, 0.92)
+		var resp := sin(_tempo * 2.6)
+		visual.position.y = lerpf(visual.position.y, -16.0, minf(1.0, delta * 14.0))
+		visual.rotation = lerpf(visual.rotation, 0.0, minf(1.0, delta * 14.0))
+		visual.scale = visual.scale.lerp(Vector2(1.0 - resp * 0.012, 1.0 + resp * 0.018), minf(1.0, delta * 10.0))
+		_tempo_passo = 0.22
+	_estava_andando = andando
+	if _carregando.visible:
+		var lado := 11.0 if visual.flip_h else -11.0
+		_carregando.position = Vector2(lado, -24.0 + sin(_tempo * 4.5) * 2.0)
 	if not conversando:
 		var direcao_y := Input.get_axis("ui_up", "ui_down")
 		var deslocamento := -espiar_cima if direcao_y < 0.0 else (espiar_baixo if direcao_y > 0.0 else 0.0)
