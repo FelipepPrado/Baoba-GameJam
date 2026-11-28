@@ -10,7 +10,7 @@ func _ready() -> void:
 	var continuar := GameState.tem_progresso()
 	%Jogar.text = "Continuar" if continuar else "Jogar"
 	%Jogar.pressed.connect(_jogar.bind(continuar))
-	%Creditos.pressed.connect(func() -> void: get_tree().change_scene_to_file(CREDITOS))
+	%Creditos.pressed.connect(func() -> void: Transicao.ir_para(get_tree(), CREDITOS))
 	if continuar:
 		var feitos := GameState.resolvidos_salvos()
 		%Progresso.text = "%d de 3 problemas resolvidos" % feitos if feitos else "partida em andamento"
@@ -19,8 +19,8 @@ func _ready() -> void:
 
 func _jogar(continuar: bool) -> void:
 	if continuar and GameState.carregar():
-		get_tree().change_scene_to_file(VILA)
+		Transicao.ir_para(get_tree(), VILA)
 		return
 	GameState.reiniciar()
 	GameState.limpar_progresso()
-	get_tree().change_scene_to_file(INTRO)
+	Transicao.ir_para(get_tree(), INTRO)

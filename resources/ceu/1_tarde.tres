@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FaseDoCeu" format=3]
+
+[ext_resource type="Script" path="res://resources/fase_do_ceu.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Tarde"
+cor_ceu = Color(1, 0.95, 0.84, 1)
+cor_distante = Color(0.98, 0.95, 0.88, 1)
+cor_arvore = Color(1, 0.97, 0.9, 1)
+cor_mundo = Color(1, 0.98, 0.93, 1)

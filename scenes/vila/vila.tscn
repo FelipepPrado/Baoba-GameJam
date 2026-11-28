@@ -21,6 +21,12 @@
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/montanhas.png" id="montanhas"]
 [ext_resource type="Script" path="res://scenes/vila/atmosfera.gd" id="atmosfera"]
 [ext_resource type="PackedScene" path="res://scenes/isca/isca.tscn" id="isca"]
+[ext_resource type="Script" path="res://scenes/vila/ciclo_do_ceu.gd" id="ciclo"]
+[ext_resource type="Script" path="res://resources/fase_do_ceu.gd" id="fase_do_ceu"]
+[ext_resource type="Resource" path="res://resources/ceu/0_manha.tres" id="ceu0"]
+[ext_resource type="Resource" path="res://resources/ceu/1_tarde.tres" id="ceu1"]
+[ext_resource type="Resource" path="res://resources/ceu/2_por_do_sol.tres" id="ceu2"]
+[ext_resource type="Resource" path="res://resources/ceu/3_anoitecer.tres" id="ceu3"]
 
 [node name="Vila" type="Node2D"]
 script = ExtResource("s")
@@ -116,5 +122,13 @@ tipo = 1
 [node name="Isca_leste_moita" parent="." instance=ExtResource("isca")]
 position = Vector2(1365, 274)
 tipo = 0
+
+[node name="CicloDoCeu" type="Node" parent="." node_paths=PackedStringArray("ceu", "distante", "arvore", "mundo")]
+script = ExtResource("ciclo")
+fases = Array[ExtResource("fase_do_ceu")]([ExtResource("ceu0"), ExtResource("ceu1"), ExtResource("ceu2"), ExtResource("ceu3")])
+ceu = NodePath("../Fundo")
+distante = NodePath("../Montanhas")
+arvore = NodePath("../GrandeArvore")
+mundo = NodePath("../PrimeiroPlano")
 
 [node name="UI" parent="." instance=ExtResource("ui")]

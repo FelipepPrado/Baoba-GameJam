@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" path="res://scenes/npc/npc.gd" id="s"]
 
+[ext_resource type="Script" path="res://scenes/personagem/animacao_personagem.gd" id="anim"]
+
 [node name="NPC" type="Area2D"]
 script = ExtResource("s")
 
 [node name="Visual" type="Sprite2D" parent="."]
 position = Vector2(0, -16)
+script = ExtResource("anim")
 
 [node name="Nome" type="Label" parent="."]
 texture_filter = 2

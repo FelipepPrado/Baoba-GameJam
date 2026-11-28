@@ -9,6 +9,7 @@ enum TipoDica { POSICAO, FORMATO, REFERENCIA }
 func _ready() -> void:
 	$Visual.texture = retrato
 	$Nome.text = problema.morador
+	Events.conversa_iniciada.connect(func(p: ProblemaData) -> void: if p == problema: $Visual.pular())
 
 func dica(opcao: OpcaoData) -> String:
 	match tipo_dica:

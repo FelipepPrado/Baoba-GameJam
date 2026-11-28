@@ -18,4 +18,4 @@ func _ready() -> void:
 	%Reiniciar.text = "Voltar ao início"
 	%Reiniciar.show()
 	%Reiniciar.grab_focus()
-	%Reiniciar.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/menu/menu.tscn"))
+	%Reiniciar.pressed.connect(func() -> void: Transicao.ir_para(get_tree(), "res://scenes/menu/menu.tscn"))

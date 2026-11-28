@@ -33,6 +33,7 @@ func _physics_process(delta: float) -> void:
 	position.x = clampf(position.x, 16, 1424)
 	if velocity.x != 0:
 		$Visual.flip_h = velocity.x < 0
+	$Visual.andando = velocity.x != 0
 	if not conversando:
 		var direcao_y := _eixo("ui_up", "ui_down", KEY_W, KEY_S)
 		var deslocamento := -espiar_cima if direcao_y < 0.0 else (espiar_baixo if direcao_y > 0.0 else 0.0)
