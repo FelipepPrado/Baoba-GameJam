@@ -13,11 +13,18 @@ const TAXA := 44100
 @export var som_escolha: AudioStream
 @export var som_recolher: AudioStream
 @export var som_construcao: AudioStream
+@export var som_blueprint: AudioStream
+@export var som_foco: AudioStream
+@export var som_ambiente: AudioStream
 
 var _sons: Dictionary[String, AudioStream] = {}
 var _canais: Array[AudioStreamPlayer] = []
 var _proximo_canal := 0
 var _passo_alternar := false
+var _ambiente_vento: AudioStreamPlayer
+var _ambiente_tech: AudioStreamPlayer
+var _timer_passaro := 5.0
+var _tween_ambiente: Tween
 
 func _ready() -> void:
 	add_to_group("sfx")
@@ -34,12 +41,50 @@ func _ready() -> void:
 	_sons["escolha"] = som_escolha if som_escolha else _gerar_kalimba_sobreposta([392.0, 587.33, 783.99], 0.045, 0.42, 0.22)
 	_sons["recolher"] = som_recolher if som_recolher else _gerar_kalimba_sobreposta([587.33, 739.99, 880.0, 1174.66], 0.055, 0.55, 0.24)
 	_sons["construcao"] = som_construcao if som_construcao else _gerar_kalimba_sobreposta([293.66, 440.0, 554.37, 659.25, 880.0], 0.04, 0.85, 0.22)
+	_sons["blueprint"] = som_blueprint if som_blueprint else _gerar_folha_blueprint()
+	_sons["foco"] = som_foco if som_foco else _gerar_pop_madeira(520.0, 640.0, 0.032, 0.14)
+	_sons["passaro"] = _gerar_passaro()
+
+	_ambiente_vento = AudioStreamPlayer.new()
+	_ambiente_vento.stream = som_ambiente if som_ambiente else _gerar_brisa_loop()
+	_ambiente_vento.volume_db = -24.0
+	add_child(_ambiente_vento)
+	_ambiente_vento.play()
+
+	_ambiente_tech = AudioStreamPlayer.new()
+	_ambiente_tech.stream = _gerar_zumbido_tech_loop()
+	_ambiente_tech.volume_db = -60.0
+	add_child(_ambiente_tech)
+	_ambiente_tech.play()
 
 	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void: _tocar("conversa", randf_range(0.96, 1.05), -6.0))
 	Events.dica_pedida.connect(func(_t: String) -> void: _tocar("dica", randf_range(0.98, 1.03), -6.0))
 	Events.opcao_escolhida.connect(func(_p: ProblemaData, _o: OpcaoData) -> void: _tocar("escolha", 1.0, -5.0))
 	Events.objeto_encontrado.connect(func() -> void: _tocar("recolher", 1.0, -4.0))
 	Events.construcao_concluida.connect(func(_p: ProblemaData) -> void: _tocar("construcao", 1.0, -3.5))
+	Events.parametros_mudaram.connect(_atualizar_ambiente)
+	_atualizar_ambiente(true)
+
+func _process(delta: float) -> void:
+	if GameState.equilibrio <= 12:
+		_timer_passaro -= delta
+		if _timer_passaro <= 0.0:
+			_timer_passaro = randf_range(8.0, 15.0)
+			_tocar("passaro", randf_range(0.92, 1.12), -18.0)
+
+func _atualizar_ambiente(imediato := false) -> void:
+	var t_tech := clampf(float(GameState.equilibrio) / 24.0, 0.0, 1.0)
+	var db_vento := lerpf(-23.0, -30.0, t_tech)
+	var db_tech := -60.0 if t_tech <= 0.05 else lerpf(-34.0, -21.0, t_tech)
+	if imediato:
+		_ambiente_vento.volume_db = db_vento
+		_ambiente_tech.volume_db = db_tech
+		return
+	if _tween_ambiente:
+		_tween_ambiente.kill()
+	_tween_ambiente = create_tween().set_parallel(true)
+	_tween_ambiente.tween_property(_ambiente_vento, "volume_db", db_vento, 1.2)
+	_tween_ambiente.tween_property(_ambiente_tech, "volume_db", db_tech, 1.2)
 
 func tocar_passo() -> void:
 	_passo_alternar = not _passo_alternar
@@ -51,6 +96,15 @@ func tocar_isca() -> void:
 
 func tocar_vestigio() -> void:
 	_tocar("vestigio", randf_range(0.95, 1.05), -7.0)
+
+func tocar_blueprint() -> void:
+	_tocar("blueprint", randf_range(0.96, 1.04), -9.0)
+
+func tocar_foco() -> void:
+	_tocar("foco", randf_range(0.97, 1.04), -13.0)
+
+func tocar_dica() -> void:
+	_tocar("dica", randf_range(0.98, 1.04), -6.5)
 
 func _tocar(nome: String, pitch := 1.0, volume_db := -6.0) -> void:
 	var stream: AudioStream = _sons.get(nome)
@@ -157,7 +211,7 @@ func _gerar_folhagem() -> AudioStreamWAV:
 		buf[i] = lp2 * env * 0.34 + galho
 	return _empacotar_wav(buf)
 
-func _empacotar_wav(amostras: PackedFloat32Array) -> AudioStreamWAV:
+func _empacotar_wav(amostras: PackedFloat32Array, loop := false) -> AudioStreamWAV:
 	var dados := PackedByteArray()
 	dados.resize(amostras.size() * 2)
 	for i in range(amostras.size()):
@@ -169,4 +223,80 @@ func _empacotar_wav(amostras: PackedFloat32Array) -> AudioStreamWAV:
 	wav.mix_rate = TAXA
 	wav.stereo = false
 	wav.data = dados
+	if loop:
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wav.loop_begin = 0
+		wav.loop_end = amostras.size()
 	return wav
+
+## Sopro suave de papel/grade desenhando no aparelho (Blueprint).
+func _gerar_folha_blueprint() -> AudioStreamWAV:
+	var total := int(TAXA * 0.28)
+	var buf := PackedFloat32Array()
+	buf.resize(total)
+	var lp1 := 0.0
+	var lp2 := 0.0
+	var fase := 0.0
+	for i in range(total):
+		var u := float(i) / float(total)
+		lp1 = lerpf(lp1, randf_range(-1.0, 1.0), 0.16)
+		lp2 = lerpf(lp2, lp1, 0.22)
+		var env := sin(u * PI) * pow(1.0 - u, 0.7)
+		fase += TAU * lerpf(620.0, 940.0, u) / float(TAXA)
+		buf[i] = lp2 * env * 0.24 + sin(fase) * env * 0.05
+	return _empacotar_wav(buf)
+
+## Gorjeio curto e distante de pássaro na copa da Grande Árvore.
+func _gerar_passaro() -> AudioStreamWAV:
+	var total := int(TAXA * 0.26)
+	var buf := PackedFloat32Array()
+	buf.resize(total)
+	var fase := 0.0
+	for i in range(total):
+		var u := float(i) / float(total)
+		var pulso := 0.0
+		var freq := 1600.0
+		if u < 0.42:
+			var a := u / 0.42
+			pulso = sin(a * PI)
+			freq = lerpf(1550.0, 2250.0, a)
+		elif u > 0.54:
+			var b := (u - 0.54) / 0.46
+			pulso = sin(b * PI) * 0.85
+			freq = lerpf(2100.0, 1720.0, b)
+		fase += TAU * freq / float(TAXA)
+		buf[i] = sin(fase) * pulso * 0.16
+	return _empacotar_wav(buf)
+
+## Brisa contínua suave em loop (crossfade nas pontas para não estalar).
+func _gerar_brisa_loop() -> AudioStreamWAV:
+	var total := int(TAXA * 2.8)
+	var bruto := PackedFloat32Array()
+	bruto.resize(total)
+	var lp1 := 0.0
+	var lp2 := 0.0
+	var lp3 := 0.0
+	for i in range(total):
+		var u := float(i) / float(total)
+		var lfo := 0.75 + 0.25 * sin(TAU * u)
+		lp1 = lerpf(lp1, randf_range(-1.0, 1.0), 0.025)
+		lp2 = lerpf(lp2, lp1, 0.04)
+		lp3 = lerpf(lp3, lp2, 0.06)
+		bruto[i] = lp3 * lfo * 0.65
+	var fade := int(TAXA * 0.25)
+	for i in range(fade):
+		var k := float(i) / float(fade)
+		bruto[i] = lerpf(bruto[total - fade + i], bruto[i], k)
+	return _empacotar_wav(bruto, true)
+
+## Zumbido eletrônico sutil em loop quando a aldeia pende para tecnologia.
+func _gerar_zumbido_tech_loop() -> AudioStreamWAV:
+	var total := int(TAXA * 2.0)
+	var buf := PackedFloat32Array()
+	buf.resize(total)
+	for i in range(total):
+		var t := float(i) / float(TAXA)
+		var lfo := 0.85 + 0.15 * sin(TAU * 0.5 * t)
+		var onda := sin(TAU * 110.0 * t) * 0.55 + sin(TAU * 165.0 * t) * 0.25 + sin(TAU * 220.0 * t) * 0.20
+		buf[i] = onda * lfo * 0.14
+	return _empacotar_wav(buf, true)

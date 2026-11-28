@@ -23,10 +23,38 @@ func _ready() -> void:
 		GameState.equilibrio,
 		_tendencia_equilibrio(),
 	]
+	_adicionar_resumo_aldeia()
 	%Reiniciar.text = "Voltar ao início"
 	%Reiniciar.show()
 	%Reiniciar.grab_focus()
 	%Reiniciar.pressed.connect(func() -> void: Transicao.ir_para(get_tree(), "res://scenes/menu/menu.tscn"))
+
+func _adicionar_resumo_aldeia() -> void:
+	if GameState.resolvidos.is_empty():
+		return
+	var ordem := ["irrigacao", "adubo", "praga"]
+	var nomes := {"irrigacao": "Irrigação", "adubo": "Adubo", "praga": "Praga"}
+	var cores := {
+		"cultural": Color(0.96, 0.82, 0.46),
+		"equilibrada": Color(0.72, 0.96, 0.74),
+		"extremista": Color(0.46, 0.88, 1.0),
+	}
+	var caixa := VBoxContainer.new()
+	caixa.add_theme_constant_override("separation", 3)
+	for id in ordem:
+		var opcao: OpcaoData = GameState.resolvidos.get(id)
+		if not opcao:
+			continue
+		var linha := Label.new()
+		linha.text = "• %s: %s" % [nomes.get(id, id.capitalize()), opcao.descricao]
+		linha.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		linha.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		linha.add_theme_font_size_override("font_size", 13)
+		linha.add_theme_color_override("font_color", cores.get(opcao.id, Color(0.95, 0.95, 0.9)))
+		caixa.add_child(linha)
+	if caixa.get_child_count() > 0:
+		add_child(caixa)
+		move_child(caixa, %Rodape.get_index())
 
 func _tendencia_equilibrio() -> String:
 	if absi(GameState.equilibrio) <= limite_equilibrio:

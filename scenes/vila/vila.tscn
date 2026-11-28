@@ -23,6 +23,7 @@
 [ext_resource type="Script" path="res://scenes/vila/atmosfera.gd" id="atmosfera"]
 [ext_resource type="Script" path="res://scenes/vila/efeitos_sonoros.gd" id="sfx"]
 [ext_resource type="PackedScene" path="res://scenes/isca/isca.tscn" id="isca"]
+[ext_resource type="PackedScene" path="res://scenes/casa_do_avo/casa_do_avo.tscn" id="casa_avo"]
 [ext_resource type="Script" path="res://scenes/vila/ciclo_do_ceu.gd" id="ciclo"]
 [ext_resource type="Script" path="res://resources/fase_do_ceu.gd" id="fase_do_ceu"]
 [ext_resource type="Resource" path="res://resources/ceu/0_manha.tres" id="ceu0"]
@@ -115,6 +116,9 @@ tipo = 1
 [node name="Isca_centro_moita" parent="." instance=ExtResource("isca")]
 position = Vector2(560, 274)
 tipo = 0
+
+[node name="CasaDoAvo" parent="." instance=ExtResource("casa_avo")]
+position = Vector2(500, 274)
 
 [node name="Isca_centro_cesto" parent="." instance=ExtResource("isca")]
 position = Vector2(885, 272)

@@ -5,7 +5,9 @@ extends CharacterBody2D
 @export var espiar_cima := 46.0
 @export var espiar_baixo := 32.0
 var conversando := false
+var _em_obra := false
 var _zoom: Tween
+var _tween_obra: Tween
 var _tempo := 0.0
 var _tempo_passo := 0.0
 var _estava_andando := false
@@ -47,7 +49,8 @@ func _ready() -> void:
 	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void: _conversa(true))
 	Events.conversa_terminada.connect(func() -> void: _conversa(false))
 	Events.objeto_encontrado.connect(_atualizar_carregando)
-	Events.construcao_iniciada.connect(func(_p: ProblemaData, _o: OpcaoData) -> void: _atualizar_carregando())
+	Events.construcao_iniciada.connect(_focar_obra)
+	Events.construcao_concluida.connect(_soltar_foco_obra)
 	get_viewport().size_changed.connect(_enquadrar)
 	_enquadrar()
 	_atualizar_carregando()
@@ -70,7 +73,7 @@ func _enquadrar() -> void:
 
 func _physics_process(delta: float) -> void:
 	_tempo += delta
-	velocity.x = 0.0 if conversando else _eixo("ui_left", "ui_right", KEY_A, KEY_D) * velocidade
+	velocity.x = 0.0 if (conversando or _em_obra) else _eixo("ui_left", "ui_right", KEY_A, KEY_D) * velocidade
 	move_and_slide()
 	position.x = clampf(position.x, 16, 1424)
 	var andando := velocity.x != 0.0
@@ -118,3 +121,25 @@ func _conversa(aberta: bool) -> void:
 	_zoom = create_tween().set_parallel(true)
 	_zoom.tween_property(self, "aproximacao", 1.5 if aberta else 1.0, 0.2)
 	_zoom.tween_property(camera, "position:y", -56.0 if aberta else camera_base_y, 0.2)
+
+func _focar_obra(problema: ProblemaData, _opcao: OpcaoData) -> void:
+	_atualizar_carregando()
+	_em_obra = true
+	var alvo_x := 0.0
+	var pai := get_parent()
+	if pai:
+		for filho in pai.get_children():
+			if filho is Node2D and filho.name.begins_with("Obra_") and filho.get("problema") == problema:
+				alvo_x = clampf((filho.position.x - position.x) * 0.7, -84.0, 84.0)
+				break
+	if _tween_obra:
+		_tween_obra.kill()
+	_tween_obra = create_tween().set_parallel(true)
+	_tween_obra.tween_property(camera, "offset", Vector2(alvo_x, -12.0), 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+func _soltar_foco_obra(_problema: ProblemaData) -> void:
+	_em_obra = false
+	if _tween_obra:
+		_tween_obra.kill()
+	_tween_obra = create_tween()
+	_tween_obra.tween_property(camera, "offset", Vector2.ZERO, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
