@@ -18,11 +18,19 @@ func _ready() -> void:
 	$Nome.text = problema.morador
 	_fase = position.x * 0.03
 	_player = get_parent().get_node_or_null("Player") as Node2D
+	Events.conversa_iniciada.connect(func(p: ProblemaData) -> void: if p == problema: _pular())
 	Events.opcao_escolhida.connect(_on_nova_busca)
 	Events.objeto_encontrado.connect(_atualizar_status)
 	Events.construcao_iniciada.connect(func(_p: ProblemaData, _o: OpcaoData) -> void: _atualizar_status())
 	Events.construcao_concluida.connect(func(_p: ProblemaData) -> void: _atualizar_status())
 	_atualizar_status()
+
+## Pulinho quando o jogador puxa conversa (só mexe em position.y do Visual).
+func _pular() -> void:
+	var base: float = visual.position.y
+	var tween := create_tween().set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(visual, "position:y", base - 5.0, 0.11).set_ease(Tween.EASE_OUT)
+	tween.tween_property(visual, "position:y", base, 0.11).set_ease(Tween.EASE_IN)
 
 func _process(delta: float) -> void:
 	_tempo += delta

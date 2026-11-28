@@ -11,4 +11,4 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _entrar() -> void:
 	if is_inside_tree():
-		get_tree().change_scene_to_file("res://scenes/vila/vila.tscn")
+		Transicao.ir_para(get_tree(), "res://scenes/vila/vila.tscn", 0.8)

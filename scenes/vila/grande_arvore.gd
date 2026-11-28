@@ -1,13 +1,16 @@
 extends Node2D
 
-## Ajustes da árvore em Vila > GrandeArvore, no Inspector.
+## A Grande Árvore vive no mundo, como em Kingdom: o zoom da câmera a aumenta
+## junto com o resto da vila. Só a posição horizontal tem paralaxe, com a mesma
+## convenção de camada_paralaxe.gd (0 = presa à câmera, 1 = presa ao mundo).
+## Ajustes em Vila > GrandeArvore, no Inspector.
 @export_group("Paralaxe")
-@export_range(0.0, 1.0) var paralaxe := 0.12
+@export_range(0.0, 1.0) var paralaxe := 0.35
 @export_group("Enquadramento")
-@export var centro_da_aldeia := 668.0
-@export var altura_do_solo := 380.0
-@export_range(0.8, 2.5) var largura_copa_na_tela := 1.5
-@onready var player: Node2D = $"../Player"
+@export var centro_da_aldeia := 720.0
+@export var altura_do_solo := 230.0
+## Escala fixa em unidades do mundo (não depende da tela nem do zoom).
+@export_range(0.3, 4.0) var escala := 0.9
 @onready var copa: Sprite2D = $Copa
 @onready var tronco: Sprite2D = $Tronco
 
@@ -23,16 +26,9 @@ func _process(delta: float) -> void:
 	_tempo += delta
 	copa.rotation = sin(_tempo * 1.1) * 0.012 * _balanco_forca
 	var tela := get_viewport_rect().size
-	var mundo_para_tela := get_canvas_transform()
-	var tela_para_mundo := mundo_para_tela.affine_inverse()
-	var centro := tela_para_mundo * (tela * 0.5)
-	var zoom_base := mundo_para_tela.get_scale().x / float(player.get("aproximacao"))
-	var largura_base := tela.x * largura_copa_na_tela
-	var largura_textura: float = float(copa.texture.get_width())
-	var escala_mundo: float = largura_base / largura_textura / zoom_base
-	var x := tela.x * 0.5 + (centro_da_aldeia - centro.x) * paralaxe * mundo_para_tela.get_scale().x
-	position = Vector2((tela_para_mundo * Vector2(x, 0.0)).x, altura_do_solo)
-	scale = Vector2.ONE * escala_mundo
+	var centro: Vector2 = get_canvas_transform().affine_inverse() * (tela * 0.5)
+	position = Vector2(centro.x * (1.0 - paralaxe) + centro_da_aldeia * paralaxe, altura_do_solo)
+	scale = Vector2.ONE * escala
 
 func _atualizar_arvore(imediato := false) -> void:
 	var t := clampf(float(GameState.equilibrio) / 24.0, -1.0, 1.0)
