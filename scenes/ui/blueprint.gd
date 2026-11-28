@@ -79,6 +79,7 @@ func mostrar(problema: ProblemaData) -> void:
 	_conteudo.modulate.a = 0.0
 	_revelado = 0.0
 	show()
+	get_tree().call_group("sfx", "tocar_blueprint")
 	_posicionar()
 	# Recalcula depois que os containers medirem os cartões novos.
 	_posicionar.call_deferred()
@@ -201,6 +202,8 @@ func _escolher(cartao: Button, opcao: OpcaoData) -> void:
 
 
 func _destacar(cartao: Button, ligado: bool) -> void:
+	if ligado and is_visible_in_tree():
+		get_tree().call_group("sfx", "tocar_foco")
 	var tween := cartao.create_tween()
 	tween.tween_property(cartao, "scale", Vector2.ONE * (1.04 if ligado else 1.0), 0.12)
 	cartao.pivot_offset = cartao.size * 0.5

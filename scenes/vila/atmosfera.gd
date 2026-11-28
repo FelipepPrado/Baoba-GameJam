@@ -55,15 +55,15 @@ func _atualizar(imediato := false) -> void:
 	var t := clampf(float(GameState.equilibrio) / 24.0, -1.0, 1.0)
 	var cor_luz := Color.WHITE
 	if t > 0.0:
-		# Atmosfera mais fria e metálica ao pender para tecnologia.
-		cor_luz = Color.WHITE.lerp(Color(0.86, 0.93, 1.0, 1.0), t)
+		# Atmosfera levemente mais fria ao pender para tecnologia (harmonizada com CicloDoCeu).
+		cor_luz = Color.WHITE.lerp(Color(0.92, 0.96, 1.0, 1.0), t)
 		_natureza.emitting = t < 0.75
 		_natureza.color = Color(1.0, 0.94, 0.62, lerpf(0.75, 0.2, t))
 		_tech.emitting = true
 		_tech.color = Color(0.42, 0.86, 1.0, lerpf(0.35, 0.85, t))
 	elif t < 0.0:
-		# Atmosfera mais quente e orgânica ao pender para tradição.
-		cor_luz = Color.WHITE.lerp(Color(1.0, 0.95, 0.86, 1.0), -t)
+		# Atmosfera levemente mais quente ao pender para tradição.
+		cor_luz = Color.WHITE.lerp(Color(1.0, 0.97, 0.92, 1.0), -t)
 		_natureza.emitting = true
 		_natureza.color = Color(1.0, 0.92, 0.56, lerpf(0.75, 0.95, -t))
 		_tech.emitting = false
