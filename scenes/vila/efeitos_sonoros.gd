@@ -58,7 +58,7 @@ func _ready() -> void:
 	_ambiente_tech.play()
 
 	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void: _tocar("conversa", randf_range(0.96, 1.05), -6.0))
-	Events.dica_pedida.connect(func(_t: String) -> void: _tocar("dica", randf_range(0.98, 1.03), -6.0))
+	Events.dica_pedida.connect(func(_f: String, _p: String) -> void: _tocar("dica", randf_range(0.98, 1.03), -6.0))
 	Events.opcao_escolhida.connect(func(_p: ProblemaData, _o: OpcaoData) -> void: _tocar("escolha", 1.0, -5.0))
 	Events.objeto_encontrado.connect(func() -> void: _tocar("recolher", 1.0, -4.0))
 	Events.construcao_concluida.connect(func(_p: ProblemaData) -> void: _tocar("construcao", 1.0, -3.5))

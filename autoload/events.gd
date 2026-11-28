@@ -12,5 +12,6 @@ signal construcao_iniciada(problema: ProblemaData, opcao: OpcaoData)
 signal construcao_concluida(problema: ProblemaData)
 signal parametros_mudaram
 signal aviso_mudou(texto: String)
-signal dica_pedida(texto: String)
+## fala: o que o morador diz; pista: a versão curta para a lista de pistas do HUD.
+signal dica_pedida(fala: String, pista: String)
 signal entrega_pedida

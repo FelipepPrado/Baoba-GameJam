@@ -5,17 +5,27 @@ extends Control
 const INTRO := "res://scenes/intro/intro.tscn"
 const VILA := "res://scenes/vila/vila.tscn"
 const CREDITOS := "res://scenes/creditos/creditos.tscn"
+const TEXTO_CONFIRMAR := "Apagar o progresso e recomeçar?"
 
 func _ready() -> void:
 	var continuar := GameState.tem_progresso()
 	%Jogar.text = "Continuar" if continuar else "Jogar"
 	%Jogar.pressed.connect(_jogar.bind(continuar))
+	%NovoJogo.pressed.connect(_novo_jogo)
+	%NovoJogo.visible = continuar
 	%Creditos.pressed.connect(func() -> void: Transicao.ir_para(get_tree(), CREDITOS))
 	if continuar:
 		var feitos := GameState.resolvidos_salvos()
 		%Progresso.text = "%d de 3 problemas resolvidos" % feitos if feitos else "partida em andamento"
 		%Progresso.show()
 	%Jogar.grab_focus()
+
+## Recomeça do zero, apagando o progresso salvo. Pede um segundo clique para confirmar.
+func _novo_jogo() -> void:
+	if %NovoJogo.text != TEXTO_CONFIRMAR:
+		%NovoJogo.text = TEXTO_CONFIRMAR
+		return
+	_jogar(false)
 
 func _jogar(continuar: bool) -> void:
 	if continuar and GameState.carregar():
