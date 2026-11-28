@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="npc"]
 [ext_resource type="PackedScene" path="res://scenes/local_de_construcao/local_de_construcao.tscn" id="local_de_construcao"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ui.tscn" id="ui"]
+[ext_resource type="PackedScene" path="res://scenes/folhas/folhas.tscn" id="folhas"]
 [ext_resource type="Resource" path="res://resources/problemas/irrigacao.tres" id="irrigacao"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/lina.png" id="Lina"]
 [ext_resource type="Resource" path="res://resources/problemas/adubo.tres" id="adubo"]
@@ -116,5 +117,7 @@ tipo = 1
 [node name="Isca_leste_moita" parent="." instance=ExtResource("isca")]
 position = Vector2(1365, 274)
 tipo = 0
+
+[node name="Folhas" parent="." instance=ExtResource("folhas")]
 
 [node name="UI" parent="." instance=ExtResource("ui")]
