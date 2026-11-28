@@ -27,7 +27,8 @@ Termos do jogo e como aparecem no código. Use estes nomes de forma consistente.
 | Objeto escondido | Item camuflado ligado a uma opção; são 9 (3 por problema) | `ObjetoEscondido` |
 | Dica | Pista da opção ativa. Lina indica a posição, Bento o formato e Rosa uma referência próxima | `dica_posicao`, `dica_formato`, `dica_referencia` |
 | Entrega | Depois do clique no objeto, o jogador volta ao solicitante e entrega o que recolheu | `GameState.entregar()` |
-| Construção | Animação iniciada após a entrega ao solicitante | `LocalDeConstrucao`, sinal `construcao_concluida` |
+| Puzzle da entrega | Mini puzzle no aparelho entre a entrega e a construção; um por problema, sem escolha | `Puzzle`, `PuzzleOverlay`, etapa `MONTANDO`, sinais `puzzle_iniciado` / `puzzle_resolvido` |
+| Construção | Animação iniciada depois do puzzle da entrega | `LocalDeConstrucao`, sinal `construcao_concluida` |
 | Local de construção | Lugar do problema na vila; tem 4 estados de arte | `LocalDeConstrucao` |
 | Zoom da conversa | Câmera aproxima o menino e o NPC durante a conversa até a escolha | sinais `conversa_iniciada` / `opcao_escolhida` |
 | Paralaxe da Grande Árvore | O tronco e a copa permanecem ao fundo enquanto o menino atravessa a vila | `GrandeArvore` |

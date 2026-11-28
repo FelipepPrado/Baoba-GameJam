@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/puzzles/puzzle_adubo.gd" id="s"]
+
+[node name="PuzzleAdubo" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("s")
+titulo = "PREPARE OS CANTEIROS"
+instrucao = "Clique num canteiro para adubar. O adubo escorre para os vizinhos e troca o estado deles: terra cansada fica fértil, mas adubo demais cansa a terra. Deixe todos férteis."

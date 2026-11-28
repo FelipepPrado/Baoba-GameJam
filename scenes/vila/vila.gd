@@ -17,6 +17,7 @@ func _ready() -> void:
 			add_child(objeto)
 	Events.escolha_pedida.connect(_escolher)
 	Events.entrega_pedida.connect(_entregar)
+	Events.puzzle_resolvido.connect(GameState.construir)
 	Events.conversa_terminada.connect(func() -> void: interlocutor = null)
 	Events.construcao_concluida.connect(_concluir)
 	GameState.salvar()
@@ -32,7 +33,7 @@ func _physics_process(_delta: float) -> void:
 		Events.aviso_mudou.emit("E   Conversar com %s" % perto.problema.morador if perto else "")
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interagir") and proximo and not interlocutor and GameState.etapa != GameState.Etapa.CONSTRUINDO:
+	if event.is_action_pressed("interagir") and proximo and not interlocutor and GameState.etapa not in [GameState.Etapa.MONTANDO, GameState.Etapa.CONSTRUINDO]:
 		get_viewport().set_input_as_handled()
 		interlocutor = proximo
 		Events.conversa_iniciada.emit(interlocutor.problema)

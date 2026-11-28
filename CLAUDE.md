@@ -24,7 +24,8 @@ Ciclo de cada problema:
 3. A escolha é **definitiva**. O zoom sai e o `ObjetoEscondido` daquela opção é ativado.
 4. Só um problema pode estar ativo. Até a entrega, os outros moradores conversam sobre a solução escolhida. Lina (irrigação) indica a posição, Bento (adubo) descreve o formato e Rosa (praga) cita um objeto próximo. Consultar pistas é opcional.
 5. O jogador recolhe o objeto escondido com o clique esquerdo e volta ao NPC solicitante para entregá-lo.
-6. A entrega inicia a animação de construção. Ao terminar, a aldeia aplica os parâmetros uma vez, atualiza o HUD e libera a escolha do próximo problema.
+6. A entrega abre no aparelho o **puzzle da entrega** daquele problema (canais na irrigação, canteiros no adubo, horta na praga). É só habilidade: não há escolha nem efeito nos parâmetros.
+7. Resolvido o puzzle, começa a animação de construção. Ao terminar, a aldeia aplica os parâmetros uma vez, atualiza o HUD e libera a escolha do próximo problema.
 
 ## Problemas e opções
 
@@ -57,6 +58,7 @@ Os finais são decididos em `final.gd`, com limites `@export` (provisórios: 15 
   - `Events`: só sinais. `conversa_iniciada(npc)`, `conversa_terminada`, `opcao_escolhida`, `objeto_encontrado`, `construcao_concluida`, `parametros_mudaram`, `dialogo_pedido`.
 - **Regra:** a vila e a UI nunca se chamam diretamente. A vila escreve no `GameState` e emite sinais; a UI só escuta sinais.
 - **Cenas reutilizáveis:** `NPC.tscn` (Area2D), `ObjetoEscondido.tscn` (Area2D), `LocalDeConstrucao.tscn` (Node2D com 4 sprites e um AnimationPlayer), `Player.tscn` (CharacterBody2D com Camera2D).
+- **Puzzles da entrega:** `scenes/puzzles/puzzle_<problema>.tscn`, raiz estendendo `Puzzle` (`comecar(opcao)`, sinais `resolvido` e `status_mudou`). Cada `ProblemaData` aponta para o seu em `puzzle`. O `PuzzleOverlay` da UI mostra o puzzle quando sai `Events.puzzle_iniciado`; ao terminar, emite `Events.puzzle_resolvido` e a vila chama `GameState.construir()`.
 - **Dados:** um `ProblemaData.tres` por problema, com 3 `OpcaoData`. Os três problemas usam as mesmas cenas; só os dados mudam.
 - **Calibragem:** tudo o que ainda vai ser ajustado é `@export` (valores das opções, posição dos 9 objetos, limites dos finais). Não coloque esses números fixos no código.
 - **Grande Árvore:** a copa ultrapassa a largura da tela, com o tronco parcialmente coberto pelas montanhas. A árvore acompanha todo o zoom da câmera e se desloca horizontalmente em paralaxe. Ajuste `paralaxe`, `centro_da_aldeia`, `altura_do_solo` e `largura_copa_na_tela` no nó `GrandeArvore` da cena `vila.tscn`.

@@ -1,24 +1,26 @@
-[gd_resource type="Resource" script_class="ProblemaData" format=3]
-[ext_resource type="Script" path="res://resources/problema_data.gd" id="p"]
-[ext_resource type="Script" path="res://resources/opcao_data.gd" id="o"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/enxada.png" id="t0"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/obra_0.png" id="c0"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/bobina.png" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/obra_1.png" id="c1"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/antena.png" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/obra_2.png" id="c2"]
+[gd_resource type="Resource" script_class="ProblemaData" format=3 uid="uid://fn35hsnhnu3k"]
+
+[ext_resource type="Texture2D" uid="uid://2bmtddetybws" path="res://assets/placeholder/aldeia/obra_0.png" id="c0"]
+[ext_resource type="Texture2D" uid="uid://bwc8dt8316o2f" path="res://assets/placeholder/aldeia/obra_1.png" id="c1"]
+[ext_resource type="Texture2D" uid="uid://c641n8xvu382y" path="res://assets/placeholder/aldeia/obra_2.png" id="c2"]
+[ext_resource type="Script" uid="uid://ckbm2yrwthxsk" path="res://resources/opcao_data.gd" id="o"]
+[ext_resource type="Script" uid="uid://d2f72qeb24u5u" path="res://resources/problema_data.gd" id="p"]
+[ext_resource type="Texture2D" uid="uid://igg8wl3aqspm" path="res://assets/placeholder/aldeia/enxada.png" id="t0"]
+[ext_resource type="Texture2D" uid="uid://daygam5dklsj7" path="res://assets/placeholder/aldeia/bobina.png" id="t1"]
+[ext_resource type="Texture2D" uid="uid://dh48vy1d4c8ag" path="res://assets/placeholder/aldeia/antena.png" id="t2"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/puzzle_irrigacao.tscn" id="puzzle"]
 
 [sub_resource type="Resource" id="op0"]
 script = ExtResource("o")
 id = "cultural"
 descricao = "Abrir canais em mutirão"
 objeto = "enxada"
-dica_posicao = "Procure no lado oeste da aldeia."
-dica_formato = "Tem um cabo fino e uma lâmina de lado."
-dica_referencia = "Dê uma olhada perto do poço coberto."
 textura = ExtResource("t0")
 construcao = ExtResource("c0")
 posicao = Vector2(221, 256)
+dica_posicao = "Procure no lado oeste da aldeia."
+dica_formato = "Tem um cabo fino e uma lâmina de lado."
+dica_referencia = "Dê uma olhada perto do poço coberto."
 satisfacao = 11
 equilibrio = -10
 comentario_em_andamento = "A Lina está chamando todo mundo para abrir os canais. Amanhã cedo eu levo minha enxada."
@@ -30,12 +32,12 @@ script = ExtResource("o")
 id = "equilibrada"
 descricao = "Instalar cisternas com gotejamento"
 objeto = "bobina de mangueira"
-dica_posicao = "Procure no centro da aldeia."
-dica_formato = "Procure um aro escuro com um vão no centro."
-dica_referencia = "Vi algo junto da pedra alta."
 textura = ExtResource("t1")
 construcao = ExtResource("c1")
 posicao = Vector2(757, 250)
+dica_posicao = "Procure no centro da aldeia."
+dica_formato = "Procure um aro escuro com um vão no centro."
+dica_referencia = "Vi algo junto da pedra alta."
 satisfacao = 9
 equilibrio = 2
 comentario_em_andamento = "Dizem que a Lina vai guardar a chuva em cisternas e soltar gota por gota. Esperto, né?"
@@ -47,12 +49,12 @@ script = ExtResource("o")
 id = "extremista"
 descricao = "Erguer torres de controle climático"
 objeto = "antena"
-dica_posicao = "Procure na ponta leste da aldeia."
-dica_formato = "É uma haste com duas barras atravessadas."
-dica_referencia = "Olhe em volta dos cestos de palha."
 textura = ExtResource("t2")
 construcao = ExtResource("c2")
 posicao = Vector2(1168, 254)
+dica_posicao = "Procure na ponta leste da aldeia."
+dica_formato = "É uma haste com duas barras atravessadas."
+dica_referencia = "Olhe em volta dos cestos de palha."
 satisfacao = 13
 equilibrio = 14
 comentario_em_andamento = "Torres que mandam na chuva? Fico pensando no que o seu avô diria disso..."
@@ -65,3 +67,4 @@ id = "irrigacao"
 morador = "Lina"
 relato = "O riacho baixou. Como vamos levar água até as raízes?"
 opcoes = Array[ExtResource("o")]([SubResource("op0"), SubResource("op1"), SubResource("op2")])
+puzzle = ExtResource("puzzle")

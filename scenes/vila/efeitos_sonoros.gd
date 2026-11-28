@@ -106,6 +106,10 @@ func tocar_foco() -> void:
 func tocar_dica() -> void:
 	_tocar("dica", randf_range(0.98, 1.04), -6.5)
 
+## Planta montada no mini puzzle da entrega.
+func tocar_puzzle_resolvido() -> void:
+	_tocar("escolha", 1.12, -5.0)
+
 func _tocar(nome: String, pitch := 1.0, volume_db := -6.0) -> void:
 	var stream: AudioStream = _sons.get(nome)
 	if not stream or _canais.is_empty():

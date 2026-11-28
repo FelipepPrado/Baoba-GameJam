@@ -1,6 +1,6 @@
 extends Node
 
-enum Etapa { LIVRE, BUSCANDO, RETORNANDO, CONSTRUINDO }
+enum Etapa { LIVRE, BUSCANDO, RETORNANDO, MONTANDO, CONSTRUINDO }
 
 const SAVE := "user://progresso.cfg"
 const PASTA_PROBLEMAS := "res://resources/problemas/"
@@ -37,6 +37,12 @@ func recolher(problema: ProblemaData, opcao: OpcaoData) -> void:
 
 func entregar(morador: ProblemaData) -> void:
 	if etapa == Etapa.RETORNANDO and morador == ativo:
+		etapa = Etapa.MONTANDO
+		Events.puzzle_iniciado.emit(ativo, escolhida)
+
+## Chamado quando o mini puzzle da entrega termina: a aldeia começa a obra.
+func construir() -> void:
+	if etapa == Etapa.MONTANDO:
 		etapa = Etapa.CONSTRUINDO
 		Events.construcao_iniciada.emit(ativo, escolhida)
 
@@ -60,7 +66,8 @@ const NOME_DA_ETAPA := {
 	Etapa.LIVRE: "livre",
 	Etapa.BUSCANDO: "buscando",
 	Etapa.RETORNANDO: "retornando",
-	## Fechou o jogo no meio da animacao: ao voltar, entrega de novo.
+	## Fechou o jogo no meio do puzzle ou da animacao: ao voltar, entrega de novo.
+	Etapa.MONTANDO: "retornando",
 	Etapa.CONSTRUINDO: "retornando",
 }
 
