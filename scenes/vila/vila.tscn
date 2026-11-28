@@ -9,14 +9,19 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/ui.tscn" id="ui"]
 [ext_resource type="PackedScene" path="res://scenes/folhas/folhas.tscn" id="folhas"]
 [ext_resource type="Resource" path="res://resources/problemas/irrigacao.tres" id="irrigacao"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/lina.png" id="Lina"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/irrigacao.tres" id="irrigacao_quadros"]
 [ext_resource type="Resource" path="res://resources/problemas/adubo.tres" id="adubo"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/bento.png" id="Bento"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/adubo.tres" id="adubo_quadros"]
 [ext_resource type="Resource" path="res://resources/problemas/praga.tres" id="praga"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/rosa.png" id="Rosa"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/praga.tres" id="praga_quadros"]
 
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/tronco.png" id="tronco"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/aldeia_frente.png" id="frente"]
+[ext_resource type="Texture2D" path="res://assets/tiles/vila/grama.png" id="grama_figma"]
+[ext_resource type="Texture2D" path="res://assets/tiles/vila/chao.png" id="chao_figma"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_1.png" id="casa_figma_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_2.png" id="casa_figma_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_3.png" id="casa_figma_3"]
 [ext_resource type="Script" path="res://scenes/vila/grande_arvore.gd" id="arvore"]
 [ext_resource type="Script" path="res://scenes/vila/camada_paralaxe.gd" id="paralaxe"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/montanhas.png" id="montanhas"]
@@ -62,9 +67,72 @@ texture = ExtResource("montanhas")
 script = ExtResource("paralaxe")
 paralaxe = 0.32
 
-[node name="PrimeiroPlano" type="Sprite2D" parent="."]
-position = Vector2(720, 180)
+[node name="PrimeiroPlano" type="Node2D" parent="."]
+
+[node name="Rio" type="Sprite2D" parent="PrimeiroPlano"]
+position = Vector2(0, 305)
+centered = false
 texture = ExtResource("frente")
+region_enabled = true
+region_rect = Rect2(0, 305, 1440, 55)
+
+[node name="ChaoOeste" type="Sprite2D" parent="PrimeiroPlano"]
+position = Vector2(0, 275)
+centered = false
+texture = ExtResource("chao_figma")
+
+[node name="ChaoLeste" type="Sprite2D" parent="PrimeiroPlano"]
+position = Vector2(817, 275)
+centered = false
+texture = ExtResource("chao_figma")
+
+[node name="GramaOeste" type="Sprite2D" parent="PrimeiroPlano"]
+z_index = 2
+position = Vector2(0, 265)
+centered = false
+texture = ExtResource("grama_figma")
+
+[node name="GramaLeste" type="Sprite2D" parent="PrimeiroPlano"]
+z_index = 2
+position = Vector2(818, 265)
+centered = false
+texture = ExtResource("grama_figma")
+
+[node name="CasaOeste" type="Sprite2D" parent="PrimeiroPlano"]
+position = Vector2(30, 206)
+centered = false
+texture = ExtResource("casa_figma_2")
+
+[node name="CasaCentro" type="Sprite2D" parent="PrimeiroPlano"]
+position = Vector2(480, 206)
+centered = false
+texture = ExtResource("casa_figma_1")
+
+[node name="CasaLeste" type="Sprite2D" parent="PrimeiroPlano"]
+position = Vector2(1030, 196)
+centered = false
+texture = ExtResource("casa_figma_3")
+
+[node name="Poco" type="Sprite2D" parent="PrimeiroPlano"]
+position = Vector2(269, 223)
+centered = false
+texture = ExtResource("frente")
+region_enabled = true
+region_rect = Rect2(269, 226, 37, 44)
+
+[node name="Pedra" type="Sprite2D" parent="PrimeiroPlano"]
+position = Vector2(716, 225)
+centered = false
+texture = ExtResource("frente")
+region_enabled = true
+region_rect = Rect2(716, 228, 35, 42)
+
+[node name="Cestos" type="Sprite2D" parent="PrimeiroPlano"]
+position = Vector2(1190, 243)
+centered = false
+texture = ExtResource("frente")
+region_enabled = true
+region_rect = Rect2(1190, 246, 47, 25)
 
 [node name="Obra_irrigacao" parent="." instance=ExtResource("local_de_construcao")]
 position = Vector2(235, 269)
@@ -73,7 +141,7 @@ problema = ExtResource("irrigacao")
 [node name="NPC_irrigacao" parent="." groups=["moradores"] instance=ExtResource("npc")]
 position = Vector2(178, 273)
 problema = ExtResource("irrigacao")
-retrato = ExtResource("Lina")
+animacoes = ExtResource("irrigacao_quadros")
 tipo_dica = 0
 
 [node name="Obra_adubo" parent="." instance=ExtResource("local_de_construcao")]
@@ -83,7 +151,7 @@ problema = ExtResource("adubo")
 [node name="NPC_adubo" parent="." groups=["moradores"] instance=ExtResource("npc")]
 position = Vector2(714, 273)
 problema = ExtResource("adubo")
-retrato = ExtResource("Bento")
+animacoes = ExtResource("adubo_quadros")
 tipo_dica = 1
 
 [node name="Obra_praga" parent="." instance=ExtResource("local_de_construcao")]
@@ -93,7 +161,7 @@ problema = ExtResource("praga")
 [node name="NPC_praga" parent="." groups=["moradores"] instance=ExtResource("npc")]
 position = Vector2(1248, 273)
 problema = ExtResource("praga")
-retrato = ExtResource("Rosa")
+animacoes = ExtResource("praga_quadros")
 tipo_dica = 2
 
 [node name="Player" parent="." instance=ExtResource("player")]

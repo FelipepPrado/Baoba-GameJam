@@ -1,6 +1,8 @@
 class_name Isca
 extends Area2D
 
+const TEMA_UI := preload("res://scenes/ui/aldeia.tres")
+
 enum Tipo { MOITA, VASO, CESTO, PLACA, CARCACA, POSTE }
 
 const FALAS_PADRAO := {
@@ -174,6 +176,7 @@ func _mostrar_balao() -> void:
 	var eh_lore := _eh_vestigio() or not falas.is_empty()
 
 	var aviso := Label.new()
+	aviso.theme = TEMA_UI
 	aviso.text = texto
 	aviso.z_index = 10
 	aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

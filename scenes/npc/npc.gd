@@ -3,19 +3,28 @@ extends Area2D
 
 enum TipoDica { POSICAO, FORMATO, REFERENCIA }
 @export var problema: ProblemaData
-@export var retrato: Texture2D
+## Animações do morador (precisa de "idle"), em assets/sprites/personagens/.
+@export var animacoes: SpriteFrames
+## Quanto o ritmo da animação pode variar entre os moradores (0,15 = ±15%).
+@export_range(0.0, 0.5) var variacao_ritmo := 0.15
 @export var tipo_dica: TipoDica
 
 var _tempo := 0.0
 var _fase := 0.0
 var _dica_dada := false
 var _player: Node2D
-@onready var visual: Sprite2D = $Visual
+@onready var visual: AnimatedSprite2D = $Visual
 @onready var status_label: Label = $Status
+@onready var _altura_status: float = status_label.position.y
 
 func _ready() -> void:
-	visual.texture = retrato
-	$Nome.text = problema.morador
+	visual.sprite_frames = animacoes
+	visual.play(&"idle")
+	# Cada morador começa num quadro sorteado e num ritmo um pouco diferente,
+	# para não se mexerem juntos.
+	if animacoes:
+		visual.frame = randi() % maxi(1, animacoes.get_frame_count(&"idle"))
+		visual.speed_scale = randf_range(1.0 - variacao_ritmo, 1.0 + variacao_ritmo)
 	_fase = position.x * 0.03
 	_player = get_parent().get_node_or_null("Player") as Node2D
 	Events.conversa_iniciada.connect(func(p: ProblemaData) -> void: if p == problema: _pular())
@@ -34,11 +43,8 @@ func _pular() -> void:
 
 func _process(delta: float) -> void:
 	_tempo += delta
-	# Respiração sutil no sprite do morador.
-	var pulso := sin(_tempo * 2.4 + _fase)
-	visual.scale = Vector2(1.0 - pulso * 0.015, 1.0 + pulso * 0.025)
 	if status_label.visible:
-		status_label.position.y = -72.0 + sin(_tempo * 4.2 + _fase) * 2.5
+		status_label.position.y = _altura_status + sin(_tempo * 4.2 + _fase) * 2.5
 	if _player and absf(_player.position.x - position.x) <= 120.0:
 		visual.flip_h = _player.position.x < position.x
 
@@ -72,9 +78,34 @@ func _atualizar_status() -> void:
 		_:
 			status_label.hide()
 
+## O que o morador diz enquanto o jogador procura o objeto da opção ativa.
+## Quem pediu a obra e quem já tem a sua pronta seguem o roteiro (dica_propria e
+## dicas_para_outros); os outros comentam a obra em andamento e dão a pista do seu tipo.
 func dica(opcao: OpcaoData) -> String:
 	_dica_dada = true
 	_atualizar_status()
+	var roteiro := _dica_do_roteiro(opcao)
+	if not roteiro.is_empty():
+		return roteiro.replace("[local]", opcao.local)
+	if opcao.comentario_em_andamento.is_empty():
+		return _pista_do_tipo(opcao)
+	return "%s\n\n%s" % [opcao.comentario_em_andamento, _pista_do_tipo(opcao)]
+
+## Versão curta da dica, para a lista de pistas do HUD.
+func pista(opcao: OpcaoData) -> String:
+	if _dica_do_roteiro(opcao).is_empty() or opcao.local.is_empty():
+		return _pista_do_tipo(opcao)
+	return opcao.local.left(1).to_upper() + opcao.local.substr(1)
+
+func _dica_do_roteiro(opcao: OpcaoData) -> String:
+	if GameState.ativo == problema:
+		return opcao.dica_propria
+	var minha: OpcaoData = GameState.resolvidos.get(problema.id)
+	if minha and GameState.ativo:
+		return minha.dicas_para_outros.get(GameState.ativo.id, "")
+	return ""
+
+func _pista_do_tipo(opcao: OpcaoData) -> String:
 	match tipo_dica:
 		TipoDica.POSICAO: return opcao.dica_posicao
 		TipoDica.FORMATO: return opcao.dica_formato

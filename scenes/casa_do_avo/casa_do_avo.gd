@@ -1,6 +1,8 @@
 class_name CasaDoAvo
 extends Area2D
 
+const TEMA_UI := preload("res://scenes/ui/aldeia.tres")
+
 ## Marco do avô na aldeia: clique (ou aperte E perto) para ouvir um retorno pelo aparelho auricular.
 @export var textura: Texture2D
 @export var alcance_tecla := 46.0
@@ -73,6 +75,7 @@ func _falar() -> void:
 		_balao_ativo.queue_free()
 
 	var aviso := Label.new()
+	aviso.theme = TEMA_UI
 	aviso.text = _fala_do_avo()
 	aviso.z_index = 12
 	aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
