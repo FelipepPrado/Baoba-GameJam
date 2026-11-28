@@ -112,10 +112,14 @@ func _physics_process(delta: float) -> void:
 		var alvo_y := camera_base_y + deslocamento
 		camera.position.y = lerpf(camera.position.y, alvo_y, minf(1.0, delta * 8.0))
 
-# Setas (ações ui_*) ou WASD pela posição física da tecla, sem mexer no Input Map.
+# Setas (ações ui_*) e/ou WASD pela posição física da tecla, conforme a opção "Comandos"
+# (Opcoes.comandos), sem mexer no Input Map.
 func _eixo(negativa: String, positiva: String, tecla_negativa: Key, tecla_positiva: Key) -> float:
-	var valor := Input.get_axis(negativa, positiva)
-	valor += float(Input.is_physical_key_pressed(tecla_positiva)) - float(Input.is_physical_key_pressed(tecla_negativa))
+	var valor := 0.0
+	if Opcoes.usa_setas():
+		valor += Input.get_axis(negativa, positiva)
+	if Opcoes.usa_wasd():
+		valor += float(Input.is_physical_key_pressed(tecla_positiva)) - float(Input.is_physical_key_pressed(tecla_negativa))
 	return clampf(valor, -1.0, 1.0)
 
 ## Antes do zoom, dá os passos que faltam para parar ao lado do morador.

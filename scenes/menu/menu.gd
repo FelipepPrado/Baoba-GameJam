@@ -5,14 +5,18 @@ extends Control
 const INTRO := "res://scenes/intro/intro.tscn"
 const VILA := "res://scenes/vila/vila.tscn"
 const CREDITOS := "res://scenes/creditos/creditos.tscn"
+const CONFIGURACOES := "res://scenes/configuracoes/configuracoes.tscn"
 const TEXTO_CONFIRMAR := "Apagar o progresso e recomeçar?"
 
 func _ready() -> void:
+	## Primeira cena do jogo: carrega as opções salvas (som, letra) antes de qualquer tela.
+	Opcoes.iniciar(get_tree())
 	var continuar := GameState.tem_progresso()
 	%Jogar.text = "Continuar" if continuar else "Jogar"
 	%Jogar.pressed.connect(_jogar.bind(continuar))
 	%NovoJogo.pressed.connect(_novo_jogo)
 	%NovoJogo.visible = continuar
+	%Configuracoes.pressed.connect(func() -> void: Transicao.ir_para(get_tree(), CONFIGURACOES))
 	%Creditos.pressed.connect(func() -> void: Transicao.ir_para(get_tree(), CREDITOS))
 	if continuar:
 		var feitos := GameState.resolvidos_salvos()
