@@ -19,7 +19,7 @@ dica_referencia = "Olhe em volta dos cestos de palha."
 textura = ExtResource("t0")
 construcao = ExtResource("c0")
 posicao = Vector2(1238, 251)
-satisfacao = 8
+satisfacao = 9
 equilibrio = -12
 
 [sub_resource type="Resource" id="op1"]
@@ -33,8 +33,8 @@ dica_referencia = "Dê uma olhada perto do poço coberto."
 textura = ExtResource("t1")
 construcao = ExtResource("c1")
 posicao = Vector2(272, 253)
-satisfacao = 12
-equilibrio = 0
+satisfacao = 10
+equilibrio = 3
 
 [sub_resource type="Resource" id="op2"]
 script = ExtResource("o")
@@ -47,8 +47,8 @@ dica_referencia = "Vi algo junto da pedra alta."
 textura = ExtResource("t2")
 construcao = ExtResource("c2")
 posicao = Vector2(696, 253)
-satisfacao = 7
-equilibrio = 12
+satisfacao = 14
+equilibrio = 15
 
 [resource]
 script = ExtResource("p")

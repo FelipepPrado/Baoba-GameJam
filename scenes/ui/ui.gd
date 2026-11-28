@@ -73,8 +73,20 @@ func _comentario_cruzado(morador_id: String) -> String:
 	var por_problema: Dictionary = COMENTARIOS_CRUZADOS.get(_ultimo_problema_id, {})
 	return str(por_problema.get(_ultima_opcao_id, ""))
 
+func _tendencia_equilibrio() -> String:
+	if GameState.equilibrio <= -6:
+		return "Tradição"
+	if GameState.equilibrio >= 6:
+		return "Tecnologia"
+	return "Equilibrado"
+
 func _atualizar() -> void:
-	$Faixa/Linhas/ParamsHUD.text = "Satisfação %d   ·   Equilíbrio %+d   ·   Problemas %d/3" % [GameState.satisfacao, GameState.equilibrio, GameState.resolvidos.size()]
+	$Faixa/Linhas/ParamsHUD.text = "Satisfação %d   ·   Equilíbrio %+d (%s)   ·   Problemas %d/3" % [
+		GameState.satisfacao,
+		GameState.equilibrio,
+		_tendencia_equilibrio(),
+		GameState.resolvidos.size(),
+	]
 	var objetivo := "Converse com um morador e escolha um problema."
 	match GameState.etapa:
 		GameState.Etapa.BUSCANDO: objetivo = "Procure %s. Os moradores têm pistas." % GameState.escolhida.objeto

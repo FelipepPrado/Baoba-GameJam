@@ -120,4 +120,24 @@ tipo = 1
 position = Vector2(1365, 274)
 tipo = 0
 
+[node name="Vestigio_placa" parent="." instance=ExtResource("isca")]
+position = Vector2(435, 274)
+tipo = 3
+falas = PackedStringArray("Placa corroída: “...SETOR AGRÍCOLA 04 — ACESSO AUTOMATIZADO...”", "O avô contou que quase ninguém punha a mão na terra no velho mundo.")
+
+[node name="Vestigio_carcaca" parent="." instance=ExtResource("isca")]
+position = Vector2(625, 274)
+tipo = 4
+falas = PackedStringArray("Um visor quebrado entre as raízes. Ainda reflete a copa da Grande Árvore.", "No velho mundo, olhavam para vidros como este o dia inteiro.")
+
+[node name="Vestigio_poste" parent="." instance=ExtResource("isca")]
+position = Vector2(965, 274)
+tipo = 5
+falas = PackedStringArray("Um poste de cabos partidos tomado por musgo. Os pássaros fazem ninho no topo.", "Quando a rede caiu, a aldeia reaprendeu a se ouvir de perto.")
+
+[node name="Vestigio_terminal" parent="." instance=ExtResource("isca")]
+position = Vector2(1408, 274)
+tipo = 4
+falas = PackedStringArray("Caixa de energia selada pela ferrugem. O aparelho no seu ouvido vibra de leve.", "“A máquina não sabe quando parar”, dizia o avô. “Só a gente sabe.”")
+
 [node name="UI" parent="." instance=ExtResource("ui")]

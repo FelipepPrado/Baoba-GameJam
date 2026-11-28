@@ -7,6 +7,7 @@ const TAXA := 44100
 @export_group("Substituir por áudio próprio (opcional)")
 @export var som_passo: AudioStream
 @export var som_isca: AudioStream
+@export var som_vestigio: AudioStream
 @export var som_conversa: AudioStream
 @export var som_dica: AudioStream
 @export var som_escolha: AudioStream
@@ -27,6 +28,7 @@ func _ready() -> void:
 
 	_sons["passo"] = som_passo if som_passo else _gerar_passo_organico()
 	_sons["isca"] = som_isca if som_isca else _gerar_folhagem()
+	_sons["vestigio"] = som_vestigio if som_vestigio else _gerar_kalimba_sobreposta([523.25, 659.25], 0.07, 0.42, 0.18)
 	_sons["conversa"] = som_conversa if som_conversa else _gerar_pop_madeira(250.0, 410.0, 0.075, 0.24)
 	_sons["dica"] = som_dica if som_dica else _gerar_kalimba_sobreposta([440.0, 587.33], 0.055, 0.32, 0.22)
 	_sons["escolha"] = som_escolha if som_escolha else _gerar_kalimba_sobreposta([392.0, 587.33, 783.99], 0.045, 0.42, 0.22)
@@ -46,6 +48,9 @@ func tocar_passo() -> void:
 
 func tocar_isca() -> void:
 	_tocar("isca", randf_range(0.90, 1.12), -8.0)
+
+func tocar_vestigio() -> void:
+	_tocar("vestigio", randf_range(0.95, 1.05), -7.0)
 
 func _tocar(nome: String, pitch := 1.0, volume_db := -6.0) -> void:
 	var stream: AudioStream = _sons.get(nome)
