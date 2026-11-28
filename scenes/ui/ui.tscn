@@ -1,137 +1,170 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dh0jhumhy7tih"]
 
-[ext_resource type="Script" path="res://scenes/ui/ui.gd" id="s"]
-
+[ext_resource type="Script" uid="uid://d247gw1a5ayiv" path="res://scenes/ui/blueprint.gd" id="blueprint"]
+[ext_resource type="Script" uid="uid://q8qlowvhimlh" path="res://scenes/ui/ui.gd" id="s"]
 [ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
-[ext_resource type="Script" path="res://scenes/ui/blueprint.gd" id="blueprint"]
+[ext_resource type="Script" path="res://scenes/ui/puzzle_overlay.gd" id="puzzle_overlay"]
 
-[node name="UI" type="CanvasLayer"]
+[node name="UI" type="CanvasLayer" unique_id=1108850740]
 layer = 2
 script = ExtResource("s")
 
-[node name="Cinematica" type="Control" parent="."]
+[node name="Cinematica" type="Control" parent="." unique_id=510738494]
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Brilho" type="ColorRect" parent="Cinematica"]
+[node name="Brilho" type="ColorRect" parent="Cinematica" unique_id=887253029]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.25, 0.78, 1, 0)
 
-[node name="Varredura" type="ColorRect" parent="Cinematica"]
+[node name="Varredura" type="ColorRect" parent="Cinematica" unique_id=857657235]
 visible = false
+layout_mode = 0
 anchor_bottom = 1.0
 offset_right = 3.0
 mouse_filter = 2
 color = Color(0.45, 0.88, 1, 0.85)
 
-[node name="FaixaTopo" type="ColorRect" parent="Cinematica"]
+[node name="FaixaTopo" type="ColorRect" parent="Cinematica" unique_id=999376730]
+layout_mode = 0
 anchor_right = 1.0
 mouse_filter = 2
 color = Color(0.02, 0.04, 0.035, 0.94)
 
-[node name="FaixaBase" type="ColorRect" parent="Cinematica"]
+[node name="FaixaBase" type="ColorRect" parent="Cinematica" unique_id=2120714185]
+layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.02, 0.04, 0.035, 0.94)
 
-[node name="Aparelho" type="Label" parent="Cinematica"]
+[node name="Aparelho" type="Label" parent="Cinematica" unique_id=1011193308]
 modulate = Color(1, 1, 1, 0)
+texture_filter = 2
+layout_mode = 0
 offset_left = 16.0
 offset_top = 9.0
 offset_right = 400.0
 offset_bottom = 27.0
-texture_filter = 2
 theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.25, 0.4, 1)
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 13
 text = "APARELHO ATIVADO  ·  analisando soluções"
 
-[node name="Faixa" type="PanelContainer" parent="."]
+[node name="Faixa" type="PanelContainer" parent="." unique_id=1099929675]
+texture_filter = 2
+anchors_preset = -1
 anchor_right = 0.54
 offset_left = 12.0
 offset_top = 10.0
 offset_right = -8.0
 mouse_filter = 2
 theme = ExtResource("tema")
-texture_filter = 2
 
-[node name="Linhas" type="VBoxContainer" parent="Faixa"]
+[node name="Linhas" type="VBoxContainer" parent="Faixa" unique_id=1243267969]
+layout_mode = 2
 mouse_filter = 2
 
-[node name="ParamsHUD" type="Label" parent="Faixa/Linhas"]
+[node name="ParamsHUD" type="Label" parent="Faixa/Linhas" unique_id=214455985]
+layout_mode = 2
 theme_type_variation = &"Legenda"
 autowrap_mode = 3
 
-[node name="Objetivo" type="Label" parent="Faixa/Linhas"]
-autowrap_mode = 3
+[node name="Objetivo" type="Label" parent="Faixa/Linhas" unique_id=2021782597]
+layout_mode = 2
 theme_override_font_sizes/font_size = 16
-
-[node name="Pistas" type="Label" parent="Faixa/Linhas"]
-visible = false
-theme_type_variation = &"Legenda"
 autowrap_mode = 3
-theme_override_font_sizes/font_size = 12
 
-[node name="Rodape" type="PanelContainer" parent="."]
+[node name="Pistas" type="Label" parent="Faixa/Linhas" unique_id=1736736257]
+visible = false
+layout_mode = 2
+theme_type_variation = &"Legenda"
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="Rodape" type="PanelContainer" parent="." unique_id=457456393]
+texture_filter = 2
+anchors_preset = 7
 anchor_left = 0.5
-anchor_right = 0.5
 anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_bottom = -9.0
 offset_top = -9.0
+offset_bottom = -9.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 theme = ExtResource("tema")
-texture_filter = 2
 
-[node name="InteractPrompt" type="Label" parent="Rodape"]
+[node name="InteractPrompt" type="Label" parent="Rodape" unique_id=103133213]
+layout_mode = 2
 theme_override_font_sizes/font_size = 13
 
-[node name="MargemDialogo" type="VBoxContainer" parent="."]
+[node name="MargemDialogo" type="VBoxContainer" parent="." unique_id=1113371452]
+anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -350.0
-offset_right = -12.0
 offset_top = 8.0
+offset_right = -12.0
 offset_bottom = -12.0
-alignment = 2
 mouse_filter = 2
+alignment = 2
 
-[node name="DialogueBox" type="PanelContainer" parent="MargemDialogo"]
+[node name="DialogueBox" type="PanelContainer" parent="MargemDialogo" unique_id=1763384416]
 visible = false
-theme = ExtResource("tema")
 texture_filter = 2
+layout_mode = 2
+theme = ExtResource("tema")
 
-[node name="Coluna" type="VBoxContainer" parent="MargemDialogo/DialogueBox"]
+[node name="Coluna" type="VBoxContainer" parent="MargemDialogo/DialogueBox" unique_id=1375056213]
+layout_mode = 2
 
-[node name="Nome" type="Label" parent="MargemDialogo/DialogueBox/Coluna"]
+[node name="Nome" type="Label" parent="MargemDialogo/DialogueBox/Coluna" unique_id=772684098]
+layout_mode = 2
 theme_type_variation = &"Legenda"
 
-[node name="Fala" type="Label" parent="MargemDialogo/DialogueBox/Coluna"]
-autowrap_mode = 3
+[node name="Fala" type="Label" parent="MargemDialogo/DialogueBox/Coluna" unique_id=2100882838]
+layout_mode = 2
 theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
 
-[node name="Avancar" type="Label" parent="MargemDialogo/DialogueBox/Coluna"]
+[node name="Avancar" type="Label" parent="MargemDialogo/DialogueBox/Coluna" unique_id=56193730]
 visible = false
+layout_mode = 2
 theme_type_variation = &"Legenda"
-horizontal_alignment = 2
 text = "Enter ou clique  ·  continuar"
+horizontal_alignment = 2
 
-[node name="DecisionOverlay" type="VBoxContainer" parent="MargemDialogo/DialogueBox/Coluna"]
+[node name="DecisionOverlay" type="VBoxContainer" parent="MargemDialogo/DialogueBox/Coluna" unique_id=1234761201]
+layout_mode = 2
 
-[node name="Blueprint" type="Control" parent="."]
+[node name="Blueprint" type="Control" parent="." unique_id=48551557]
 visible = false
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 theme = ExtResource("tema")
-texture_filter = 2
 script = ExtResource("blueprint")
+
+[node name="PuzzleOverlay" type="Control" parent="."]
+visible = false
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("tema")
+script = ExtResource("puzzle_overlay")

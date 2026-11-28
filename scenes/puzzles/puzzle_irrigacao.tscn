@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/puzzles/puzzle_irrigacao.gd" id="s"]
+
+[node name="PuzzleIrrigacao" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("s")
+titulo = "LIGUE OS CANAIS"
+instrucao = "Clique nas peças para girá-las (botão direito gira ao contrário). Leve a água da fonte até as raízes."

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/puzzles/puzzle_praga.gd" id="s"]
+
+[node name="PuzzlePraga" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("s")
+titulo = "PROTEJA A HORTA"
+instrucao = "As pragas vêm das bordas atrás das plantas. Clique nelas antes que comam a horta."

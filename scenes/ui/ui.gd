@@ -32,6 +32,7 @@ var _pistas: Array[String] = []
 @onready var aparelho: Label = $Cinematica/Aparelho
 @onready var avancar_dica: Label = $MargemDialogo/DialogueBox/Coluna/Avancar
 @onready var blueprint: Blueprint = $Blueprint
+@onready var puzzle_overlay: PuzzleOverlay = $PuzzleOverlay
 var _problema_aberto: ProblemaData
 ## Cada conversa nova invalida a sequência anterior.
 var _sequencia := 0
@@ -47,6 +48,8 @@ func _ready() -> void:
 	Events.conversa_terminada.connect(_fechar)
 	Events.dica_pedida.connect(_registrar_dica)
 	Events.opcao_escolhida.connect(_on_opcao_escolhida)
+	Events.puzzle_iniciado.connect(_abrir_puzzle)
+	puzzle_overlay.resolvido.connect(Events.puzzle_resolvido.emit)
 	Events.construcao_iniciada.connect(func(_p: ProblemaData, _o: OpcaoData) -> void: Events.conversa_terminada.emit())
 	Events.construcao_concluida.connect(_on_construcao_concluida)
 	Events.objeto_encontrado.connect(_on_objeto_encontrado)
@@ -57,6 +60,13 @@ func _ready() -> void:
 func _on_opcao_escolhida(_p: ProblemaData, _o: OpcaoData) -> void:
 	_pistas.clear()
 	Events.conversa_terminada.emit()
+
+## Depois da entrega a conversa continua aberta (faixas e zoom) e o aparelho
+## mostra o mini puzzle. A obra só começa quando ele termina.
+func _abrir_puzzle(problema: ProblemaData, opcao: OpcaoData) -> void:
+	_sequencia += 1
+	painel.hide()
+	puzzle_overlay.mostrar(problema, opcao)
 
 func _on_objeto_encontrado() -> void:
 	_pistas.clear()
@@ -111,6 +121,7 @@ func _atualizar() -> void:
 	match GameState.etapa:
 		GameState.Etapa.BUSCANDO: objetivo = "Procure %s. Os moradores têm pistas." % GameState.escolhida.objeto
 		GameState.Etapa.RETORNANDO: objetivo = "Leve %s de volta para %s." % [GameState.escolhida.objeto, GameState.ativo.morador]
+		GameState.Etapa.MONTANDO: objetivo = "Monte a planta da obra no aparelho."
 		GameState.Etapa.CONSTRUINDO: objetivo = "A aldeia está construindo a solução."
 	$Faixa/Linhas/Objetivo.text = objetivo
 	var mostrar_pistas := GameState.etapa == GameState.Etapa.BUSCANDO and not _pistas.is_empty()
