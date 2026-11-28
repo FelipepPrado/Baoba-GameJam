@@ -21,6 +21,7 @@
 [ext_resource type="Script" path="res://scenes/vila/camada_paralaxe.gd" id="paralaxe"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/montanhas.png" id="montanhas"]
 [ext_resource type="Script" path="res://scenes/vila/atmosfera.gd" id="atmosfera"]
+[ext_resource type="Script" path="res://scenes/vila/efeitos_sonoros.gd" id="sfx"]
 [ext_resource type="PackedScene" path="res://scenes/isca/isca.tscn" id="isca"]
 [ext_resource type="Script" path="res://scenes/vila/ciclo_do_ceu.gd" id="ciclo"]
 [ext_resource type="Script" path="res://resources/fase_do_ceu.gd" id="fase_do_ceu"]
@@ -100,6 +101,9 @@ position = Vector2(128, 275)
 [node name="Atmosfera" type="Node2D" parent="."]
 script = ExtResource("atmosfera")
 
+[node name="EfeitosSonoros" type="Node" parent="."]
+script = ExtResource("sfx")
+
 [node name="Isca_oeste_moita" parent="." instance=ExtResource("isca")]
 position = Vector2(90, 274)
 tipo = 0
@@ -123,6 +127,26 @@ tipo = 1
 [node name="Isca_leste_moita" parent="." instance=ExtResource("isca")]
 position = Vector2(1365, 274)
 tipo = 0
+
+[node name="Vestigio_placa" parent="." instance=ExtResource("isca")]
+position = Vector2(435, 274)
+tipo = 3
+falas = PackedStringArray("Placa corroída: “...SETOR AGRÍCOLA 04 — ACESSO AUTOMATIZADO...”", "O avô contou que quase ninguém punha a mão na terra no velho mundo.")
+
+[node name="Vestigio_carcaca" parent="." instance=ExtResource("isca")]
+position = Vector2(625, 274)
+tipo = 4
+falas = PackedStringArray("Um visor quebrado entre as raízes. Ainda reflete a copa da Grande Árvore.", "No velho mundo, olhavam para vidros como este o dia inteiro.")
+
+[node name="Vestigio_poste" parent="." instance=ExtResource("isca")]
+position = Vector2(965, 274)
+tipo = 5
+falas = PackedStringArray("Um poste de cabos partidos tomado por musgo. Os pássaros fazem ninho no topo.", "Quando a rede caiu, a aldeia reaprendeu a se ouvir de perto.")
+
+[node name="Vestigio_terminal" parent="." instance=ExtResource("isca")]
+position = Vector2(1408, 274)
+tipo = 4
+falas = PackedStringArray("Caixa de energia selada pela ferrugem. O aparelho no seu ouvido vibra de leve.", "“A máquina não sabe quando parar”, dizia o avô. “Só a gente sabe.”")
 
 [node name="CicloDoCeu" type="Node" parent="." node_paths=PackedStringArray("ceu", "distante", "arvore", "mundo")]
 script = ExtResource("ciclo")

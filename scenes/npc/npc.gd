@@ -6,19 +6,75 @@ enum TipoDica { POSICAO, FORMATO, REFERENCIA }
 @export var retrato: Texture2D
 @export var tipo_dica: TipoDica
 
+var _tempo := 0.0
+var _fase := 0.0
+var _dica_dada := false
+var _player: Node2D
+@onready var visual: Sprite2D = $Visual
+@onready var status_label: Label = $Status
+
 func _ready() -> void:
-	$Visual.texture = retrato
+	visual.texture = retrato
 	$Nome.text = problema.morador
+	_fase = position.x * 0.03
+	_player = get_parent().get_node_or_null("Player") as Node2D
 	Events.conversa_iniciada.connect(func(p: ProblemaData) -> void: if p == problema: _pular())
+	Events.opcao_escolhida.connect(_on_nova_busca)
+	Events.objeto_encontrado.connect(_atualizar_status)
+	Events.construcao_iniciada.connect(func(_p: ProblemaData, _o: OpcaoData) -> void: _atualizar_status())
+	Events.construcao_concluida.connect(func(_p: ProblemaData) -> void: _atualizar_status())
+	_atualizar_status()
 
 ## Pulinho quando o jogador puxa conversa (só mexe em position.y do Visual).
 func _pular() -> void:
-	var base: float = $Visual.position.y
+	var base: float = visual.position.y
 	var tween := create_tween().set_trans(Tween.TRANS_QUAD)
-	tween.tween_property($Visual, "position:y", base - 5.0, 0.11).set_ease(Tween.EASE_OUT)
-	tween.tween_property($Visual, "position:y", base, 0.11).set_ease(Tween.EASE_IN)
+	tween.tween_property(visual, "position:y", base - 5.0, 0.11).set_ease(Tween.EASE_OUT)
+	tween.tween_property(visual, "position:y", base, 0.11).set_ease(Tween.EASE_IN)
+
+func _process(delta: float) -> void:
+	_tempo += delta
+	# Respiração sutil no sprite do morador.
+	var pulso := sin(_tempo * 2.4 + _fase)
+	visual.scale = Vector2(1.0 - pulso * 0.015, 1.0 + pulso * 0.025)
+	if status_label.visible:
+		status_label.position.y = -72.0 + sin(_tempo * 4.2 + _fase) * 2.5
+	if _player and absf(_player.position.x - position.x) <= 120.0:
+		visual.flip_h = _player.position.x < position.x
+
+func _on_nova_busca(_p: ProblemaData, _o: OpcaoData) -> void:
+	_dica_dada = false
+	_atualizar_status()
+
+func _atualizar_status() -> void:
+	match GameState.etapa:
+		GameState.Etapa.LIVRE:
+			if not GameState.resolvidos.has(problema.id):
+				status_label.text = "!"
+				status_label.add_theme_color_override("font_color", Color(0.98, 0.82, 0.42))
+				status_label.show()
+			else:
+				status_label.hide()
+		GameState.Etapa.BUSCANDO:
+			if not _dica_dada:
+				status_label.text = "?"
+				status_label.add_theme_color_override("font_color", Color(0.55, 0.88, 1.0))
+				status_label.show()
+			else:
+				status_label.hide()
+		GameState.Etapa.RETORNANDO:
+			if GameState.ativo == problema:
+				status_label.text = "★"
+				status_label.add_theme_color_override("font_color", Color(0.62, 0.98, 0.68))
+				status_label.show()
+			else:
+				status_label.hide()
+		_:
+			status_label.hide()
 
 func dica(opcao: OpcaoData) -> String:
+	_dica_dada = true
+	_atualizar_status()
 	match tipo_dica:
 		TipoDica.POSICAO: return opcao.dica_posicao
 		TipoDica.FORMATO: return opcao.dica_formato
