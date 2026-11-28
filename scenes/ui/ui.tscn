@@ -27,6 +27,12 @@ autowrap_mode = 3
 autowrap_mode = 3
 theme_override_font_sizes/font_size = 16
 
+[node name="Pistas" type="Label" parent="Faixa/Linhas"]
+visible = false
+theme_type_variation = &"Legenda"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 12
+
 [node name="Rodape" type="PanelContainer" parent="."]
 anchor_left = 0.5
 anchor_right = 0.5

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/isca/isca.gd" id="s"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(22, 18)
+
+[node name="Isca" type="Area2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("s")
+
+[node name="Visual" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="Alvo" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("forma")
+
+[node name="Particulas" type="CPUParticles2D" parent="."]
+position = Vector2(0, -8)
+emitting = false
+amount = 8
+lifetime = 0.65
+one_shot = true
+explosiveness = 0.85
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 90)
+initial_velocity_min = 24.0
+initial_velocity_max = 52.0
+scale_amount_min = 1.5
+scale_amount_max = 3.0
