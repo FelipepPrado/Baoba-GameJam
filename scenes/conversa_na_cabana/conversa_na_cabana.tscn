@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://scenes/conversa_na_cabana/conversa_na_cabana.gd" id="s"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/horizonte.png" id="ceu"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/montanhas.png" id="montanhas"]
+[ext_resource type="PackedScene" path="res://scenes/vila/bosque.tscn" id="bosque"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/tronco.png" id="tronco"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/aldeia_frente.png" id="frente"]
+[ext_resource type="PackedScene" path="res://scenes/vila/rio.tscn" id="rio"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/avo.tres" id="avo"]
 [ext_resource type="Texture2D" path="res://assets/tiles/vila/grama.png" id="grama"]
 [ext_resource type="Texture2D" path="res://assets/tiles/vila/chao.png" id="chao"]
@@ -31,36 +31,35 @@ corner_radius_bottom_left = 4
 script = ExtResource("s")
 
 [node name="Ceu" type="Sprite2D" parent="."]
+z_index = -5
 texture = ExtResource("ceu")
 centered = false
 
-[node name="Montanhas" type="Sprite2D" parent="."]
-texture = ExtResource("montanhas")
-centered = false
+[node name="Bosque" parent="." instance=ExtResource("bosque")]
+position = Vector2(0, 6)
 
 [node name="Tronco" type="Sprite2D" parent="."]
 position = Vector2(655, 160)
 texture = ExtResource("tronco")
 
-[node name="Rio" type="Sprite2D" parent="."]
-position = Vector2(0, 305)
-texture = ExtResource("frente")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 305, 1440, 55)
+[node name="Rio" parent="." instance=ExtResource("rio")]
+position = Vector2(0, 305.4)
 
 [node name="Chao" type="Sprite2D" parent="."]
 position = Vector2(0, 281)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("chao")
 centered = false
 
 [node name="Cabana" type="Sprite2D" parent="."]
-position = Vector2(462, 212)
+position = Vector2(449.9, 198.2)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("casa")
 centered = false
 
 [node name="Avo" type="AnimatedSprite2D" parent="."]
 position = Vector2(492, 279)
+scale = Vector2(1.2, 1.2)
 sprite_frames = ExtResource("avo")
 animation = &"idle"
 autoplay = "idle"
@@ -68,6 +67,7 @@ offset = Vector2(0, -16)
 
 [node name="Neto" type="AnimatedSprite2D" parent="."]
 position = Vector2(532, 279)
+scale = Vector2(1.2, 1.2)
 sprite_frames = ExtResource("neto")
 animation = &"idle"
 autoplay = "idle"
@@ -75,7 +75,8 @@ offset = Vector2(0, -16)
 flip_h = true
 
 [node name="Grama" type="Sprite2D" parent="."]
-position = Vector2(0, 271)
+position = Vector2(0, 269)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("grama")
 centered = false
 

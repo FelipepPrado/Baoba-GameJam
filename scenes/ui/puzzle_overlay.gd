@@ -148,7 +148,8 @@ func _tirar_puzzle() -> void:
 
 
 func _folha() -> Rect2:
-	var tamanho := tamanho_folha.min(size - Vector2(24, 24))
+	var espaco_extra := maxi(0, Opcoes.tamanho_da_letra(16) - 16) * 6.0
+	var tamanho := (tamanho_folha + Vector2(0, espaco_extra)).min(size - Vector2(24, 24))
 	return Rect2((size - tamanho) * 0.5, tamanho)
 
 

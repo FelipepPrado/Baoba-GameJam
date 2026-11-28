@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/vila/camada_paralaxe.gd" id="paralaxe"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/montanhas.png" id="montanhas"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/arvores_distantes.png" id="distantes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/arvores_medias.png" id="medias"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/arvores_proximas.png" id="proximas"]
+
+[node name="Bosque" type="Node2D"]
+
+[node name="Montanhas" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(720, 180)
+texture = ExtResource("montanhas")
+script = ExtResource("paralaxe")
+paralaxe = 0.08
+
+[node name="ArvoresDistantes" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(720, 155)
+texture = ExtResource("distantes")
+script = ExtResource("paralaxe")
+paralaxe = 0.16
+
+[node name="ArvoresMedias" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(720, 171.5)
+texture = ExtResource("medias")
+script = ExtResource("paralaxe")
+paralaxe = 0.34
+
+[node name="ArvoresProximas" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(720, 191.5)
+texture = ExtResource("proximas")
+script = ExtResource("paralaxe")
+paralaxe = 0.56

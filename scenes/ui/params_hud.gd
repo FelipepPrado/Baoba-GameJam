@@ -60,9 +60,11 @@ const PONTEIRO: Array[String] = [
 var satisfacao := 0.0
 ## -1 (só tradição) a 1 (só tecnologia).
 var equilibrio := 0.0
+var _fonte_escalada: int
 var _tween: Tween
 
 func _ready() -> void:
+	_fonte_escalada = Opcoes.tamanho_da_letra(tamanho_fonte)
 	custom_minimum_size = Vector2(largura, (_altura_linha() + altura_barra) * 2.0 + espaco_blocos + 5.0)
 
 ## Atualiza os valores; anima, a não ser quando `imediato`.
@@ -119,12 +121,12 @@ func _draw() -> void:
 
 ## Altura do texto acima de cada barra, com folga para o contorno.
 func _altura_linha() -> float:
-	return tamanho_fonte + contorno_texto + 3.0
+	return _fonte_escalada + contorno_texto + 3.0
 
 func _texto(fonte: Font, texto: String, y: float, w: float, alinhamento: HorizontalAlignment, cor: Color) -> void:
-	var base := Vector2(0.0, y + tamanho_fonte)
-	draw_string_outline(fonte, base, texto, alinhamento, w, tamanho_fonte, contorno_texto, cor_contorno)
-	draw_string(fonte, base, texto, alinhamento, w, tamanho_fonte, cor)
+	var base := Vector2(0.0, y + _fonte_escalada)
+	draw_string_outline(fonte, base, texto, alinhamento, w, _fonte_escalada, contorno_texto, cor_contorno)
+	draw_string(fonte, base, texto, alinhamento, w, _fonte_escalada, cor)
 
 ## Moldura da barra (contorno escuro e fundo); devolve a área interna.
 func _caixa(inicio: float, fim: float, y: float) -> Rect2:

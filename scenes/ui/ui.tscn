@@ -105,18 +105,6 @@ Falante/font_sizes/font_size = 16
 Falante/styles/normal = SubResource("placa_falante")
 PanelContainer/styles/panel = SubResource("caixa")
 
-[sub_resource type="StyleBoxFlat" id="recado"]
-content_margin_left = 9.0
-content_margin_top = 7.0
-content_margin_right = 9.0
-content_margin_bottom = 7.0
-bg_color = Color(0.16, 0.23, 0.2, 0.86)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.79, 0.65, 0.41, 1)
-
 [node name="UI" type="CanvasLayer" unique_id=1108850740]
 layer = 2
 script = ExtResource("s")
@@ -186,36 +174,6 @@ mouse_filter = 2
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("params_hud")
-
-[node name="UltimoRecado" type="PanelContainer" parent="."]
-visible = false
-texture_filter = 2
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -246.0
-offset_top = 10.0
-offset_right = -12.0
-mouse_filter = 2
-theme = ExtResource("tema")
-theme_override_styles/panel = SubResource("recado")
-
-[node name="Conteudo" type="VBoxContainer" parent="UltimoRecado"]
-layout_mode = 2
-theme_override_constants/separation = 3
-
-[node name="Titulo" type="Label" parent="UltimoRecado/Conteudo"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.78, 0.47, 1)
-theme_override_font_sizes/font_size = 10
-text = "ÚLTIMO RECADO"
-
-[node name="Texto" type="Label" parent="UltimoRecado/Conteudo"]
-custom_minimum_size = Vector2(212, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.95, 0.85, 1)
-theme_override_font_sizes/font_size = 11
-autowrap_mode = 3
 
 [node name="Rodape" type="HBoxContainer" parent="." unique_id=457456393]
 visible = false

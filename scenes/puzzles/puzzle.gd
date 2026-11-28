@@ -69,4 +69,4 @@ func _som(metodo: String) -> void:
 
 
 func _texto(posicao: Vector2, texto: String, tamanho: int, cor: Color, largura := -1.0, alinhamento := HORIZONTAL_ALIGNMENT_LEFT) -> void:
-	draw_string(get_theme_default_font(), posicao, texto, alinhamento, largura, tamanho, cor)
+	draw_string(get_theme_default_font(), posicao, texto, alinhamento, largura, Opcoes.tamanho_da_letra(tamanho), cor)
