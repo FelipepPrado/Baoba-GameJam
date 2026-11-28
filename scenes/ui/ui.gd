@@ -1,35 +1,13 @@
 extends CanvasLayer
 
-const COMENTARIOS_CRUZADOS := {
-	"irrigacao": {
-		"cultural": "Vi o mutirão nos canais da Lina — a terra agradece, mas o pessoal voltou bem cansado.",
-		"equilibrada": "As cisternas com gotejamento da Lina ficaram ótimas; água na medida certa.",
-		"extremista": "Aquelas torres da Lina fazem um zumbido estranho... resolvem rápido, mas dão um arrepio.",
-	},
-	"adubo": {
-		"cultural": "A compostagem do Bento trouxe vida de volta ao chão, mesmo levando mais tempo.",
-		"equilibrada": "O biodigestor do Bento surpreendeu todo mundo — simples de cuidar e o solo já reagiu.",
-		"extremista": "Aqueles nanorrobôs do Bento deixam a terra brilhando demais... não sei se confio nisso.",
-	},
-	"praga": {
-		"cultural": "As ervas da Rosa deixaram a aldeia perfumada, embora dê trabalho catar tudo na mão.",
-		"equilibrada": "As joaninhas e placas da Rosa deram conta da horta sem bagunçar o resto da vila.",
-		"extremista": "Os insetos modificados da Rosa limparam tudo num instante, mas ninguém chega perto da horta agora.",
-	},
-}
-
-const AGRADECIMENTOS := {
-	"cultural": "Deu trabalho fazer tudo juntos, mas ficou com a cara da aldeia. Obrigado!",
-	"equilibrada": "Ficou na medida certa — a técnica ajudou sem apagar o nosso jeito. Obrigado!",
-	"extremista": "Funciona sozinho e bem rápido... só espero que a gente não esqueça como se faz.",
-}
+## As falas que mudam conforme as escolhas ficam em cada OpcaoData
+## (resources/problemas/*.tres, grupo "Falas depois da escolha").
+const AGRADECIMENTO_PADRAO := "Olhe o que construímos juntos. Obrigado pela ajuda!"
 
 var aviso := ""
 ## O tutorial de controles some depois da primeira conversa.
 var tutorial_visto := false
 var _pistas: Array[String] = []
-var _ultimo_problema_id := ""
-var _ultima_opcao_id := ""
 @onready var painel: PanelContainer = $MargemDialogo/DialogueBox
 @onready var fala: Label = $MargemDialogo/DialogueBox/Coluna/Fala
 @onready var acoes: VBoxContainer = $MargemDialogo/DialogueBox/Coluna/DecisionOverlay
@@ -84,25 +62,36 @@ func _on_objeto_encontrado() -> void:
 	_pistas.clear()
 	_atualizar()
 
-func _on_construcao_concluida(problema: ProblemaData) -> void:
+func _on_construcao_concluida(_problema: ProblemaData) -> void:
 	_pistas.clear()
-	var opcao: OpcaoData = GameState.resolvidos.get(problema.id)
-	if opcao:
-		_ultimo_problema_id = problema.id
-		_ultima_opcao_id = opcao.id
 	_atualizar()
 
 func _registrar_dica(texto: String) -> void:
-	fala.text = texto
+	fala.text = _com_comentario(_comentario_em_andamento(_problema_aberto), texto) if _problema_aberto else texto
 	if not texto.is_empty() and not _pistas.has(texto):
 		_pistas.append(texto)
 		_atualizar()
 
+## Comentário sobre a obra pronta mais recente, dito por quem não a construiu.
 func _comentario_cruzado(morador_id: String) -> String:
-	if _ultimo_problema_id.is_empty() or _ultimo_problema_id == morador_id:
+	if GameState.resolvidos.is_empty():
 		return ""
-	var por_problema: Dictionary = COMENTARIOS_CRUZADOS.get(_ultimo_problema_id, {})
-	return str(por_problema.get(_ultima_opcao_id, ""))
+	var ultimo: String = GameState.resolvidos.keys().back()
+	if ultimo == morador_id:
+		return ""
+	return GameState.resolvidos[ultimo].comentario_pronto
+
+## Comentário sobre a solução em andamento, dito por quem não pediu a obra.
+func _comentario_em_andamento(morador: ProblemaData) -> String:
+	if not GameState.escolhida or morador == GameState.ativo:
+		return ""
+	return GameState.escolhida.comentario_em_andamento
+
+## Junta um comentário antes da fala, separado por uma linha em branco.
+func _com_comentario(comentario: String, texto: String) -> String:
+	if comentario.is_empty():
+		return texto
+	return comentario if texto.is_empty() else "%s\n\n%s" % [comentario, texto]
 
 func _tendencia_equilibrio() -> String:
 	if GameState.equilibrio <= -6:
@@ -151,17 +140,16 @@ func _abrir(morador: ProblemaData) -> void:
 		GameState.Etapa.LIVRE:
 			if GameState.resolvidos.has(morador.id):
 				var resolvida: OpcaoData = GameState.resolvidos[morador.id]
-				fala.text = str(AGRADECIMENTOS.get(resolvida.id, "Olhe o que construímos juntos. Obrigado pela ajuda!"))
+				fala.text = resolvida.agradecimento if not resolvida.agradecimento.is_empty() else AGRADECIMENTO_PADRAO
 			else:
-				var comentario := _comentario_cruzado(morador.id)
-				fala.text = ("%s\n\n%s" % [comentario, morador.relato]) if not comentario.is_empty() else morador.relato
+				fala.text = _com_comentario(_comentario_cruzado(morador.id), morador.relato)
 		GameState.Etapa.BUSCANDO: fala.text = ""
 		GameState.Etapa.RETORNANDO:
 			if morador == GameState.ativo:
 				fala.text = "Você encontrou! Vamos começar a construção?"
 				_botao("Entregar " + GameState.escolhida.objeto, Events.entrega_pedida.emit)
 			else:
-				fala.text = "%s está esperando. Leve o objeto até lá." % GameState.ativo.morador
+				fala.text = _com_comentario(_comentario_em_andamento(morador), "%s está esperando. Leve o objeto até lá." % GameState.ativo.morador)
 	_problema_aberto = morador
 	var com_aparelho := GameState.etapa == GameState.Etapa.LIVRE and not GameState.resolvidos.has(morador.id)
 	if not com_aparelho:

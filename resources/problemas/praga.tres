@@ -21,6 +21,9 @@ construcao = ExtResource("c0")
 posicao = Vector2(749, 255)
 satisfacao = 13
 equilibrio = -13
+comentario_em_andamento = "A Rosa está ensinando quais ervas espantam as pragas. Vou ajudar a plantar."
+comentario_pronto = "As ervas da Rosa deixaram a aldeia perfumada, embora dê trabalho catar tudo na mão."
+agradecimento = "A horta está cheirosa e protegida. Foi trabalho de muitas mãos. Obrigada!"
 
 [sub_resource type="Resource" id="op1"]
 script = ExtResource("o")
@@ -35,6 +38,9 @@ construcao = ExtResource("c1")
 posicao = Vector2(1178, 259)
 satisfacao = 9
 equilibrio = -2
+comentario_em_andamento = "Joaninhas para a horta da Rosa! Elas comem as pragas e não fazem mal a ninguém."
+comentario_pronto = "As joaninhas e as armadilhas da Rosa deram conta da horta sem bagunçar o resto da vila."
+agradecimento = "As joaninhas fazem o serviço e eu continuo cuidando de tudo de perto. Obrigada!"
 
 [sub_resource type="Resource" id="op2"]
 script = ExtResource("o")
@@ -49,6 +55,9 @@ construcao = ExtResource("c2")
 posicao = Vector2(230, 250)
 satisfacao = 8
 equilibrio = 13
+comentario_em_andamento = "Insetos feitos em laboratório na horta da Rosa... tomara que fiquem só lá."
+comentario_pronto = "Os insetos modificados da Rosa limparam tudo num instante, mas ninguém chega perto da horta agora."
+agradecimento = "Não sobrou uma praga... nem uma borboleta. Está limpo, mas tão quieto."
 
 [resource]
 script = ExtResource("p")

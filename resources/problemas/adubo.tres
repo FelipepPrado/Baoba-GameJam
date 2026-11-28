@@ -21,6 +21,9 @@ construcao = ExtResource("c0")
 posicao = Vector2(1238, 251)
 satisfacao = 9
 equilibrio = -12
+comentario_em_andamento = "O Bento pediu para todo mundo separar cascas e restos. A terra vai descansar um tempo."
+comentario_pronto = "A compostagem do Bento trouxe vida de volta ao chão, mesmo levando mais tempo."
+agradecimento = "A terra está respirando de novo. Devagar, do jeito que ela gosta. Obrigado!"
 
 [sub_resource type="Resource" id="op1"]
 script = ExtResource("o")
@@ -35,6 +38,9 @@ construcao = ExtResource("c1")
 posicao = Vector2(272, 253)
 satisfacao = 10
 equilibrio = 3
+comentario_em_andamento = "O Bento vai transformar as sobras da aldeia em adubo e ainda medir o solo. Quero ver isso."
+comentario_pronto = "O biodigestor do Bento surpreendeu todo mundo. Simples de cuidar, e o solo já reagiu."
+agradecimento = "O medidor confirma o que minhas mãos já sentiam. Ficou bom demais. Obrigado!"
 
 [sub_resource type="Resource" id="op2"]
 script = ExtResource("o")
@@ -49,6 +55,9 @@ construcao = ExtResource("c2")
 posicao = Vector2(696, 253)
 satisfacao = 14
 equilibrio = 15
+comentario_em_andamento = "Robôs pequenininhos dentro da terra... será que as minhocas vão gostar?"
+comentario_pronto = "Aqueles nanorrobôs do Bento deixam a terra brilhando demais... não sei se confio nisso."
+agradecimento = "A colheita vai ser enorme... mas a terra já não tem cheiro de terra."
 
 [resource]
 script = ExtResource("p")

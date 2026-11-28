@@ -12,3 +12,13 @@ extends Resource
 @export var dica_referencia: String
 @export var satisfacao: int
 @export var equilibrio: int
+
+@export_group("Falas depois da escolha")
+## Os outros moradores comentam enquanto a obra não fica pronta.
+## Aparece antes da pista na busca e quando o objeto está sendo levado.
+@export_multiline var comentario_em_andamento: String
+## Os outros moradores comentam depois que a obra fica pronta.
+## Aparece antes do relato de quem ainda tem problema.
+@export_multiline var comentario_pronto: String
+## O próprio morador, ao conversar de novo depois da obra pronta.
+@export_multiline var agradecimento: String
