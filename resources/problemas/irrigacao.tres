@@ -21,6 +21,9 @@ construcao = ExtResource("c0")
 posicao = Vector2(221, 256)
 satisfacao = 11
 equilibrio = -10
+comentario_em_andamento = "A Lina está chamando todo mundo para abrir os canais. Amanhã cedo eu levo minha enxada."
+comentario_pronto = "Vi o mutirão nos canais da Lina. A terra agradece, mas o pessoal voltou bem cansado."
+agradecimento = "Os canais ficaram com a cara da aldeia. Deu trabalho, mas cavamos juntos. Obrigada!"
 
 [sub_resource type="Resource" id="op1"]
 script = ExtResource("o")
@@ -35,6 +38,9 @@ construcao = ExtResource("c1")
 posicao = Vector2(757, 250)
 satisfacao = 9
 equilibrio = 2
+comentario_em_andamento = "Dizem que a Lina vai guardar a chuva em cisternas e soltar gota por gota. Esperto, né?"
+comentario_pronto = "As cisternas com gotejamento da Lina ficaram ótimas. Água na medida certa."
+agradecimento = "A água chega na hora certa e ninguém precisou esquecer o que sabia. Obrigada!"
 
 [sub_resource type="Resource" id="op2"]
 script = ExtResource("o")
@@ -49,6 +55,9 @@ construcao = ExtResource("c2")
 posicao = Vector2(1168, 254)
 satisfacao = 13
 equilibrio = 14
+comentario_em_andamento = "Torres que mandam na chuva? Fico pensando no que o seu avô diria disso..."
+comentario_pronto = "Aquelas torres da Lina fazem um zumbido estranho... resolvem rápido, mas dão um arrepio."
+agradecimento = "A chuva agora vem quando a torre quer. Funciona, mas sinto falta de olhar o céu."
 
 [resource]
 script = ExtResource("p")
