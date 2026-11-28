@@ -19,6 +19,7 @@ func _ready() -> void:
 	Events.entrega_pedida.connect(_entregar)
 	Events.conversa_terminada.connect(func() -> void: interlocutor = null)
 	Events.construcao_concluida.connect(_concluir)
+	GameState.salvar()
 
 func _physics_process(_delta: float) -> void:
 	var perto: Morador = null

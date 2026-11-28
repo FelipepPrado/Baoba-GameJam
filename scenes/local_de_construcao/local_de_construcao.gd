@@ -5,6 +5,10 @@ extends Node2D
 
 func _ready() -> void:
 	Events.construcao_iniciada.connect(_construir)
+	## Partida continuada: o que ja estava construido aparece pronto.
+	var pronta: OpcaoData = GameState.resolvidos.get(problema.id)
+	if pronta:
+		visual.texture = pronta.construcao
 
 func _construir(entregue: ProblemaData, opcao: OpcaoData) -> void:
 	if entregue != problema:

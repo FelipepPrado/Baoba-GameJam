@@ -12,6 +12,9 @@ func _ready() -> void:
 	Events.objeto_encontrado.connect(hide)
 	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void: em_conversa = true)
 	Events.conversa_terminada.connect(func() -> void: em_conversa = false)
+	## Partida continuada no meio de uma busca: o objeto da escolha volta a aparecer.
+	if GameState.etapa == GameState.Etapa.BUSCANDO:
+		_ativar(GameState.ativo, GameState.escolhida)
 
 func _ativar(iniciado: ProblemaData, escolha: OpcaoData) -> void:
 	visible = problema == iniciado and opcao == escolha
