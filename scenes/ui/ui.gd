@@ -14,8 +14,6 @@ var aviso := ""
 ## Quantas falas o jogador já avançou; depois de algumas, o "continuar" vira só a seta.
 static var _avancos := 0
 var _em_conversa := false
-var _ultimo_recado := ""
-var _recado_ao_fechar := ""
 ## Falas da conversa aberta, mostradas uma por vez.
 var _falas: Array[String] = []
 ## Moradores que já contaram o problema: na volta, só repetem o pedido.
@@ -35,8 +33,6 @@ var _hud_na_conversa := false
 @onready var params_hud: ParamsHud = $Faixa/Linhas/ParamsHUD
 @onready var rodape: HBoxContainer = $Rodape
 @onready var prompt: Label = $Rodape/InteractPrompt
-@onready var painel_recado: PanelContainer = $UltimoRecado
-@onready var texto_recado: Label = $UltimoRecado/Conteudo/Texto
 
 @export_group("Diálogo")
 ## Falas avançadas até o aviso de continuar virar só a seta.
@@ -71,8 +67,6 @@ signal _avancou
 
 func _ready() -> void:
 	_calcular_maximos()
-	if GameState.ativo and GameState.escolhida:
-		_guardar_recado("%s: %s" % [GameState.ativo.morador, GameState.escolhida.descricao])
 	Events.conversa_iniciada.connect(_abrir)
 	blueprint.escolhida.connect(func(opcao: OpcaoData) -> void: Events.escolha_pedida.emit(opcao))
 	blueprint.adiada.connect(Events.conversa_terminada.emit)
@@ -83,13 +77,11 @@ func _ready() -> void:
 	puzzle_overlay.resolvido.connect(Events.puzzle_resolvido.emit)
 	Events.construcao_iniciada.connect(func(_p: ProblemaData, _o: OpcaoData) -> void: Events.conversa_terminada.emit())
 	Events.construcao_concluida.connect(_on_construcao_concluida)
-	Events.objeto_encontrado.connect(_on_objeto_encontrado)
 	Events.parametros_mudaram.connect(_atualizar)
 	Events.aviso_mudou.connect(func(texto: String) -> void: aviso = texto; _atualizar_aviso())
 	_atualizar()
 
-func _on_opcao_escolhida(p: ProblemaData, o: OpcaoData) -> void:
-	_recado_ao_fechar = "%s: %s" % [p.morador, o.descricao]
+func _on_opcao_escolhida(_p: ProblemaData, _o: OpcaoData) -> void:
 	Events.conversa_terminada.emit()
 
 ## Depois da entrega a conversa continua aberta (faixas e zoom) e o aparelho
@@ -99,14 +91,8 @@ func _abrir_puzzle(problema: ProblemaData, opcao: OpcaoData) -> void:
 	painel.hide()
 	puzzle_overlay.mostrar(problema, opcao)
 
-func _on_objeto_encontrado() -> void:
-	if GameState.ativo and GameState.escolhida:
-		_guardar_recado("%s: %s" % [GameState.ativo.morador, GameState.escolhida.descricao])
-	_atualizar()
-
 func _on_construcao_concluida(problema: ProblemaData) -> void:
 	_retorno_de = problema.id
-	_ultimo_recado = ""
 	_atualizar()
 
 func _registrar_dica(texto: String, _pista: String) -> void:
@@ -179,20 +165,6 @@ func _atualizar() -> void:
 	)
 	_hud_iniciado = true
 	_atualizar_aviso()
-	_atualizar_recado()
-
-func _guardar_recado(texto: String) -> void:
-	var mensagem := texto.replace("\n", " ").strip_edges()
-	if mensagem.is_empty():
-		return
-	_ultimo_recado = mensagem
-	texto_recado.text = mensagem
-	_atualizar_recado()
-
-func _atualizar_recado() -> void:
-	painel_recado.visible = not _ultimo_recado.is_empty() and not _em_conversa \
-		and GameState.etapa != GameState.Etapa.MONTANDO \
-		and GameState.etapa != GameState.Etapa.CONSTRUINDO
 
 ## Rodapé: o aviso da vila com as teclas desenhadas no meio do texto.
 func _atualizar_aviso() -> void:
@@ -239,8 +211,6 @@ func _abrir(morador: ProblemaData) -> void:
 		filho.queue_free()
 	painel.show()
 	_em_conversa = true
-	_recado_ao_fechar = ""
-	_atualizar_recado()
 	rodape.hide()
 	_problema_aberto = morador
 	_falas.clear()
@@ -294,15 +264,6 @@ func _fechar() -> void:
 	painel.hide()
 	blueprint.esconder()
 	_em_conversa = false
-	if not _recado_ao_fechar.is_empty():
-		_guardar_recado(_recado_ao_fechar)
-	elif not _falas.is_empty():
-		var origem: String = _problema_aberto.morador if _problema_aberto else "Aldeia"
-		var ultima_fala: String = _falas.back()
-		if ultima_fala.begins_with(PREFIXO_NETO) or ultima_fala.begins_with(PREFIXO_APARELHO):
-			_guardar_recado(ultima_fala)
-		else:
-			_guardar_recado("%s: %s" % [origem, ultima_fala])
 	_atualizar()
 	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD)
 	tween.tween_property(faixa_topo, "offset_bottom", 0.0, duracao_faixas)

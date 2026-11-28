@@ -69,7 +69,6 @@ Os finais são decididos em `final.gd`, com limites `@export` (provisórios: 15 
 Vila (Node2D)
 ├── Fundo (ParallaxBackground)
 ├── Cenario (TileMapLayer)
-├── CasaDoAvo (Sprite2D)
 ├── GrandeArvore
 │   ├── Tronco (Sprite2D)
 │   └── Copa (Sprite2D)

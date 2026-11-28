@@ -7,7 +7,8 @@
 script = ExtResource("s")
 
 [node name="Visual" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -16)
+position = Vector2(0, -19.2)
+scale = Vector2(1.2, 1.2)
 
 [node name="Status" type="Label" parent="."]
 visible = false

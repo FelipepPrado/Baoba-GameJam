@@ -109,7 +109,8 @@ func esconder() -> void:
 
 
 func _folha() -> Rect2:
-	var tamanho := tamanho_folha.min(size - Vector2(24, 24))
+	var espaco_extra := maxi(0, Opcoes.tamanho_da_letra(16) - 16) * 15.0
+	var tamanho := (tamanho_folha + Vector2(0, espaco_extra)).min(size - Vector2(24, 24))
 	return Rect2((size - tamanho) * 0.5, tamanho)
 
 
@@ -130,7 +131,8 @@ func _draw() -> void:
 
 func _planta(opcao: OpcaoData, rotulo: String) -> Button:
 	var cartao := Button.new()
-	cartao.custom_minimum_size = tamanho_planta
+	var espaco_extra := maxi(0, Opcoes.tamanho_da_letra(14) - 14) * 8.0
+	cartao.custom_minimum_size = tamanho_planta + Vector2(0, espaco_extra)
 	cartao.add_theme_stylebox_override("normal", _estilo(Color(cor_linha, 0.45), 0.0))
 	cartao.add_theme_stylebox_override("hover", _estilo(cor_linha, 0.08))
 	cartao.add_theme_stylebox_override("focus", _estilo(Color(1.0, 0.86, 0.5), 0.1))
@@ -158,7 +160,8 @@ func _planta(opcao: OpcaoData, rotulo: String) -> Button:
 	desenho.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	desenho.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	desenho.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	desenho.custom_minimum_size = Vector2(0, 92)
+	# Reserva mais espaço para a descrição quando a fonte aumenta.
+	desenho.custom_minimum_size = Vector2(0, 92.0 - espaco_extra * 0.4)
 	desenho.material = _material_desenho()
 	desenho.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	coluna.add_child(desenho)

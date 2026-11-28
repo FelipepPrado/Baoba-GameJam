@@ -24,11 +24,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_3.png" id="casa_figma_3"]
 [ext_resource type="Script" path="res://scenes/vila/grande_arvore.gd" id="arvore"]
 [ext_resource type="Script" path="res://scenes/vila/camada_paralaxe.gd" id="paralaxe"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/montanhas.png" id="montanhas"]
+[ext_resource type="PackedScene" path="res://scenes/vila/bosque.tscn" id="bosque"]
 [ext_resource type="Script" path="res://scenes/vila/atmosfera.gd" id="atmosfera"]
 [ext_resource type="Script" path="res://scenes/vila/efeitos_sonoros.gd" id="sfx"]
 [ext_resource type="PackedScene" path="res://scenes/isca/isca.tscn" id="isca"]
-[ext_resource type="PackedScene" path="res://scenes/casa_do_avo/casa_do_avo.tscn" id="casa_avo"]
 [ext_resource type="Script" path="res://scenes/vila/ciclo_do_ceu.gd" id="ciclo"]
 [ext_resource type="Script" path="res://resources/fase_do_ceu.gd" id="fase_do_ceu"]
 [ext_resource type="Resource" path="res://resources/ceu/0_manha.tres" id="ceu0"]
@@ -36,11 +35,13 @@
 [ext_resource type="Resource" path="res://resources/ceu/2_por_do_sol.tres" id="ceu2"]
 [ext_resource type="Resource" path="res://resources/ceu/3_anoitecer.tres" id="ceu3"]
 
+[ext_resource type="PackedScene" path="res://scenes/vila/rio.tscn" id="rio"]
+
 [node name="Vila" type="Node2D"]
 script = ExtResource("s")
 
 [node name="Fundo" type="Sprite2D" parent="."]
-z_index = -3
+z_index = -5
 position = Vector2(720, 180)
 texture = ExtResource("f")
 script = ExtResource("paralaxe")
@@ -60,75 +61,76 @@ position = Vector2(0, -200)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("c")
 
-[node name="Montanhas" type="Sprite2D" parent="."]
-z_index = -2
-position = Vector2(720, 180)
-texture = ExtResource("montanhas")
-script = ExtResource("paralaxe")
-paralaxe = 0.32
+[node name="Bosque" parent="." instance=ExtResource("bosque")]
 
 [node name="PrimeiroPlano" type="Node2D" parent="."]
 
-[node name="Rio" type="Sprite2D" parent="PrimeiroPlano"]
-position = Vector2(0, 305)
-centered = false
-texture = ExtResource("frente")
-region_enabled = true
-region_rect = Rect2(0, 305, 1440, 55)
+[node name="Rio" parent="PrimeiroPlano" instance=ExtResource("rio")]
+position = Vector2(0, 299.4)
 
 [node name="ChaoOeste" type="Sprite2D" parent="PrimeiroPlano"]
 position = Vector2(0, 275)
+scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("chao_figma")
 
 [node name="ChaoLeste" type="Sprite2D" parent="PrimeiroPlano"]
-position = Vector2(817, 275)
+position = Vector2(980.4, 275)
+scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("chao_figma")
 
 [node name="GramaOeste" type="Sprite2D" parent="PrimeiroPlano"]
 z_index = 2
-position = Vector2(0, 265)
+position = Vector2(0, 263)
+scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("grama_figma")
 
 [node name="GramaLeste" type="Sprite2D" parent="PrimeiroPlano"]
 z_index = 2
-position = Vector2(818, 265)
+position = Vector2(981.6, 263)
+scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("grama_figma")
 
 [node name="CasaOeste" type="Sprite2D" parent="PrimeiroPlano"]
-position = Vector2(30, 206)
+position = Vector2(17.9, 192.2)
+scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("casa_figma_2")
 
 [node name="CasaCentro" type="Sprite2D" parent="PrimeiroPlano"]
-position = Vector2(480, 206)
+position = Vector2(467.9, 192.2)
+scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("casa_figma_1")
 
 [node name="CasaLeste" type="Sprite2D" parent="PrimeiroPlano"]
-position = Vector2(1030, 196)
+position = Vector2(1015.1, 180.2)
+scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("casa_figma_3")
 
 [node name="Poco" type="Sprite2D" parent="PrimeiroPlano"]
-position = Vector2(269, 223)
+position = Vector2(265.3, 214.2)
+scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("frente")
 region_enabled = true
 region_rect = Rect2(269, 226, 37, 44)
 
 [node name="Pedra" type="Sprite2D" parent="PrimeiroPlano"]
-position = Vector2(716, 225)
+position = Vector2(712.5, 216.6)
+scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("frente")
 region_enabled = true
 region_rect = Rect2(716, 228, 35, 42)
 
 [node name="Cestos" type="Sprite2D" parent="PrimeiroPlano"]
-position = Vector2(1190, 243)
+position = Vector2(1185.3, 238)
+scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("frente")
 region_enabled = true
@@ -136,6 +138,7 @@ region_rect = Rect2(1190, 246, 47, 25)
 
 [node name="Obra_irrigacao" parent="." instance=ExtResource("local_de_construcao")]
 position = Vector2(235, 269)
+scale = Vector2(1.2, 1.2)
 problema = ExtResource("irrigacao")
 
 [node name="NPC_irrigacao" parent="." groups=["moradores"] instance=ExtResource("npc")]
@@ -146,6 +149,7 @@ tipo_dica = 0
 
 [node name="Obra_adubo" parent="." instance=ExtResource("local_de_construcao")]
 position = Vector2(771, 269)
+scale = Vector2(1.2, 1.2)
 problema = ExtResource("adubo")
 
 [node name="NPC_adubo" parent="." groups=["moradores"] instance=ExtResource("npc")]
@@ -156,6 +160,7 @@ tipo_dica = 1
 
 [node name="Obra_praga" parent="." instance=ExtResource("local_de_construcao")]
 position = Vector2(1305, 269)
+scale = Vector2(1.2, 1.2)
 problema = ExtResource("praga")
 
 [node name="NPC_praga" parent="." groups=["moradores"] instance=ExtResource("npc")]
@@ -175,48 +180,55 @@ script = ExtResource("sfx")
 
 [node name="Isca_oeste_moita" parent="." instance=ExtResource("isca")]
 position = Vector2(90, 274)
+scale = Vector2(1.2, 1.2)
 tipo = 0
 
 [node name="Isca_oeste_vaso" parent="." instance=ExtResource("isca")]
 position = Vector2(345, 272)
+scale = Vector2(1.2, 1.2)
 tipo = 1
 
 [node name="Isca_centro_moita" parent="." instance=ExtResource("isca")]
 position = Vector2(560, 274)
+scale = Vector2(1.2, 1.2)
 tipo = 0
-
-[node name="CasaDoAvo" parent="." instance=ExtResource("casa_avo")]
-position = Vector2(500, 274)
 
 [node name="Isca_centro_cesto" parent="." instance=ExtResource("isca")]
 position = Vector2(885, 272)
+scale = Vector2(1.2, 1.2)
 tipo = 2
 
 [node name="Isca_leste_vaso" parent="." instance=ExtResource("isca")]
 position = Vector2(1060, 272)
+scale = Vector2(1.2, 1.2)
 tipo = 1
 
 [node name="Isca_leste_moita" parent="." instance=ExtResource("isca")]
 position = Vector2(1365, 274)
+scale = Vector2(1.2, 1.2)
 tipo = 0
 
 [node name="Vestigio_placa" parent="." instance=ExtResource("isca")]
 position = Vector2(435, 274)
+scale = Vector2(1.2, 1.2)
 tipo = 3
 falas = PackedStringArray("Placa corroída: “...SETOR AGRÍCOLA 04 — ACESSO AUTOMATIZADO...”", "O avô contou que quase ninguém punha a mão na terra no velho mundo.")
 
 [node name="Vestigio_carcaca" parent="." instance=ExtResource("isca")]
 position = Vector2(625, 274)
+scale = Vector2(1.2, 1.2)
 tipo = 4
 falas = PackedStringArray("Um visor quebrado entre as raízes. Ainda reflete a copa da Grande Árvore.", "No velho mundo, olhavam para vidros como este o dia inteiro.")
 
 [node name="Vestigio_poste" parent="." instance=ExtResource("isca")]
 position = Vector2(965, 274)
+scale = Vector2(1.2, 1.2)
 tipo = 5
 falas = PackedStringArray("Um poste de cabos partidos tomado por musgo. Os pássaros fazem ninho no topo.", "Quando a rede caiu, a aldeia reaprendeu a se ouvir de perto.")
 
 [node name="Vestigio_terminal" parent="." instance=ExtResource("isca")]
 position = Vector2(1408, 274)
+scale = Vector2(1.2, 1.2)
 tipo = 4
 falas = PackedStringArray("Caixa de energia selada pela ferrugem. O aparelho no seu ouvido vibra de leve.", "“A máquina não sabe quando parar”, dizia o avô. “Só a gente sabe.”")
 
@@ -224,7 +236,7 @@ falas = PackedStringArray("Caixa de energia selada pela ferrugem. O aparelho no 
 script = ExtResource("ciclo")
 fases = Array[ExtResource("fase_do_ceu")]([ExtResource("ceu0"), ExtResource("ceu1"), ExtResource("ceu2"), ExtResource("ceu3")])
 ceu = NodePath("../Fundo")
-distante = NodePath("../Montanhas")
+distante = NodePath("../Bosque")
 arvore = NodePath("../GrandeArvore")
 mundo = NodePath("../PrimeiroPlano")
 

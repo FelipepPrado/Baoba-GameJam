@@ -6,14 +6,14 @@ extends RefCounted
 ## Não é autoload: o menu inicial chama Opcoes.iniciar(get_tree()) uma vez, ao abrir o jogo.
 
 enum Comandos { SETAS_E_WASD, SO_SETAS, SO_WASD }
-enum Letra { PEQUENA, MEDIA, GRANDE }
+enum Letra { PEQUENA, MEDIA, GRANDE, MUITO_GRANDE }
 
 const ARQUIVO := "user://configuracoes.cfg"
 const META_FONTE_BASE := &"fonte_base"
 const NOMES_COMANDOS: Array[String] = ["Setas e WASD", "Só setas", "Só WASD"]
-const NOMES_LETRA: Array[String] = ["Pequena", "Média", "Grande"]
+const NOMES_LETRA: Array[String] = ["Pequena", "Média", "Grande", "Muito grande"]
 ## Quanto cada tamanho multiplica as fontes do jogo. Calibre aqui.
-const ESCALA_LETRA: Array[float] = [0.85, 1.0, 1.3]
+const ESCALA_LETRA: Array[float] = [0.85, 1.0, 1.3, 1.5]
 
 static var comandos: Comandos = Comandos.SETAS_E_WASD
 static var letra: Letra = Letra.MEDIA
@@ -57,6 +57,9 @@ static func definir_letra(valor: Letra) -> void:
 	if _arvore:
 		_escalar_fontes(_arvore.root)
 
+static func tamanho_da_letra(base: int) -> int:
+	return maxi(1, roundi(base * ESCALA_LETRA[letra]))
+
 static func aplicar_som() -> void:
 	var barramento := AudioServer.get_bus_index("Master")
 	AudioServer.set_bus_mute(barramento, mudo or volume <= 0.0)
@@ -85,7 +88,7 @@ static func _escalar(controle: Control) -> void:
 	if not controle.has_meta(META_FONTE_BASE):
 		controle.set_meta(META_FONTE_BASE, controle.get_theme_font_size(tema_item))
 	var base: int = controle.get_meta(META_FONTE_BASE)
-	controle.add_theme_font_size_override(tema_item, maxi(1, roundi(base * ESCALA_LETRA[letra])))
+	controle.add_theme_font_size_override(tema_item, tamanho_da_letra(base))
 
 ## ---- Arquivo ----
 

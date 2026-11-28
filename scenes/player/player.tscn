@@ -8,7 +8,8 @@ script = ExtResource("s")
 camera_conversa_y = -30.0
 
 [node name="Visual" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -16)
+position = Vector2(0, -19.2)
+scale = Vector2(1.2, 1.2)
 sprite_frames = ExtResource("quadros")
 animation = &"idle"
 autoplay = "idle"

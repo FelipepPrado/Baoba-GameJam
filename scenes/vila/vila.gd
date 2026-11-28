@@ -37,9 +37,6 @@ func _physics_process(_delta: float) -> void:
 func _aviso_do_lugar() -> String:
 	if proximo:
 		return "[E] Conversar com %s" % proximo.problema.morador
-	var casa := get_node_or_null("CasaDoAvo") as CasaDoAvo
-	if casa and absf(player.position.x - casa.position.x) <= casa.alcance_tecla:
-		return "[E] Ouvir o Sinal do Avô"
 	return ""
 
 func _avisar(texto: String) -> void:
