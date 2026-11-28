@@ -3,10 +3,54 @@
 [ext_resource type="Script" path="res://scenes/ui/ui.gd" id="s"]
 
 [ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
+[ext_resource type="Script" path="res://scenes/ui/blueprint.gd" id="blueprint"]
 
 [node name="UI" type="CanvasLayer"]
 layer = 2
 script = ExtResource("s")
+
+[node name="Cinematica" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Brilho" type="ColorRect" parent="Cinematica"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.25, 0.78, 1, 0)
+
+[node name="Varredura" type="ColorRect" parent="Cinematica"]
+visible = false
+anchor_bottom = 1.0
+offset_right = 3.0
+mouse_filter = 2
+color = Color(0.45, 0.88, 1, 0.85)
+
+[node name="FaixaTopo" type="ColorRect" parent="Cinematica"]
+anchor_right = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.04, 0.035, 0.94)
+
+[node name="FaixaBase" type="ColorRect" parent="Cinematica"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.04, 0.035, 0.94)
+
+[node name="Aparelho" type="Label" parent="Cinematica"]
+modulate = Color(1, 1, 1, 0)
+offset_left = 16.0
+offset_top = 9.0
+offset_right = 400.0
+offset_bottom = 27.0
+texture_filter = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.25, 0.4, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "APARELHO ATIVADO  ·  analisando soluções"
 
 [node name="Faixa" type="PanelContainer" parent="."]
 anchor_right = 0.54
@@ -75,4 +119,19 @@ theme_type_variation = &"Legenda"
 autowrap_mode = 3
 theme_override_font_sizes/font_size = 14
 
+[node name="Avancar" type="Label" parent="MargemDialogo/DialogueBox/Coluna"]
+visible = false
+theme_type_variation = &"Legenda"
+horizontal_alignment = 2
+text = "Enter ou clique  ·  continuar"
+
 [node name="DecisionOverlay" type="VBoxContainer" parent="MargemDialogo/DialogueBox/Coluna"]
+
+[node name="Blueprint" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("tema")
+texture_filter = 2
+script = ExtResource("blueprint")

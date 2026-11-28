@@ -49,4 +49,4 @@ func _entregar() -> void:
 
 func _concluir(_problema: ProblemaData) -> void:
 	if GameState.resolvidos.size() == moradores.size():
-		get_tree().change_scene_to_file.call_deferred("res://scenes/final/final.tscn")
+		Transicao.ir_para(get_tree(), "res://scenes/final/final.tscn", 1.2)
