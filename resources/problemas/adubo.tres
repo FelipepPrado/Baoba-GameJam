@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="ProblemaData" format=3]
+[ext_resource type="Script" path="res://resources/problema_data.gd" id="p"]
+[ext_resource type="Script" path="res://resources/opcao_data.gd" id="o"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/cesto.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/obra_3.png" id="c0"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/frasco.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/obra_4.png" id="c1"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/capsula.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/obra_5.png" id="c2"]
+
+[sub_resource type="Resource" id="op0"]
+script = ExtResource("o")
+id = "cultural"
+descricao = "Preparar compostagem e descansar a terra"
+objeto = "cesto de palha"
+dica_posicao = "Procure na ponta leste da aldeia."
+dica_formato = "É largo na boca e estreito no fundo."
+dica_referencia = "Olhe em volta dos cestos de palha."
+textura = ExtResource("t0")
+construcao = ExtResource("c0")
+posicao = Vector2(1238, 251)
+satisfacao = 8
+equilibrio = -12
+
+[sub_resource type="Resource" id="op1"]
+script = ExtResource("o")
+id = "equilibrada"
+descricao = "Montar um biodigestor com medidor de pH"
+objeto = "frasco de amostra"
+dica_posicao = "Procure no lado oeste da aldeia."
+dica_formato = "Tem base larga e um gargalo curto."
+dica_referencia = "Dê uma olhada perto do poço coberto."
+textura = ExtResource("t1")
+construcao = ExtResource("c1")
+posicao = Vector2(272, 253)
+satisfacao = 12
+equilibrio = 0
+
+[sub_resource type="Resource" id="op2"]
+script = ExtResource("o")
+id = "extremista"
+descricao = "Distribuir nanorrobôs no solo"
+objeto = "cápsula"
+dica_posicao = "Procure no centro da aldeia."
+dica_formato = "É oval e tem uma faixa no meio."
+dica_referencia = "Vi algo junto da pedra alta."
+textura = ExtResource("t2")
+construcao = ExtResource("c2")
+posicao = Vector2(696, 253)
+satisfacao = 7
+equilibrio = 12
+
+[resource]
+script = ExtResource("p")
+id = "adubo"
+morador = "Bento"
+relato = "A terra está cansada. O que podemos devolver a ela?"
+opcoes = Array[ExtResource("o")]([SubResource("op0"), SubResource("op1"), SubResource("op2")])

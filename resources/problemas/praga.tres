@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="ProblemaData" format=3]
+[ext_resource type="Script" path="res://resources/problema_data.gd" id="p"]
+[ext_resource type="Script" path="res://resources/opcao_data.gd" id="o"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/ramo.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/obra_6.png" id="c0"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/placa.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/obra_7.png" id="c1"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/estojo.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/obra_8.png" id="c2"]
+
+[sub_resource type="Resource" id="op0"]
+script = ExtResource("o")
+id = "cultural"
+descricao = "Plantar ervas repelentes e catar as pragas"
+objeto = "ramo de erva"
+dica_posicao = "Procure no centro da aldeia."
+dica_formato = "Duas folhas saem dos lados de um talo."
+dica_referencia = "Vi algo junto da pedra alta."
+textura = ExtResource("t0")
+construcao = ExtResource("c0")
+posicao = Vector2(749, 255)
+satisfacao = 8
+equilibrio = -12
+
+[sub_resource type="Resource" id="op1"]
+script = ExtResource("o")
+id = "equilibrada"
+descricao = "Usar joaninhas e armadilhas adesivas"
+objeto = "placa adesiva"
+dica_posicao = "Procure na ponta leste da aldeia."
+dica_formato = "É um retângulo dourado com uma borda escura."
+dica_referencia = "Olhe em volta dos cestos de palha."
+textura = ExtResource("t1")
+construcao = ExtResource("c1")
+posicao = Vector2(1178, 259)
+satisfacao = 12
+equilibrio = 0
+
+[sub_resource type="Resource" id="op2"]
+script = ExtResource("o")
+id = "extremista"
+descricao = "Soltar insetos predadores modificados"
+objeto = "estojo de criação"
+dica_posicao = "Procure no lado oeste da aldeia."
+dica_formato = "É uma caixa comprida com um fecho no meio."
+dica_referencia = "Dê uma olhada perto do poço coberto."
+textura = ExtResource("t2")
+construcao = ExtResource("c2")
+posicao = Vector2(230, 250)
+satisfacao = 7
+equilibrio = 12
+
+[resource]
+script = ExtResource("p")
+id = "praga"
+morador = "Rosa"
+relato = "As folhas amanheceram furadas. Como protegemos a horta?"
+opcoes = Array[ExtResource("o")]([SubResource("op0"), SubResource("op1"), SubResource("op2")])

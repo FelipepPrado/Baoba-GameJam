@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/ui.gd" id="s"]
+
+[ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("s")
+
+[node name="Faixa" type="PanelContainer" parent="."]
+anchor_right = 0.54
+offset_left = 12.0
+offset_top = 10.0
+offset_right = -8.0
+mouse_filter = 2
+theme = ExtResource("tema")
+texture_filter = 2
+
+[node name="Linhas" type="VBoxContainer" parent="Faixa"]
+mouse_filter = 2
+
+[node name="ParamsHUD" type="Label" parent="Faixa/Linhas"]
+theme_type_variation = &"Legenda"
+autowrap_mode = 3
+
+[node name="Objetivo" type="Label" parent="Faixa/Linhas"]
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+
+[node name="Rodape" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_bottom = -9.0
+offset_top = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("tema")
+texture_filter = 2
+
+[node name="InteractPrompt" type="Label" parent="Rodape"]
+theme_override_font_sizes/font_size = 13
+
+[node name="MargemDialogo" type="VBoxContainer" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_right = -12.0
+offset_top = 8.0
+offset_bottom = -12.0
+alignment = 2
+mouse_filter = 2
+
+[node name="DialogueBox" type="PanelContainer" parent="MargemDialogo"]
+visible = false
+theme = ExtResource("tema")
+texture_filter = 2
+
+[node name="Coluna" type="VBoxContainer" parent="MargemDialogo/DialogueBox"]
+
+[node name="Nome" type="Label" parent="MargemDialogo/DialogueBox/Coluna"]
+theme_type_variation = &"Legenda"
+
+[node name="Fala" type="Label" parent="MargemDialogo/DialogueBox/Coluna"]
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="DecisionOverlay" type="VBoxContainer" parent="MargemDialogo/DialogueBox/Coluna"]

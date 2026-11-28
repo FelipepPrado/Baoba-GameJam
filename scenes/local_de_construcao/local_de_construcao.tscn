@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/local_de_construcao/local_de_construcao.gd" id="s"]
+
+[node name="LocalDeConstrucao" type="Node2D"]
+script = ExtResource("s")
+
+[node name="Visual" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-29, -40)

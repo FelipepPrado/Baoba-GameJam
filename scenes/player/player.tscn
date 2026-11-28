@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="s"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/neto.png" id="t"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("s")
+
+[node name="Visual" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+texture = ExtResource("t")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -88)
+limit_left = 0
+limit_right = 1440
+limit_top = 0
+limit_bottom = 360

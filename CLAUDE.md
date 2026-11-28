@@ -19,12 +19,12 @@ Anos depois do colapso da sociedade atual, no auge da tecnologia, uma aldeia com
 3. `Final.tscn`: o avô reage às escolhas. Um de 3 finais. A morte do avô fica implícita.
 
 Ciclo de cada problema:
-1. O jogador conversa com o NPC. A câmera dá zoom (cerca de 2x) nos dois e o movimento trava.
+1. O jogador conversa com o NPC. A câmera aproxima os dois em 1,5×, mantendo a copa ao fundo, e o movimento trava.
 2. O NPC relata o problema e o `DecisionOverlay` mostra 3 opções: cultural, equilibrada, extremista. O jogador vê só a descrição, sem os valores.
 3. A escolha é **definitiva**. O zoom sai e o `ObjetoEscondido` daquela opção é ativado.
-4. O jogador procura o objeto camuflado no cenário. Os NPCs podem dar dicas (é opcional). O avô não interage durante o jogo.
-5. Ao encontrar o objeto, uma animação de construção toca e o `LocalDeConstrucao` troca para o sprite da opção.
-6. Os parâmetros são somados e o HUD se atualiza.
+4. Só um problema pode estar ativo. Até a entrega, os outros moradores conversam sobre a solução escolhida. Lina (irrigação) indica a posição, Bento (adubo) descreve o formato e Rosa (praga) cita um objeto próximo. Consultar pistas é opcional.
+5. O jogador recolhe o objeto escondido com o clique esquerdo e volta ao NPC solicitante para entregá-lo.
+6. A entrega inicia a animação de construção. Ao terminar, a aldeia aplica os parâmetros uma vez, atualiza o HUD e libera a escolha do próximo problema.
 
 ## Problemas e opções
 
@@ -59,7 +59,7 @@ Os finais são decididos em `final.gd`, com limites `@export` (provisórios: 15 
 - **Cenas reutilizáveis:** `NPC.tscn` (Area2D), `ObjetoEscondido.tscn` (Area2D), `LocalDeConstrucao.tscn` (Node2D com 4 sprites e um AnimationPlayer), `Player.tscn` (CharacterBody2D com Camera2D).
 - **Dados:** um `ProblemaData.tres` por problema, com 3 `OpcaoData`. Os três problemas usam as mesmas cenas; só os dados mudam.
 - **Calibragem:** tudo o que ainda vai ser ajustado é `@export` (valores das opções, posição dos 9 objetos, limites dos finais). Não coloque esses números fixos no código.
-- **Fading da copa:** a `AreaFading` (Area2D) da Árvore faz um Tween de `Copa.modulate.a` para cerca de 0.3 quando o Player entra e de volta a 1.0 quando ele sai.
+- **Grande Árvore:** a copa ultrapassa a largura da tela, com o tronco parcialmente coberto pelas montanhas. A árvore acompanha todo o zoom da câmera e se desloca horizontalmente em paralaxe. Ajuste `paralaxe`, `centro_da_aldeia`, `altura_do_solo` e `largura_copa_na_tela` no nó `GrandeArvore` da cena `vila.tscn`.
 
 ### Árvore de cenas da Vila
 
@@ -68,10 +68,9 @@ Vila (Node2D)
 ├── Fundo (ParallaxBackground)
 ├── Cenario (TileMapLayer)
 ├── CasaDoAvo (Sprite2D)
-├── Arvore
+├── GrandeArvore
 │   ├── Tronco (Sprite2D)
-│   ├── Copa (Sprite2D)
-│   └── AreaFading (Area2D)
+│   └── Copa (Sprite2D)
 ├── NPCs (NPC_Irrigacao, NPC_Adubo, NPC_Praga)
 ├── ObjetosEscondidos (9 x ObjetoEscondido, 3 por problema)
 ├── LocaisDeConstrucao (3 x LocalDeConstrucao)
@@ -90,17 +89,15 @@ Vila (Node2D)
 ```
 res://
 ├── autoload/   game_state.gd, events.gd
-├── cenas/      intro, vila, final, npc, objeto_escondido, local_de_construcao, player
-├── ui/         dialogue_box, decision_overlay, params_hud, interact_prompt
-├── dados/      problema_irrigacao.tres, problema_adubo.tres, problema_praga.tres
-├── scripts/    problema_data.gd, opcao_data.gd
-└── arte/       sprites, tilesets, fontes
+├── scenes/     intro, vila, final, npc, objeto_escondido, local_de_construcao, player, ui
+├── resources/  problema_data.gd, opcao_data.gd e problemas/{irrigacao,adubo,praga}.tres
+└── assets/     arte e som, incluindo placeholder/aldeia/
 ```
 
 ## Pixel art
 
 - A referência é o personagem: **32x32 px**. Tiles 32x32, casas de 96 a 128 px, objetos camuflados 16x16.
-- Resolução base 640x360, `stretch mode = viewport`, escala inteira, filtro de textura `Nearest`.
+- Janela inicial de 1440×900 (16:10), com interface lógica de 720×450 em `canvas_items` e aspecto `expand`. A arte usa `Nearest` e, na exploração em 1440×900, cada pixel do cenário ocupa 3×3 pixels da janela. Os controles usam filtragem linear e fontes dinâmicas.
 
 ## Convenções de código
 

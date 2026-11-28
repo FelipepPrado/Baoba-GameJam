@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/vila/vila.gd" id="s"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/horizonte.png" id="f"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/copa.png" id="c"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/local_de_construcao/local_de_construcao.tscn" id="local_de_construcao"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ui.tscn" id="ui"]
+[ext_resource type="Resource" path="res://resources/problemas/irrigacao.tres" id="irrigacao"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/lina.png" id="Lina"]
+[ext_resource type="Resource" path="res://resources/problemas/adubo.tres" id="adubo"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/bento.png" id="Bento"]
+[ext_resource type="Resource" path="res://resources/problemas/praga.tres" id="praga"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/rosa.png" id="Rosa"]
+
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/tronco.png" id="tronco"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/aldeia_frente.png" id="frente"]
+[ext_resource type="Script" path="res://scenes/vila/grande_arvore.gd" id="arvore"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/montanhas.png" id="montanhas"]
+
+[node name="Vila" type="Node2D"]
+script = ExtResource("s")
+
+[node name="Fundo" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(720, 180)
+texture = ExtResource("f")
+
+[node name="GrandeArvore" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("arvore")
+position = Vector2(668, 232)
+
+[node name="Tronco" type="Sprite2D" parent="GrandeArvore"]
+position = Vector2(0, -130)
+texture = ExtResource("tronco")
+
+[node name="Copa" type="Sprite2D" parent="GrandeArvore"]
+position = Vector2(0, -220)
+texture = ExtResource("c")
+
+[node name="Montanhas" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(720, 180)
+texture = ExtResource("montanhas")
+
+[node name="PrimeiroPlano" type="Sprite2D" parent="."]
+position = Vector2(720, 180)
+texture = ExtResource("frente")
+
+[node name="Obra_irrigacao" parent="." instance=ExtResource("local_de_construcao")]
+position = Vector2(235, 269)
+problema = ExtResource("irrigacao")
+
+[node name="NPC_irrigacao" parent="." groups=["moradores"] instance=ExtResource("npc")]
+position = Vector2(178, 273)
+problema = ExtResource("irrigacao")
+retrato = ExtResource("Lina")
+tipo_dica = 0
+
+[node name="Obra_adubo" parent="." instance=ExtResource("local_de_construcao")]
+position = Vector2(771, 269)
+problema = ExtResource("adubo")
+
+[node name="NPC_adubo" parent="." groups=["moradores"] instance=ExtResource("npc")]
+position = Vector2(714, 273)
+problema = ExtResource("adubo")
+retrato = ExtResource("Bento")
+tipo_dica = 1
+
+[node name="Obra_praga" parent="." instance=ExtResource("local_de_construcao")]
+position = Vector2(1305, 269)
+problema = ExtResource("praga")
+
+[node name="NPC_praga" parent="." groups=["moradores"] instance=ExtResource("npc")]
+position = Vector2(1248, 273)
+problema = ExtResource("praga")
+retrato = ExtResource("Rosa")
+tipo_dica = 2
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(128, 275)
+
+[node name="UI" parent="." instance=ExtResource("ui")]

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/npc/npc.gd" id="s"]
+
+[node name="NPC" type="Area2D"]
+script = ExtResource("s")
+
+[node name="Visual" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+
+[node name="Nome" type="Label" parent="."]
+texture_filter = 2
+offset_left = -36.0
+offset_right = 36.0
+offset_top = -52.0
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
