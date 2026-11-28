@@ -28,16 +28,22 @@ func _enquadrar() -> void:
 	camera.zoom = Vector2.ONE * pixels / escala_tela * aproximacao
 
 func _physics_process(delta: float) -> void:
-	velocity.x = 0.0 if conversando else Input.get_axis("ui_left", "ui_right") * velocidade
+	velocity.x = 0.0 if conversando else _eixo("ui_left", "ui_right", KEY_A, KEY_D) * velocidade
 	move_and_slide()
 	position.x = clampf(position.x, 16, 1424)
 	if velocity.x != 0:
 		$Visual.flip_h = velocity.x < 0
 	if not conversando:
-		var direcao_y := Input.get_axis("ui_up", "ui_down")
+		var direcao_y := _eixo("ui_up", "ui_down", KEY_W, KEY_S)
 		var deslocamento := -espiar_cima if direcao_y < 0.0 else (espiar_baixo if direcao_y > 0.0 else 0.0)
 		var alvo_y := camera_base_y + deslocamento
 		camera.position.y = lerpf(camera.position.y, alvo_y, minf(1.0, delta * 8.0))
+
+# Setas (ações ui_*) ou WASD pela posição física da tecla, sem mexer no Input Map.
+func _eixo(negativa: String, positiva: String, tecla_negativa: Key, tecla_positiva: Key) -> float:
+	var valor := Input.get_axis(negativa, positiva)
+	valor += float(Input.is_physical_key_pressed(tecla_positiva)) - float(Input.is_physical_key_pressed(tecla_negativa))
+	return clampf(valor, -1.0, 1.0)
 
 func _conversa(aberta: bool) -> void:
 	conversando = aberta

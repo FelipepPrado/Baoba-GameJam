@@ -33,20 +33,21 @@ script = ExtResource("paralaxe")
 paralaxe = 0.03
 
 [node name="GrandeArvore" type="Node2D" parent="."]
-z_index = -2
+z_index = -1
 script = ExtResource("arvore")
-position = Vector2(668, 232)
+position = Vector2(720, 230)
 
 [node name="Tronco" type="Sprite2D" parent="GrandeArvore"]
-position = Vector2(0, -130)
+position = Vector2(0, -95)
 texture = ExtResource("tronco")
 
 [node name="Copa" type="Sprite2D" parent="GrandeArvore"]
-position = Vector2(0, -220)
+position = Vector2(0, -200)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("c")
 
 [node name="Montanhas" type="Sprite2D" parent="."]
-z_index = -1
+z_index = -2
 position = Vector2(720, 180)
 texture = ExtResource("montanhas")
 script = ExtResource("paralaxe")

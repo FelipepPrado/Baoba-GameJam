@@ -25,6 +25,8 @@ const AGRADECIMENTOS := {
 }
 
 var aviso := ""
+## O tutorial de controles some depois da primeira conversa.
+var tutorial_visto := false
 var _pistas: Array[String] = []
 var _ultimo_problema_id := ""
 var _ultima_opcao_id := ""
@@ -35,6 +37,7 @@ var _ultima_opcao_id := ""
 
 func _ready() -> void:
 	Events.conversa_iniciada.connect(_abrir)
+	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void: tutorial_visto = true)
 	Events.conversa_terminada.connect(_fechar)
 	Events.dica_pedida.connect(_registrar_dica)
 	Events.opcao_escolhida.connect(_on_opcao_escolhida)
@@ -85,7 +88,9 @@ func _atualizar() -> void:
 	pistas_hud.visible = mostrar_pistas
 	if mostrar_pistas:
 		pistas_hud.text = "Pistas (%d/3):\n• %s" % [_pistas.size(), "\n• ".join(_pistas)]
-	$Rodape/InteractPrompt.text = aviso if aviso else "← → Andar   ·   ↑ ↓ Olhar   ·   E Conversar   ·   Clique para investigar"
+	var tutorial := "" if tutorial_visto else "A D / ← →  Andar   ·   W S / ↑ ↓  Olhar   ·   E  Conversar   ·   Clique para investigar"
+	$Rodape/InteractPrompt.text = aviso if aviso else tutorial
+	$Rodape.visible = not painel.visible and $Rodape/InteractPrompt.text != ""
 
 func _botao(texto: String, acao: Callable) -> void:
 	var botao := Button.new()
@@ -124,5 +129,4 @@ func _abrir(morador: ProblemaData) -> void:
 
 func _fechar() -> void:
 	painel.hide()
-	$Rodape.show()
 	_atualizar()
