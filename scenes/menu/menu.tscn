@@ -71,6 +71,10 @@ unique_name_in_owner = true
 visible = false
 text = "Novo jogo"
 
+[node name="Configuracoes" type="Button" parent="Centro/Painel/Margem/Linhas"]
+unique_name_in_owner = true
+text = "Configurações"
+
 [node name="Creditos" type="Button" parent="Centro/Painel/Margem/Linhas"]
 unique_name_in_owner = true
 text = "Créditos"
