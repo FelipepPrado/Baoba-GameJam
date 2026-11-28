@@ -3,15 +3,31 @@ extends CanvasLayer
 ## As falas que mudam conforme as escolhas ficam em cada OpcaoData
 ## (resources/problemas/*.tres, grupo "Falas depois da escolha").
 const AGRADECIMENTO_PADRAO := "Olhe o que construímos juntos. Obrigado pela ajuda!"
+const PREFIXO_NETO := "Neto: "
+const PREFIXO_APARELHO := "Aparelho: "
+const PROBLEMAS: Array[String] = ["irrigacao", "adubo", "praga"]
 
 var aviso := ""
 ## O tutorial de controles some depois da primeira conversa.
 var tutorial_visto := false
 var _pistas: Array[String] = []
+## Falas da conversa aberta, mostradas uma por vez.
+var _falas: Array[String] = []
+## Moradores que já contaram o problema: na volta, só repetem o pedido.
+var _conversas_ouvidas: Array[String] = []
+## Morador que acabou de ter a obra pronta: a próxima conversa com ele é o retorno do impacto.
+var _retorno_de := ""
+## Somas das melhores opções, para mostrar a satisfação em % e o equilíbrio de -1 a 1.
+var _satisfacao_maxima := 1
+var _equilibrio_maximo := 1
+var _hud_iniciado := false
+## No retorno do impacto o HUD fica à mostra, para o jogador ver as barras mudarem.
+var _hud_na_conversa := false
 @onready var painel: PanelContainer = $MargemDialogo/DialogueBox
 @onready var fala: Label = $MargemDialogo/DialogueBox/Coluna/Fala
 @onready var acoes: VBoxContainer = $MargemDialogo/DialogueBox/Coluna/DecisionOverlay
 @onready var pistas_hud: Label = $Faixa/Linhas/Pistas
+@onready var params_hud: ParamsHud = $Faixa/Linhas/ParamsHUD
 
 ## Cinemática da conversa: faixas de cinema, texto letra a letra e o aparelho
 ## ativando antes das opções. Todo o ritmo é ajustável no Inspector (UI).
@@ -41,6 +57,7 @@ var _aguardando := false
 signal _avancou
 
 func _ready() -> void:
+	_calcular_maximos()
 	Events.conversa_iniciada.connect(_abrir)
 	blueprint.escolhida.connect(func(opcao: OpcaoData) -> void: Events.escolha_pedida.emit(opcao))
 	blueprint.adiada.connect(Events.conversa_terminada.emit)
@@ -72,14 +89,15 @@ func _on_objeto_encontrado() -> void:
 	_pistas.clear()
 	_atualizar()
 
-func _on_construcao_concluida(_problema: ProblemaData) -> void:
+func _on_construcao_concluida(problema: ProblemaData) -> void:
+	_retorno_de = problema.id
 	_pistas.clear()
 	_atualizar()
 
-func _registrar_dica(texto: String) -> void:
-	fala.text = _com_comentario(_comentario_em_andamento(_problema_aberto), texto) if _problema_aberto else texto
-	if not texto.is_empty() and not _pistas.has(texto):
-		_pistas.append(texto)
+func _registrar_dica(texto: String, pista: String) -> void:
+	_falas.assign([texto])
+	if not pista.is_empty() and not _pistas.has(pista):
+		_pistas.append(pista)
 		_atualizar()
 
 ## Comentário sobre a obra pronta mais recente, dito por quem não a construiu.
@@ -103,31 +121,62 @@ func _com_comentario(comentario: String, texto: String) -> String:
 		return texto
 	return comentario if texto.is_empty() else "%s\n\n%s" % [comentario, texto]
 
-func _tendencia_equilibrio() -> String:
-	if GameState.equilibrio <= -6:
-		return "Tradição"
-	if GameState.equilibrio >= 6:
-		return "Tecnologia"
-	return "Equilibrado"
+func _calcular_maximos() -> void:
+	var satisfacao := 0
+	var tecnologia := 0
+	var tradicao := 0
+	for id in PROBLEMAS:
+		var problema := GameState.problema_por_id(id)
+		if not problema or problema.opcoes.is_empty():
+			continue
+		var melhor := -1000
+		var mais_tecnologia := 0
+		var mais_tradicao := 0
+		for opcao in problema.opcoes:
+			melhor = maxi(melhor, opcao.satisfacao)
+			mais_tecnologia = maxi(mais_tecnologia, opcao.equilibrio)
+			mais_tradicao = mini(mais_tradicao, opcao.equilibrio)
+		satisfacao += melhor
+		tecnologia += mais_tecnologia
+		tradicao -= mais_tradicao
+	_satisfacao_maxima = maxi(1, satisfacao)
+	_equilibrio_maximo = maxi(1, maxi(tecnologia, tradicao))
+
+func _satisfacao_percentual(valor: int) -> int:
+	return roundi(100.0 * valor / _satisfacao_maxima)
+
+## Retorno do aparelho sobre o que a obra mudou na aldeia.
+func _texto_impacto(opcao: OpcaoData) -> String:
+	var balanca := "O equilíbrio entre tradição e tecnologia não mudou."
+	var leve := "um pouco " if absi(opcao.equilibrio) <= 4 else ""
+	if opcao.equilibrio < 0:
+		balanca = "A aldeia pendeu %spara a tradição." % leve
+	elif opcao.equilibrio > 0:
+		balanca = "A aldeia pendeu %spara a tecnologia." % leve
+	return "Impacto na aldeia: satisfação %+d%% (agora %d%%). %s" % [
+		_satisfacao_percentual(opcao.satisfacao),
+		_satisfacao_percentual(GameState.satisfacao),
+		balanca,
+	]
 
 func _atualizar() -> void:
-	$Faixa/Linhas/ParamsHUD.text = "Satisfação %d   ·   Equilíbrio %+d (%s)   ·   Problemas %d/3" % [
-		GameState.satisfacao,
-		GameState.equilibrio,
-		_tendencia_equilibrio(),
-		GameState.resolvidos.size(),
-	]
+	params_hud.mostrar(
+		GameState.satisfacao / float(_satisfacao_maxima),
+		GameState.equilibrio / float(_equilibrio_maximo),
+		not _hud_iniciado,
+	)
+	_hud_iniciado = true
 	var objetivo := "Converse com um morador e escolha um problema."
 	match GameState.etapa:
 		GameState.Etapa.BUSCANDO: objetivo = "Procure %s. Os moradores têm pistas." % GameState.escolhida.objeto
 		GameState.Etapa.RETORNANDO: objetivo = "Leve %s de volta para %s." % [GameState.escolhida.objeto, GameState.ativo.morador]
 		GameState.Etapa.MONTANDO: objetivo = "Monte a planta da obra no aparelho."
 		GameState.Etapa.CONSTRUINDO: objetivo = "A aldeia está construindo a solução."
-	$Faixa/Linhas/Objetivo.text = objetivo
+	$Faixa/Linhas/Objetivo.text = "Problemas %d/3  ·  %s" % [GameState.resolvidos.size(), objetivo]
 	var mostrar_pistas := GameState.etapa == GameState.Etapa.BUSCANDO and not _pistas.is_empty()
 	pistas_hud.visible = mostrar_pistas
 	if mostrar_pistas:
-		pistas_hud.text = "Pistas (%d/3):\n• %s" % [_pistas.size(), "\n• ".join(_pistas)]
+		pistas_hud.text = "Pistas:\n• %s" % "\n• ".join(_pistas)
 	var tutorial := "" if tutorial_visto else "A D / ← →  Andar   ·   W S / ↑ ↓  Olhar   ·   E  Conversar   ·   Clique para investigar"
 	$Rodape/InteractPrompt.text = aviso if aviso else tutorial
 	$Rodape.visible = not painel.visible and $Rodape/InteractPrompt.text != ""
@@ -135,8 +184,7 @@ func _atualizar() -> void:
 func _botao(texto: String, acao: Callable) -> void:
 	var botao := Button.new()
 	botao.text = texto
-	botao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	botao.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	botao.size_flags_horizontal = Control.SIZE_SHRINK_END
 	botao.pressed.connect(acao)
 	acoes.add_child(botao)
 
@@ -146,27 +194,50 @@ func _abrir(morador: ProblemaData) -> void:
 		filho.queue_free()
 	painel.show()
 	$Rodape.hide()
-	$MargemDialogo/DialogueBox/Coluna/Nome.text = "%s   ·   %s" % [morador.morador, morador.id.capitalize()]
+	_problema_aberto = morador
+	_falas.clear()
 	match GameState.etapa:
 		GameState.Etapa.LIVRE:
 			if GameState.resolvidos.has(morador.id):
 				var resolvida: OpcaoData = GameState.resolvidos[morador.id]
-				fala.text = resolvida.agradecimento if not resolvida.agradecimento.is_empty() else AGRADECIMENTO_PADRAO
+				_falas.append(resolvida.agradecimento if not resolvida.agradecimento.is_empty() else AGRADECIMENTO_PADRAO)
+				if _retorno_de == morador.id:
+					_falas.append(PREFIXO_APARELHO + _texto_impacto(resolvida))
+			elif not _conversas_ouvidas.has(morador.id) and not morador.conversa.is_empty():
+				_conversas_ouvidas.append(morador.id)
+				_falas.assign(morador.conversa)
 			else:
-				fala.text = _com_comentario(_comentario_cruzado(morador.id), morador.relato)
-		GameState.Etapa.BUSCANDO: fala.text = ""
+				var pedido: String = morador.conversa.back() if not morador.conversa.is_empty() else morador.relato
+				_falas.append(_com_comentario(_comentario_cruzado(morador.id), pedido))
+		GameState.Etapa.BUSCANDO: _falas.append("")
 		GameState.Etapa.RETORNANDO:
 			if morador == GameState.ativo:
-				fala.text = "Você encontrou! Vamos começar a construção?"
+				_falas.append("Você encontrou! Vamos começar a construção?")
 				_botao("Entregar " + GameState.escolhida.objeto, Events.entrega_pedida.emit)
 			else:
-				fala.text = _com_comentario(_comentario_em_andamento(morador), "%s está esperando. Leve o objeto até lá." % GameState.ativo.morador)
-	_problema_aberto = morador
+				_falas.append(_com_comentario(_comentario_em_andamento(morador), "%s está esperando. Leve o objeto até lá." % GameState.ativo.morador))
+	_hud_na_conversa = _retorno_de == morador.id
+	_retorno_de = ""
+	_mostrar_fala(_falas[0])
 	var com_aparelho := GameState.etapa == GameState.Etapa.LIVRE and not GameState.resolvidos.has(morador.id)
 	if not com_aparelho:
 		_botao("Continuar andando", Events.conversa_terminada.emit)
 	# Adiado para a dica (emitida logo depois) já estar no texto.
 	_tocar_cinematica.call_deferred(com_aparelho)
+
+## Mostra uma fala no balão de diálogo. Linhas que começam com "Neto: " são do neto.
+func _mostrar_fala(linha: String) -> void:
+	var nome := $MargemDialogo/DialogueBox/Coluna/Nome as Label
+	if linha.begins_with(PREFIXO_NETO):
+		nome.text = "Neto"
+		fala.text = linha.trim_prefix(PREFIXO_NETO)
+	elif linha.begins_with(PREFIXO_APARELHO):
+		nome.text = "Aparelho"
+		fala.text = linha.trim_prefix(PREFIXO_APARELHO)
+	else:
+		nome.text = "%s   ·   %s" % [_problema_aberto.morador, _problema_aberto.id.capitalize()]
+		fala.text = linha
+	fala.visible_ratio = 0.0
 
 func _fechar() -> void:
 	_sequencia += 1
@@ -208,14 +279,13 @@ func _passo(tween: Tween, sequencia: int) -> bool:
 
 ## Mostra "continuar" e espera o jogador. Devolve false se a conversa foi fechada.
 func _esperar_jogador(sequencia: int) -> bool:
-	avancar_dica.show()
 	var pulso := create_tween().set_loops()
 	pulso.tween_property(avancar_dica, "modulate:a", 0.35, 0.6)
 	pulso.tween_property(avancar_dica, "modulate:a", 1.0, 0.6)
 	_aguardando = true
 	await _avancou
 	pulso.kill()
-	avancar_dica.hide()
+	avancar_dica.modulate.a = 0.0
 	return sequencia == _sequencia
 
 func _tocar_cinematica(com_aparelho: bool) -> void:
@@ -227,20 +297,25 @@ func _tocar_cinematica(com_aparelho: bool) -> void:
 		botao.disabled = true
 	fala.visible_ratio = 0.0
 	aparelho.modulate.a = 0.0
+	avancar_dica.show()
 
 	# 1. Faixas de cinema entram e o HUD sai.
 	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(faixa_topo, "offset_bottom", altura_faixas, duracao_faixas)
 	tween.tween_property(faixa_base, "offset_top", -altura_faixas, duracao_faixas)
-	tween.tween_property($Faixa, "modulate:a", 0.0, duracao_faixas)
+	tween.tween_property($Faixa, "modulate:a", 1.0 if _hud_na_conversa else 0.0, duracao_faixas)
 	if not await _passo(tween, sequencia):
 		return
 
-	# 2. O morador explica o problema, letra a letra.
-	tween = create_tween()
-	tween.tween_property(fala, "visible_ratio", 1.0, maxf(0.05, fala.text.length() / letras_por_segundo))
-	if not await _passo(tween, sequencia):
-		return
+	# 2. O morador explica o problema, letra a letra, uma fala por vez.
+	for i in _falas.size():
+		_mostrar_fala(_falas[i])
+		tween = create_tween()
+		tween.tween_property(fala, "visible_ratio", 1.0, maxf(0.05, fala.text.length() / letras_por_segundo))
+		if not await _passo(tween, sequencia):
+			return
+		if i < _falas.size() - 1 and not await _esperar_jogador(sequencia):
+			return
 
 	# 3. Só depois do jogador ler, o aparelho entra em ação.
 	if com_aparelho:
@@ -253,7 +328,9 @@ func _tocar_cinematica(com_aparelho: bool) -> void:
 		blueprint.mostrar(_problema_aberto)
 		return
 
-	# 4b. Nas outras conversas, os botões aparecem uma por vez.
+	# 4b. Nas outras conversas, os botões aparecem uma por vez (no lugar do "continuar").
+	if not botoes.is_empty():
+		avancar_dica.hide()
 	tween = create_tween()
 	for botao: Button in botoes:
 		botao.modulate.a = 0.0

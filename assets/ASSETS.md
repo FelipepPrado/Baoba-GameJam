@@ -14,5 +14,6 @@ Os PNGs em `placeholder/aldeia/` usam pixels inteiros. As cenas e os recursos da
 | Objetos de adubo | cesto, frasco, capsula | 16×16 | Provisório |
 | Objetos de praga | ramo, placa, estojo | 16×16 | Provisório |
 | Três construções por problema | obra_0 a obra_8 | 58×40 | Provisório |
+| Moldura 9-patch de madeira da caixa de diálogo (pixels 2×2, margem 12 px), em `assets/ui/` | caixa_dialogo.png | 36×36 | Provisório |
 
 Ao mudar a silhueta de um objeto ou sua posição na vila, atualize as pistas correspondentes no recurso do problema.

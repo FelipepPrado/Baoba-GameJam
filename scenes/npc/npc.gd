@@ -72,9 +72,34 @@ func _atualizar_status() -> void:
 		_:
 			status_label.hide()
 
+## O que o morador diz enquanto o jogador procura o objeto da opção ativa.
+## Quem pediu a obra e quem já tem a sua pronta seguem o roteiro (dica_propria e
+## dicas_para_outros); os outros comentam a obra em andamento e dão a pista do seu tipo.
 func dica(opcao: OpcaoData) -> String:
 	_dica_dada = true
 	_atualizar_status()
+	var roteiro := _dica_do_roteiro(opcao)
+	if not roteiro.is_empty():
+		return roteiro.replace("[local]", opcao.local)
+	if opcao.comentario_em_andamento.is_empty():
+		return _pista_do_tipo(opcao)
+	return "%s\n\n%s" % [opcao.comentario_em_andamento, _pista_do_tipo(opcao)]
+
+## Versão curta da dica, para a lista de pistas do HUD.
+func pista(opcao: OpcaoData) -> String:
+	if _dica_do_roteiro(opcao).is_empty() or opcao.local.is_empty():
+		return _pista_do_tipo(opcao)
+	return opcao.local.left(1).to_upper() + opcao.local.substr(1)
+
+func _dica_do_roteiro(opcao: OpcaoData) -> String:
+	if GameState.ativo == problema:
+		return opcao.dica_propria
+	var minha: OpcaoData = GameState.resolvidos.get(problema.id)
+	if minha and GameState.ativo:
+		return minha.dicas_para_outros.get(GameState.ativo.id, "")
+	return ""
+
+func _pista_do_tipo(opcao: OpcaoData) -> String:
 	match tipo_dica:
 		TipoDica.POSICAO: return opcao.dica_posicao
 		TipoDica.FORMATO: return opcao.dica_formato

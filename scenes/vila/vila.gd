@@ -38,7 +38,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		interlocutor = proximo
 		Events.conversa_iniciada.emit(interlocutor.problema)
 		if GameState.etapa == GameState.Etapa.BUSCANDO:
-			Events.dica_pedida.emit(interlocutor.dica(GameState.escolhida))
+			Events.dica_pedida.emit(interlocutor.dica(GameState.escolhida), interlocutor.pista(GameState.escolhida))
 
 func _escolher(opcao: OpcaoData) -> void:
 	if interlocutor:
@@ -48,6 +48,15 @@ func _entregar() -> void:
 	if interlocutor:
 		GameState.entregar(interlocutor.problema)
 
-func _concluir(_problema: ProblemaData) -> void:
+## Logo depois da obra, quem pediu comenta o impacto (a UI mostra o retorno).
+## Na última obra, o final só começa quando essa conversa termina.
+func _concluir(problema: ProblemaData) -> void:
+	for morador: Morador in moradores:
+		if morador.problema == problema:
+			interlocutor = morador
+			Events.conversa_iniciada.emit(problema)
+			break
 	if GameState.resolvidos.size() == moradores.size():
+		if interlocutor:
+			await Events.conversa_terminada
 		Transicao.ir_para(get_tree(), "res://scenes/final/final.tscn", 1.2)
