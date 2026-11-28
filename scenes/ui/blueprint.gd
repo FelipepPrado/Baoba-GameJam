@@ -10,7 +10,8 @@ signal adiada
 
 @export_group("Folha")
 @export var tamanho_folha := Vector2(600, 300)
-@export var cor_papel := Color(0.06, 0.2, 0.38, 0.96)
+## Translúcido: o cenário aparece por baixo da folha.
+@export var cor_papel := Color(0.05, 0.19, 0.38, 0.82)
 @export var cor_linha := Color(0.55, 0.85, 1.0)
 @export var passo_grade := 12.0
 @export_group("Plantas")
@@ -124,28 +125,7 @@ func _posicionar() -> void:
 
 func _draw() -> void:
 	var folha := _folha()
-	var largura := folha.size.x * _revelado
-	if largura <= 0.0:
-		return
-	draw_rect(Rect2(folha.position, Vector2(largura, folha.size.y)), cor_papel)
-	var fina := Color(cor_linha, 0.1)
-	var grossa := Color(cor_linha, 0.22)
-	var x := 0.0
-	var i := 0
-	while x <= largura:
-		draw_line(folha.position + Vector2(x, 0), folha.position + Vector2(x, folha.size.y), grossa if i % 4 == 0 else fina)
-		x += passo_grade
-		i += 1
-	var y := 0.0
-	i = 0
-	while y <= folha.size.y:
-		draw_line(folha.position + Vector2(0, y), folha.position + Vector2(largura, y), grossa if i % 4 == 0 else fina)
-		y += passo_grade
-		i += 1
-	draw_rect(Rect2(folha.position, Vector2(largura, folha.size.y)), Color(cor_linha, 0.7), false, 1.0)
-	# Linha do "traço" sendo desenhado.
-	if _revelado < 1.0:
-		draw_line(folha.position + Vector2(largura, 0), folha.position + Vector2(largura, folha.size.y), cor_linha, 2.0)
+	FolhaBlueprint.desenhar(self, folha, folha.size.x * _revelado, cor_papel, cor_linha, passo_grade)
 
 
 func _planta(opcao: OpcaoData, rotulo: String) -> Button:
@@ -213,8 +193,8 @@ func _estilo(borda: Color, preenchimento: float) -> StyleBoxFlat:
 	var estilo := StyleBoxFlat.new()
 	estilo.bg_color = Color(cor_linha, preenchimento)
 	estilo.border_color = borda
-	estilo.set_border_width_all(1)
-	estilo.set_corner_radius_all(2)
+	estilo.set_border_width_all(2)
+	estilo.set_corner_radius_all(0)
 	return estilo
 
 
@@ -238,5 +218,6 @@ func _label(tamanho: int, cor: Color) -> Label:
 	var label := Label.new()
 	label.add_theme_font_size_override("font_size", tamanho)
 	label.add_theme_color_override("font_color", cor)
+	FolhaBlueprint.contornar(label)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label

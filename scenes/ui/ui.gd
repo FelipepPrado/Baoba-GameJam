@@ -6,11 +6,16 @@ const AGRADECIMENTO_PADRAO := "Olhe o que construímos juntos. Obrigado pela aju
 const PREFIXO_NETO := "Neto: "
 const PREFIXO_APARELHO := "Aparelho: "
 const PROBLEMAS: Array[String] = ["irrigacao", "adubo", "praga"]
+const TEXTO_CONTINUAR := "Enter · Continuar  ▼"
 
+## Aviso de interação vindo da vila, como "[E] Conversar com Lina":
+## cada [..] vira uma tecla desenhada.
 var aviso := ""
-## O tutorial de controles some depois da primeira conversa.
-var tutorial_visto := false
-var _pistas: Array[String] = []
+## Quantas falas o jogador já avançou; depois de algumas, o "continuar" vira só a seta.
+static var _avancos := 0
+var _em_conversa := false
+var _ultimo_recado := ""
+var _recado_ao_fechar := ""
 ## Falas da conversa aberta, mostradas uma por vez.
 var _falas: Array[String] = []
 ## Moradores que já contaram o problema: na volta, só repetem o pedido.
@@ -24,10 +29,18 @@ var _hud_iniciado := false
 ## No retorno do impacto o HUD fica à mostra, para o jogador ver as barras mudarem.
 var _hud_na_conversa := false
 @onready var painel: PanelContainer = $MargemDialogo/DialogueBox
+@onready var nome_falante: Label = $MargemDialogo/DialogueBox/Coluna/Nome
 @onready var fala: Label = $MargemDialogo/DialogueBox/Coluna/Fala
 @onready var acoes: VBoxContainer = $MargemDialogo/DialogueBox/Coluna/DecisionOverlay
-@onready var pistas_hud: Label = $Faixa/Linhas/Pistas
 @onready var params_hud: ParamsHud = $Faixa/Linhas/ParamsHUD
+@onready var rodape: HBoxContainer = $Rodape
+@onready var prompt: Label = $Rodape/InteractPrompt
+@onready var painel_recado: PanelContainer = $UltimoRecado
+@onready var texto_recado: Label = $UltimoRecado/Conteudo/Texto
+
+@export_group("Diálogo")
+## Falas avançadas até o aviso de continuar virar só a seta.
+@export var avancos_para_aprender := 3
 
 ## Cinemática da conversa: faixas de cinema, texto letra a letra e o aparelho
 ## ativando antes das opções. Todo o ritmo é ajustável no Inspector (UI).
@@ -58,10 +71,11 @@ signal _avancou
 
 func _ready() -> void:
 	_calcular_maximos()
+	if GameState.ativo and GameState.escolhida:
+		_guardar_recado("%s: %s" % [GameState.ativo.morador, GameState.escolhida.descricao])
 	Events.conversa_iniciada.connect(_abrir)
 	blueprint.escolhida.connect(func(opcao: OpcaoData) -> void: Events.escolha_pedida.emit(opcao))
 	blueprint.adiada.connect(Events.conversa_terminada.emit)
-	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void: tutorial_visto = true)
 	Events.conversa_terminada.connect(_fechar)
 	Events.dica_pedida.connect(_registrar_dica)
 	Events.opcao_escolhida.connect(_on_opcao_escolhida)
@@ -71,11 +85,11 @@ func _ready() -> void:
 	Events.construcao_concluida.connect(_on_construcao_concluida)
 	Events.objeto_encontrado.connect(_on_objeto_encontrado)
 	Events.parametros_mudaram.connect(_atualizar)
-	Events.aviso_mudou.connect(func(texto: String) -> void: aviso = texto; _atualizar())
+	Events.aviso_mudou.connect(func(texto: String) -> void: aviso = texto; _atualizar_aviso())
 	_atualizar()
 
-func _on_opcao_escolhida(_p: ProblemaData, _o: OpcaoData) -> void:
-	_pistas.clear()
+func _on_opcao_escolhida(p: ProblemaData, o: OpcaoData) -> void:
+	_recado_ao_fechar = "%s: %s" % [p.morador, o.descricao]
 	Events.conversa_terminada.emit()
 
 ## Depois da entrega a conversa continua aberta (faixas e zoom) e o aparelho
@@ -86,19 +100,17 @@ func _abrir_puzzle(problema: ProblemaData, opcao: OpcaoData) -> void:
 	puzzle_overlay.mostrar(problema, opcao)
 
 func _on_objeto_encontrado() -> void:
-	_pistas.clear()
+	if GameState.ativo and GameState.escolhida:
+		_guardar_recado("%s: %s" % [GameState.ativo.morador, GameState.escolhida.descricao])
 	_atualizar()
 
 func _on_construcao_concluida(problema: ProblemaData) -> void:
 	_retorno_de = problema.id
-	_pistas.clear()
+	_ultimo_recado = ""
 	_atualizar()
 
-func _registrar_dica(texto: String, pista: String) -> void:
+func _registrar_dica(texto: String, _pista: String) -> void:
 	_falas.assign([texto])
-	if not pista.is_empty() and not _pistas.has(pista):
-		_pistas.append(pista)
-		_atualizar()
 
 ## Comentário sobre a obra pronta mais recente, dito por quem não a construiu.
 func _comentario_cruzado(morador_id: String) -> String:
@@ -166,20 +178,53 @@ func _atualizar() -> void:
 		not _hud_iniciado,
 	)
 	_hud_iniciado = true
-	var objetivo := "Converse com um morador e escolha um problema."
-	match GameState.etapa:
-		GameState.Etapa.BUSCANDO: objetivo = "Procure %s. Os moradores têm pistas." % GameState.escolhida.objeto
-		GameState.Etapa.RETORNANDO: objetivo = "Leve %s de volta para %s." % [GameState.escolhida.objeto, GameState.ativo.morador]
-		GameState.Etapa.MONTANDO: objetivo = "Monte a planta da obra no aparelho."
-		GameState.Etapa.CONSTRUINDO: objetivo = "A aldeia está construindo a solução."
-	$Faixa/Linhas/Objetivo.text = "Problemas %d/3  ·  %s" % [GameState.resolvidos.size(), objetivo]
-	var mostrar_pistas := GameState.etapa == GameState.Etapa.BUSCANDO and not _pistas.is_empty()
-	pistas_hud.visible = mostrar_pistas
-	if mostrar_pistas:
-		pistas_hud.text = "Pistas:\n• %s" % "\n• ".join(_pistas)
-	var tutorial := "" if tutorial_visto else "A D / ← →  Andar   ·   W S / ↑ ↓  Olhar   ·   E  Conversar   ·   Clique para investigar"
-	$Rodape/InteractPrompt.text = aviso if aviso else tutorial
-	$Rodape.visible = not painel.visible and $Rodape/InteractPrompt.text != ""
+	_atualizar_aviso()
+	_atualizar_recado()
+
+func _guardar_recado(texto: String) -> void:
+	var mensagem := texto.replace("\n", " ").strip_edges()
+	if mensagem.is_empty():
+		return
+	_ultimo_recado = mensagem
+	texto_recado.text = mensagem
+	_atualizar_recado()
+
+func _atualizar_recado() -> void:
+	painel_recado.visible = not _ultimo_recado.is_empty() and not _em_conversa \
+		and GameState.etapa != GameState.Etapa.MONTANDO \
+		and GameState.etapa != GameState.Etapa.CONSTRUINDO
+
+## Rodapé: o aviso da vila com as teclas desenhadas no meio do texto.
+func _atualizar_aviso() -> void:
+	for filho in rodape.get_children():
+		if filho != prompt:
+			rodape.remove_child(filho)
+			filho.queue_free()
+	var resto := aviso
+	while not resto.is_empty():
+		var abre := resto.find("[")
+		var fecha := resto.find("]", abre)
+		if abre == -1 or fecha == -1:
+			_parte_do_aviso(resto, false)
+			break
+		_parte_do_aviso(resto.left(abre), false)
+		_parte_do_aviso(resto.substr(abre + 1, fecha - abre - 1), true)
+		resto = resto.substr(fecha + 1)
+	rodape.visible = not _em_conversa and not aviso.is_empty()
+
+func _parte_do_aviso(texto: String, tecla: bool) -> void:
+	texto = texto.strip_edges()
+	if texto.is_empty():
+		return
+	var parte: Label
+	if tecla:
+		parte = Label.new()
+		parte.theme_type_variation = &"Tecla"
+	else:
+		parte = prompt.duplicate() as Label
+		parte.show()
+	parte.text = texto
+	rodape.add_child(parte)
 
 func _botao(texto: String, acao: Callable) -> void:
 	var botao := Button.new()
@@ -193,7 +238,10 @@ func _abrir(morador: ProblemaData) -> void:
 		acoes.remove_child(filho)
 		filho.queue_free()
 	painel.show()
-	$Rodape.hide()
+	_em_conversa = true
+	_recado_ao_fechar = ""
+	_atualizar_recado()
+	rodape.hide()
 	_problema_aberto = morador
 	_falas.clear()
 	match GameState.etapa:
@@ -227,15 +275,14 @@ func _abrir(morador: ProblemaData) -> void:
 
 ## Mostra uma fala no balão de diálogo. Linhas que começam com "Neto: " são do neto.
 func _mostrar_fala(linha: String) -> void:
-	var nome := $MargemDialogo/DialogueBox/Coluna/Nome as Label
 	if linha.begins_with(PREFIXO_NETO):
-		nome.text = "Neto"
+		nome_falante.text = "Neto"
 		fala.text = linha.trim_prefix(PREFIXO_NETO)
 	elif linha.begins_with(PREFIXO_APARELHO):
-		nome.text = "Aparelho"
+		nome_falante.text = "Aparelho"
 		fala.text = linha.trim_prefix(PREFIXO_APARELHO)
 	else:
-		nome.text = "%s   ·   %s" % [_problema_aberto.morador, _problema_aberto.id.capitalize()]
+		nome_falante.text = _problema_aberto.morador
 		fala.text = linha
 	fala.visible_ratio = 0.0
 
@@ -246,6 +293,16 @@ func _fechar() -> void:
 		_avancou.emit()
 	painel.hide()
 	blueprint.esconder()
+	_em_conversa = false
+	if not _recado_ao_fechar.is_empty():
+		_guardar_recado(_recado_ao_fechar)
+	elif not _falas.is_empty():
+		var origem: String = _problema_aberto.morador if _problema_aberto else "Aldeia"
+		var ultima_fala: String = _falas.back()
+		if ultima_fala.begins_with(PREFIXO_NETO) or ultima_fala.begins_with(PREFIXO_APARELHO):
+			_guardar_recado(ultima_fala)
+		else:
+			_guardar_recado("%s: %s" % [origem, ultima_fala])
 	_atualizar()
 	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD)
 	tween.tween_property(faixa_topo, "offset_bottom", 0.0, duracao_faixas)
@@ -279,11 +336,13 @@ func _passo(tween: Tween, sequencia: int) -> bool:
 
 ## Mostra "continuar" e espera o jogador. Devolve false se a conversa foi fechada.
 func _esperar_jogador(sequencia: int) -> bool:
+	avancar_dica.modulate.a = 1.0
 	var pulso := create_tween().set_loops()
-	pulso.tween_property(avancar_dica, "modulate:a", 0.35, 0.6)
+	pulso.tween_property(avancar_dica, "modulate:a", 0.65, 0.6)
 	pulso.tween_property(avancar_dica, "modulate:a", 1.0, 0.6)
 	_aguardando = true
 	await _avancou
+	_avancos += 1
 	pulso.kill()
 	avancar_dica.modulate.a = 0.0
 	return sequencia == _sequencia
@@ -297,6 +356,7 @@ func _tocar_cinematica(com_aparelho: bool) -> void:
 		botao.disabled = true
 	fala.visible_ratio = 0.0
 	aparelho.modulate.a = 0.0
+	avancar_dica.text = "▼" if _avancos >= avancos_para_aprender else TEXTO_CONTINUAR
 	avancar_dica.show()
 
 	# 1. Faixas de cinema entram e o HUD sai.

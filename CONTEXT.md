@@ -25,7 +25,7 @@ Termos do jogo e como aparecem no código. Use estes nomes de forma consistente.
 | Extremista | Tecnologia muito avançada que substitui as práticas | `"extremista"` |
 | Escolha | A decisão do jogador por uma opção; é definitiva | `GameState.escolher()`, sinal `opcao_escolhida` |
 | Objeto escondido | Item camuflado ligado a uma opção; são 9 (3 por problema) | `ObjetoEscondido` |
-| Dica | Pista da opção ativa. Lina indica a posição, Bento o formato e Rosa uma referência próxima | `dica_posicao`, `dica_formato`, `dica_referencia` |
+| Dica | Pista da opção ativa. Lina indica a posição, Bento o formato e Tião uma referência próxima | `dica_posicao`, `dica_formato`, `dica_referencia` |
 | Entrega | Depois do clique no objeto, o jogador volta ao solicitante e entrega o que recolheu | `GameState.entregar()` |
 | Puzzle da entrega | Mini puzzle no aparelho entre a entrega e a construção; um por problema, sem escolha | `Puzzle`, `PuzzleOverlay`, etapa `MONTANDO`, sinais `puzzle_iniciado` / `puzzle_resolvido` |
 | Construção | Animação iniciada depois do puzzle da entrega | `LocalDeConstrucao`, sinal `construcao_concluida` |

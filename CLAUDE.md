@@ -22,7 +22,7 @@ Ciclo de cada problema:
 1. O jogador conversa com o NPC. A câmera aproxima os dois em 1,5×, mantendo a copa ao fundo, e o movimento trava.
 2. O NPC relata o problema e o `DecisionOverlay` mostra 3 opções: cultural, equilibrada, extremista. O jogador vê só a descrição, sem os valores.
 3. A escolha é **definitiva**. O zoom sai e o `ObjetoEscondido` daquela opção é ativado.
-4. Só um problema pode estar ativo. Até a entrega, os outros moradores conversam sobre a solução escolhida. Lina (irrigação) indica a posição, Bento (adubo) descreve o formato e Rosa (praga) cita um objeto próximo. Consultar pistas é opcional.
+4. Só um problema pode estar ativo. Até a entrega, os outros moradores conversam sobre a solução escolhida. Lina (irrigação) indica a posição, Bento (adubo) descreve o formato e Tião (praga) cita um objeto próximo. Consultar pistas é opcional.
 5. O jogador recolhe o objeto escondido com o clique esquerdo e volta ao NPC solicitante para entregá-lo.
 6. A entrega abre no aparelho o **puzzle da entrega** daquele problema (canais na irrigação, canteiros no adubo, horta na praga). É só habilidade: não há escolha nem efeito nos parâmetros.
 7. Resolvido o puzzle, começa a animação de construção. Ao terminar, a aldeia aplica os parâmetros uma vez, atualiza o HUD e libera a escolha do próximo problema.

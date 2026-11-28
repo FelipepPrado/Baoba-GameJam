@@ -24,7 +24,7 @@ const PREFIXO_NETO := "Neto: "
 ## Distância, na tela, entre a cabeça do personagem e a ponta do balão.
 @export var distancia_da_cabeca := 4.0
 ## Altura do personagem em pixels de arte (a cabeça fica acima da posição).
-@export var altura_personagem := 32.0
+@export var altura_personagem := 22.0
 @export var margem_tela := 8.0
 
 var _falante: Node2D
@@ -33,8 +33,8 @@ var _aguardando := false
 var _pulando := false
 var _tempo := 0.0
 
-@onready var avo: Sprite2D = $Avo
-@onready var neto: Sprite2D = $Neto
+@onready var avo: AnimatedSprite2D = $Avo
+@onready var neto: AnimatedSprite2D = $Neto
 @onready var balao: Control = %Balao
 @onready var painel: PanelContainer = %Painel
 @onready var texto: Label = %Texto
@@ -43,6 +43,10 @@ var _tempo := 0.0
 
 ## Mostra as falas uma por vez e volta quando a última for lida (ou a conversa for pulada).
 func tocar(falas: Array[String]) -> void:
+	# Avô e neto respiram fora de compasso: quadro inicial e ritmo diferentes.
+	for personagem: AnimatedSprite2D in [avo, neto]:
+		personagem.frame = randi() % maxi(1, personagem.sprite_frames.get_frame_count(&"idle"))
+		personagem.speed_scale = randf_range(0.85, 1.15)
 	balao.modulate.a = 0.0
 	seguir.hide()
 	ponta.draw.connect(_desenhar_ponta)
@@ -57,9 +61,6 @@ func tocar(falas: Array[String]) -> void:
 
 func _process(delta: float) -> void:
 	_tempo += delta
-	# Respiração sutil, mais lenta no avô.
-	avo.scale.y = 1.0 + sin(_tempo * 1.6) * 0.018
-	neto.scale.y = 1.0 + sin(_tempo * 2.4 + 1.0) * 0.022
 	if seguir.visible:
 		seguir.modulate.a = 0.45 + 0.35 * sin(_tempo * 3.0)
 	_posicionar_balao()

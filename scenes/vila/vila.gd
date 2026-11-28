@@ -1,11 +1,13 @@
 extends Node2D
 
 const OBJETO := preload("res://scenes/objeto_escondido/objeto_escondido.tscn")
+const Neto = preload("res://scenes/player/player.gd")
 @export var alcance_conversa := 58.0
+var _aviso := ""
 var proximo: Morador
 var interlocutor: Morador
 var moradores: Array[Node]
-@onready var player: CharacterBody2D = $Player
+@onready var player: Neto = $Player
 
 func _ready() -> void:
 	moradores = get_tree().get_nodes_in_group("moradores")
@@ -28,17 +30,34 @@ func _physics_process(_delta: float) -> void:
 		if absf(player.position.x - morador.position.x) <= alcance_conversa:
 			perto = morador
 			break
-	if proximo != perto:
-		proximo = perto
-		Events.aviso_mudou.emit("E   Conversar com %s" % perto.problema.morador if perto else "")
+	proximo = perto
+	_avisar(_aviso_do_lugar())
+
+## Aviso de interação de quem está perto. "[E]" vira uma tecla desenhada na UI.
+func _aviso_do_lugar() -> String:
+	if proximo:
+		return "[E] Conversar com %s" % proximo.problema.morador
+	var casa := get_node_or_null("CasaDoAvo") as CasaDoAvo
+	if casa and absf(player.position.x - casa.position.x) <= casa.alcance_tecla:
+		return "[E] Ouvir o Sinal do Avô"
+	return ""
+
+func _avisar(texto: String) -> void:
+	if texto != _aviso:
+		_aviso = texto
+		Events.aviso_mudou.emit(texto)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interagir") and proximo and not interlocutor and GameState.etapa not in [GameState.Etapa.MONTANDO, GameState.Etapa.CONSTRUINDO]:
 		get_viewport().set_input_as_handled()
-		interlocutor = proximo
-		Events.conversa_iniciada.emit(interlocutor.problema)
-		if GameState.etapa == GameState.Etapa.BUSCANDO:
-			Events.dica_pedida.emit(interlocutor.dica(GameState.escolhida), interlocutor.pista(GameState.escolhida))
+		await _iniciar_conversa(proximo)
+
+func _iniciar_conversa(morador: Morador) -> void:
+	interlocutor = morador
+	await player.aproximar_para_conversa(morador.position.x)
+	Events.conversa_iniciada.emit(morador.problema)
+	if GameState.etapa == GameState.Etapa.BUSCANDO:
+		Events.dica_pedida.emit(morador.dica(GameState.escolhida), morador.pista(GameState.escolhida))
 
 func _escolher(opcao: OpcaoData) -> void:
 	if interlocutor:
@@ -53,8 +72,7 @@ func _entregar() -> void:
 func _concluir(problema: ProblemaData) -> void:
 	for morador: Morador in moradores:
 		if morador.problema == problema:
-			interlocutor = morador
-			Events.conversa_iniciada.emit(problema)
+			await _iniciar_conversa(morador)
 			break
 	if GameState.resolvidos.size() == moradores.size():
 		if interlocutor:

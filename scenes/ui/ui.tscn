@@ -6,28 +6,37 @@
 [ext_resource type="Script" path="res://scenes/ui/puzzle_overlay.gd" id="puzzle_overlay"]
 [ext_resource type="Script" path="res://scenes/ui/params_hud.gd" id="params_hud"]
 [ext_resource type="Texture2D" path="res://assets/ui/caixa_dialogo.png" id="caixa"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixelify_sans.ttf" id="pixel"]
 
 [sub_resource type="StyleBoxTexture" id="caixa"]
 content_margin_left = 22.0
-content_margin_top = 15.0
-content_margin_right = 22.0
-content_margin_bottom = 13.0
-texture = ExtResource("caixa")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-
-[sub_resource type="StyleBoxTexture" id="caixa_hud"]
-content_margin_left = 18.0
 content_margin_top = 13.0
-content_margin_right = 18.0
+content_margin_right = 22.0
 content_margin_bottom = 12.0
 texture = ExtResource("caixa")
 texture_margin_left = 12.0
 texture_margin_top = 12.0
 texture_margin_right = 12.0
 texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="tecla"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(0.95, 0.9, 0.76, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.16, 0.11, 0.07, 1)
+
+[sub_resource type="Theme" id="tema_hud"]
+default_font = ExtResource("pixel")
+Tecla/base_type = &"Label"
+Tecla/colors/font_color = Color(0.2, 0.14, 0.08, 1)
+Tecla/font_sizes/font_size = 10
+Tecla/styles/normal = SubResource("tecla")
 
 [sub_resource type="StyleBoxFlat" id="botao_caixa"]
 content_margin_left = 10.0
@@ -53,9 +62,32 @@ border_width_right = 1
 border_width_bottom = 2
 border_color = Color(0.89, 0.77, 0.5, 1)
 
-[sub_resource type="StyleBoxEmpty" id="botao_caixa_foco"]
+[sub_resource type="StyleBoxFlat" id="botao_caixa_foco"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.78, 0.45, 1)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="placa_falante"]
+content_margin_left = 9.0
+content_margin_top = 1.0
+content_margin_right = 9.0
+content_margin_bottom = 3.0
+bg_color = Color(0.23, 0.16, 0.12, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.56, 0.38, 0.25, 1)
 
 [sub_resource type="Theme" id="tema_caixa"]
+default_font = ExtResource("pixel")
 default_font_size = 14
 Button/colors/font_color = Color(0.97, 0.95, 0.87, 1)
 Button/colors/font_hover_color = Color(1, 0.97, 0.88, 1)
@@ -67,10 +99,23 @@ Button/styles/hover = SubResource("botao_caixa_realce")
 Button/styles/normal = SubResource("botao_caixa")
 Button/styles/pressed = SubResource("botao_caixa_realce")
 Label/colors/font_color = Color(0.97, 0.95, 0.87, 1)
-Legenda/base_type = &"Label"
-Legenda/colors/font_color = Color(0.95, 0.78, 0.45, 1)
-Legenda/font_sizes/font_size = 14
+Falante/base_type = &"Label"
+Falante/colors/font_color = Color(1, 0.83, 0.53, 1)
+Falante/font_sizes/font_size = 16
+Falante/styles/normal = SubResource("placa_falante")
 PanelContainer/styles/panel = SubResource("caixa")
+
+[sub_resource type="StyleBoxFlat" id="recado"]
+content_margin_left = 9.0
+content_margin_top = 7.0
+content_margin_right = 9.0
+content_margin_bottom = 7.0
+bg_color = Color(0.16, 0.23, 0.2, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.79, 0.65, 0.41, 1)
 
 [node name="UI" type="CanvasLayer" unique_id=1108850740]
 layer = 2
@@ -126,69 +171,86 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 13
 text = "APARELHO ATIVADO  ·  analisando soluções"
 
-[node name="Faixa" type="PanelContainer" parent="." unique_id=1099929675]
-texture_filter = 1
-anchors_preset = -1
-anchor_right = 0.54
+[node name="Faixa" type="MarginContainer" parent="." unique_id=1099929675]
+texture_filter = 2
 offset_left = 12.0
 offset_top = 10.0
-offset_right = -8.0
 mouse_filter = 2
 theme = ExtResource("tema")
-theme_override_styles/panel = SubResource("caixa_hud")
 
 [node name="Linhas" type="VBoxContainer" parent="Faixa" unique_id=1243267969]
-texture_filter = 2
 layout_mode = 2
 mouse_filter = 2
 
 [node name="ParamsHUD" type="Control" parent="Faixa/Linhas" unique_id=214455985]
-custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("params_hud")
 
-[node name="Objetivo" type="Label" parent="Faixa/Linhas" unique_id=2021782597]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-autowrap_mode = 3
-
-[node name="Pistas" type="Label" parent="Faixa/Linhas" unique_id=1736736257]
+[node name="UltimoRecado" type="PanelContainer" parent="."]
 visible = false
+texture_filter = 2
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -246.0
+offset_top = 10.0
+offset_right = -12.0
+mouse_filter = 2
+theme = ExtResource("tema")
+theme_override_styles/panel = SubResource("recado")
+
+[node name="Conteudo" type="VBoxContainer" parent="UltimoRecado"]
 layout_mode = 2
-theme_type_variation = &"Legenda"
-theme_override_font_sizes/font_size = 12
+theme_override_constants/separation = 3
+
+[node name="Titulo" type="Label" parent="UltimoRecado/Conteudo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.78, 0.47, 1)
+theme_override_font_sizes/font_size = 10
+text = "ÚLTIMO RECADO"
+
+[node name="Texto" type="Label" parent="UltimoRecado/Conteudo"]
+custom_minimum_size = Vector2(212, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.85, 1)
+theme_override_font_sizes/font_size = 11
 autowrap_mode = 3
 
-[node name="Rodape" type="PanelContainer" parent="." unique_id=457456393]
-texture_filter = 1
+[node name="Rodape" type="HBoxContainer" parent="." unique_id=457456393]
+visible = false
+texture_filter = 2
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_top = -9.0
-offset_bottom = -9.0
+offset_top = -12.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-theme = ExtResource("tema")
-theme_override_styles/panel = SubResource("caixa_hud")
+theme = SubResource("tema_hud")
+theme_override_constants/separation = 5
 
 [node name="InteractPrompt" type="Label" parent="Rodape" unique_id=103133213]
-texture_filter = 2
+visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.97, 0.95, 0.87, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.06, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
 
 [node name="MargemDialogo" type="VBoxContainer" parent="." unique_id=1113371452]
-anchors_preset = 12
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 40.0
+offset_left = -272.0
 offset_top = -240.0
-offset_right = -40.0
-offset_bottom = -10.0
+offset_right = 272.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -203,13 +265,15 @@ theme = SubResource("tema_caixa")
 [node name="Coluna" type="VBoxContainer" parent="MargemDialogo/DialogueBox" unique_id=1375056213]
 texture_filter = 2
 layout_mode = 2
-theme_override_constants/separation = 5
+theme_override_constants/separation = 6
 
 [node name="Nome" type="Label" parent="MargemDialogo/DialogueBox/Coluna" unique_id=772684098]
 layout_mode = 2
-theme_type_variation = &"Legenda"
+size_flags_horizontal = 0
+theme_type_variation = &"Falante"
 
 [node name="Fala" type="Label" parent="MargemDialogo/DialogueBox/Coluna" unique_id=2100882838]
+custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
@@ -217,9 +281,9 @@ autowrap_mode = 3
 [node name="Avancar" type="Label" parent="MargemDialogo/DialogueBox/Coluna" unique_id=56193730]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.66, 0.74, 0.62, 1)
+theme_override_colors/font_color = Color(0.95, 0.78, 0.45, 1)
 theme_override_font_sizes/font_size = 11
-text = "Clique, Enter ou Espaço para continuar  ▼"
+text = "Enter · Continuar  ▼"
 horizontal_alignment = 2
 
 [node name="DecisionOverlay" type="VBoxContainer" parent="MargemDialogo/DialogueBox/Coluna" unique_id=1234761201]

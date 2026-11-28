@@ -1,6 +1,11 @@
 extends CharacterBody2D
 
+const LIMITE_ESQUERDO := 16.0
+const LIMITE_DIREITO := 1424.0
+
 @export var velocidade := 170.0
+@export var distancia_conversa := 24.0
+@export var velocidade_aproximacao := 100.0
 @export var camera_base_y := -88.0
 ## Altura da câmera na conversa: menos negativo sobe os personagens na tela, acima da caixa de diálogo.
 @export var camera_conversa_y := -44.0
@@ -9,6 +14,7 @@ extends CharacterBody2D
 var conversando := false
 var _em_obra := false
 var _zoom: Tween
+var _passos_da_conversa: Tween
 var _tween_obra: Tween
 var _tempo := 0.0
 var _tempo_passo := 0.0
@@ -20,9 +26,12 @@ var aproximacao := 1.0:
 		aproximacao = valor
 		_enquadrar()
 @onready var camera: Camera2D = $Camera2D
-@onready var visual: Sprite2D = $Visual
+@onready var visual: AnimatedSprite2D = $Visual
 
 func _ready() -> void:
+	# Começa a respirar num quadro sorteado, fora do compasso dos moradores.
+	visual.frame = randi() % maxi(1, visual.sprite_frames.get_frame_count(&"idle"))
+	visual.speed_scale = randf_range(0.9, 1.1)
 	_carregando = Sprite2D.new()
 	_carregando.name = "Carregando"
 	_carregando.visible = false
@@ -77,14 +86,13 @@ func _physics_process(delta: float) -> void:
 	_tempo += delta
 	velocity.x = 0.0 if (conversando or _em_obra) else _eixo("ui_left", "ui_right", KEY_A, KEY_D) * velocidade
 	move_and_slide()
-	position.x = clampf(position.x, 16, 1424)
+	position.x = clampf(position.x, LIMITE_ESQUERDO, LIMITE_DIREITO)
 	var andando := velocity.x != 0.0
+	var em_aproximacao := _passos_da_conversa != null
+	# A corrida e a respiração vêm das animações "run" e "idle" (assets/sprites/personagens/neto.tres).
+	visual.play(&"run" if andando or em_aproximacao else &"idle", 0.75 if em_aproximacao else 1.0)
 	if andando:
 		visual.flip_h = velocity.x < 0.0
-		var fase_andar := _tempo * 14.0
-		visual.position.y = lerpf(visual.position.y, -16.0 - absf(sin(fase_andar)) * 2.2, minf(1.0, delta * 18.0))
-		visual.rotation = lerpf(visual.rotation, sin(fase_andar) * 0.045, minf(1.0, delta * 16.0))
-		visual.scale = visual.scale.lerp(Vector2(1.03, 0.97) if sin(fase_andar) > 0.0 else Vector2(0.98, 1.02), minf(1.0, delta * 14.0))
 		_tempo_passo += delta
 		if _tempo_passo >= 0.28:
 			_tempo_passo = 0.0
@@ -93,12 +101,6 @@ func _physics_process(delta: float) -> void:
 			_poeira.emitting = true
 			get_tree().call_group("sfx", "tocar_passo")
 	else:
-		if _estava_andando:
-			visual.scale = Vector2(1.08, 0.92)
-		var resp := sin(_tempo * 2.6)
-		visual.position.y = lerpf(visual.position.y, -16.0, minf(1.0, delta * 14.0))
-		visual.rotation = lerpf(visual.rotation, 0.0, minf(1.0, delta * 14.0))
-		visual.scale = visual.scale.lerp(Vector2(1.0 - resp * 0.012, 1.0 + resp * 0.018), minf(1.0, delta * 10.0))
 		_tempo_passo = 0.22
 	_estava_andando = andando
 	if _carregando.visible:
@@ -119,6 +121,26 @@ func _eixo(negativa: String, positiva: String, tecla_negativa: Key, tecla_positi
 	if Opcoes.usa_wasd():
 		valor += float(Input.is_physical_key_pressed(tecla_positiva)) - float(Input.is_physical_key_pressed(tecla_negativa))
 	return clampf(valor, -1.0, 1.0)
+
+## Antes do zoom, dá os passos que faltam para parar ao lado do morador.
+func aproximar_para_conversa(posicao_morador: float) -> void:
+	conversando = true
+	var lado := signf(position.x - posicao_morador)
+	if lado == 0.0:
+		lado = 1.0 if visual.flip_h else -1.0
+	var alvo_x := posicao_morador + distancia_conversa * lado
+	if alvo_x < LIMITE_ESQUERDO or alvo_x > LIMITE_DIREITO:
+		alvo_x = posicao_morador - distancia_conversa * lado
+
+	var deslocamento := alvo_x - position.x
+	if not is_zero_approx(deslocamento):
+		visual.flip_h = deslocamento < 0.0
+		var duracao := clampf(absf(deslocamento) / maxf(velocidade_aproximacao, 1.0), 0.05, 0.38)
+		_passos_da_conversa = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+		_passos_da_conversa.tween_property(self, "position:x", alvo_x, duracao)
+		await _passos_da_conversa.finished
+		_passos_da_conversa = null
+	visual.flip_h = position.x > posicao_morador
 
 func _conversa(aberta: bool) -> void:
 	conversando = aberta
