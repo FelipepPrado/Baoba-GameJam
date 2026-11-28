@@ -3,14 +3,11 @@
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="s"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/neto.png" id="t"]
 
-[ext_resource type="Script" path="res://scenes/personagem/animacao_personagem.gd" id="anim"]
-
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("s")
 
 [node name="Visual" type="Sprite2D" parent="."]
 position = Vector2(0, -16)
-script = ExtResource("anim")
 texture = ExtResource("t")
 
 [node name="Camera2D" type="Camera2D" parent="."]
