@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://cg84ll71yui5d"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/pixelify_sans.ttf" id="fonte_pixel"]
+[ext_resource type="FontFile" path="res://assets/fonts/silkscreen.ttf" id="fonte_silk"]
 [ext_resource type="Texture2D" path="res://assets/ui/slider/trilho.png" id="slider_trilho"]
 [ext_resource type="Texture2D" path="res://assets/ui/slider/preenchido.png" id="slider_preenchido"]
 [ext_resource type="Texture2D" path="res://assets/ui/slider/folha.png" id="slider_folha"]
@@ -119,6 +121,8 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
 [resource]
+default_font = ExtResource("fonte_pixel")
+Button/fonts/font = ExtResource("fonte_silk")
 Button/colors/font_color = Color(0.98, 0.9, 0.7, 1)
 Button/colors/font_hover_color = Color(1, 0.86, 0.5, 1)
 Button/colors/font_pressed_color = Color(1, 0.86, 0.5, 1)
