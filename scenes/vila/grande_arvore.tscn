@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/vila/grande_arvore.gd" id="arvore"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/grande_arvore.png" id="arte"]
+[ext_resource type="Shader" path="res://scenes/vila/nevoa.gdshader" id="nevoa"]
+
+[sub_resource type="ShaderMaterial" id="nevoa"]
+shader = ExtResource("nevoa")
+
+[node name="GrandeArvore" type="Node2D"]
+position = Vector2(720, 370)
+scale = Vector2(2, 2)
+script = ExtResource("arvore")
+camada_no_figma = "Big_Tree 1"
+luz = 2
+paralaxe = 0.12
+balanco = 0.002
+
+[node name="Tronco" type="Sprite2D" parent="."]
+
+[node name="Copa" type="Sprite2D" parent="."]
+material = SubResource("nevoa")
+texture = ExtResource("arte")
+offset = Vector2(0, -141.5)

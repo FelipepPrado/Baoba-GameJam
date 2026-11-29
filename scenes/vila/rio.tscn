@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/aldeia_frente.png" id="agua"]
+[ext_resource type="Shader" path="res://scenes/vila/rio.gdshader" id="reflexo"]
+
+[sub_resource type="ShaderMaterial" id="material"]
+shader = ExtResource("reflexo")
+
+[node name="Rio" type="Sprite2D"]
+texture_filter = 1
+material = SubResource("material")
+texture = ExtResource("agua")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 305, 1440, 55)

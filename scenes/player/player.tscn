@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="s"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/neto.tres" id="quadros"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("s")
+camera_conversa_y = -30.0
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -19.2)
+scale = Vector2(1.2, 1.2)
+sprite_frames = ExtResource("quadros")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -88)
+limit_left = 0
+limit_right = 1440
+limit_top = 0
+limit_bottom = 360

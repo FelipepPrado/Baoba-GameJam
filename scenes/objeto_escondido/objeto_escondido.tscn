@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objeto_escondido/objeto_escondido.gd" id="s"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(21.6, 21.6)
+
+[node name="ObjetoEscondido" type="Area2D"]
+visible = false
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("s")
+
+[node name="Visual" type="Sprite2D" parent="."]
+scale = Vector2(1.2, 1.2)
+
+[node name="Alvo" type="CollisionShape2D" parent="."]
+shape = SubResource("forma")

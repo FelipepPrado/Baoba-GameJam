@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
+[ext_resource type="PackedScene" path="res://scenes/vila/paisagem.tscn" id="paisagem"]
+[ext_resource type="Script" path="res://scenes/menu/menu.gd" id="s"]
+
+[node name="Menu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("tema")
+texture_filter = 2
+script = ExtResource("s")
+
+[node name="Paisagem" parent="." instance=ExtResource("paisagem")]
+
+[node name="Veu" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.07, 0.06, 0.66)
+mouse_filter = 2
+
+[node name="Centro" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Painel" type="PanelContainer" parent="Centro"]
+custom_minimum_size = Vector2(440, 0)
+
+[node name="Margem" type="MarginContainer" parent="Centro/Painel"]
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="Linhas" type="VBoxContainer" parent="Centro/Painel/Margem"]
+theme_override_constants/separation = 10
+
+[node name="Titulo" type="Label" parent="Centro/Painel/Margem/Linhas"]
+theme_type_variation = &"Titulo"
+theme_override_font_sizes/font_size = 26
+text = "À sombra da Grande Árvore"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Subtitulo" type="Label" parent="Centro/Painel/Margem/Linhas"]
+theme_type_variation = &"Legenda"
+text = "Avançar para o futuro sem arrancar a raiz"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Progresso" type="Label" parent="Centro/Painel/Margem/Linhas"]
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"Legenda"
+text = "0 de 3 problemas resolvidos"
+horizontal_alignment = 1
+
+[node name="Jogar" type="Button" parent="Centro/Painel/Margem/Linhas"]
+unique_name_in_owner = true
+text = "Jogar"
+
+[node name="NovoJogo" type="Button" parent="Centro/Painel/Margem/Linhas"]
+unique_name_in_owner = true
+visible = false
+text = "Novo jogo"
+
+[node name="Configuracoes" type="Button" parent="Centro/Painel/Margem/Linhas"]
+unique_name_in_owner = true
+text = "Configurações"
+
+[node name="Creditos" type="Button" parent="Centro/Painel/Margem/Linhas"]
+unique_name_in_owner = true
+text = "Créditos"

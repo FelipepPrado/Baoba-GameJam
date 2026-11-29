@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/npc/npc.gd" id="s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personagens/indicadores.png" id="indicadores"]
+
+[node name="NPC" type="Area2D"]
+script = ExtResource("s")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -19.2)
+scale = Vector2(1.2, 1.2)
+
+[node name="Status" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(0, -45)
+texture = ExtResource("indicadores")
+hframes = 3

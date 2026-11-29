@@ -8,7 +8,7 @@ Termos do jogo e como aparecem no código. Use estes nomes de forma consistente.
 | --- | --- | --- |
 | Velho mundo | A sociedade tecnológica que colapsou | — |
 | Aldeia / Vila | A comunidade que se reconstrói; o mapa jogável | `Vila.tscn` |
-| Grande Árvore | Árvore centenária no meio da vila; sua copa cobre a vila inteira | `Arvore`, `Copa`, `Tronco` |
+| Grande Árvore | Árvore centenária no meio da vila; sua copa cobre a vila inteira | `GrandeArvore`, `Copa`, `Tronco` |
 | Menino / Neto | O personagem controlado pelo jogador | `Player` |
 | Avô | Xamã doente que viveu o velho mundo; aparece só no início e no final | `Intro.tscn`, `Final.tscn` |
 | NPC | Morador com um problema; relata o problema, dá dicas e comenta o resultado | `NPC`, `NPC_Irrigacao`… |
@@ -25,11 +25,13 @@ Termos do jogo e como aparecem no código. Use estes nomes de forma consistente.
 | Extremista | Tecnologia muito avançada que substitui as práticas | `"extremista"` |
 | Escolha | A decisão do jogador por uma opção; é definitiva | `GameState.escolher()`, sinal `opcao_escolhida` |
 | Objeto escondido | Item camuflado ligado a uma opção; são 9 (3 por problema) | `ObjetoEscondido` |
-| Dica | Fala opcional de um NPC indicando onde está o objeto | `OpcaoData.falas_dica` |
-| Construção | Animação que toca ao encontrar o objeto | `LocalDeConstrucao`, sinal `construcao_concluida` |
+| Dica | Pista da opção ativa. Lina indica a posição, Bento o formato e Tião uma referência próxima | `dica_posicao`, `dica_formato`, `dica_referencia` |
+| Entrega | Depois do clique no objeto, o jogador volta ao solicitante e entrega o que recolheu | `GameState.entregar()` |
+| Puzzle da entrega | Mini puzzle no aparelho entre a entrega e a construção; um por problema, sem escolha | `Puzzle`, `PuzzleOverlay`, etapa `MONTANDO`, sinais `puzzle_iniciado` / `puzzle_resolvido` |
+| Construção | Animação iniciada depois do puzzle da entrega | `LocalDeConstrucao`, sinal `construcao_concluida` |
 | Local de construção | Lugar do problema na vila; tem 4 estados de arte | `LocalDeConstrucao` |
 | Zoom da conversa | Câmera aproxima o menino e o NPC durante a conversa até a escolha | sinais `conversa_iniciada` / `opcao_escolhida` |
-| Fading da copa | A copa fica transparente quando o menino passa sob ela | `AreaFading` |
+| Paralaxe da Grande Árvore | O tronco e a copa permanecem ao fundo enquanto o menino atravessa a vila | `GrandeArvore` |
 
 ## Parâmetros e finais
 

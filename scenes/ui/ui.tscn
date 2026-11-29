@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://dh0jhumhy7tih"]
+
+[ext_resource type="Script" uid="uid://d247gw1a5ayiv" path="res://scenes/ui/blueprint.gd" id="blueprint"]
+[ext_resource type="Script" uid="uid://q8qlowvhimlh" path="res://scenes/ui/ui.gd" id="s"]
+[ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
+[ext_resource type="Script" path="res://scenes/ui/puzzle_overlay.gd" id="puzzle_overlay"]
+[ext_resource type="Script" path="res://scenes/ui/params_hud.gd" id="params_hud"]
+[ext_resource type="Texture2D" path="res://assets/ui/caixa_dialogo.png" id="caixa"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixelify_sans.ttf" id="pixel"]
+
+[sub_resource type="StyleBoxTexture" id="caixa"]
+content_margin_left = 22.0
+content_margin_top = 13.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+texture = ExtResource("caixa")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="tecla"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(0.95, 0.9, 0.76, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.16, 0.11, 0.07, 1)
+
+[sub_resource type="Theme" id="tema_hud"]
+default_font = ExtResource("pixel")
+Tecla/base_type = &"Label"
+Tecla/colors/font_color = Color(0.2, 0.14, 0.08, 1)
+Tecla/font_sizes/font_size = 10
+Tecla/styles/normal = SubResource("tecla")
+
+[sub_resource type="StyleBoxFlat" id="botao_caixa"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.16, 0.27, 0.235, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.35, 0.23, 0.13, 1)
+
+[sub_resource type="StyleBoxFlat" id="botao_caixa_realce"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.25, 0.4, 0.32, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.89, 0.77, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="botao_caixa_foco"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.78, 0.45, 1)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="placa_falante"]
+content_margin_left = 9.0
+content_margin_top = 1.0
+content_margin_right = 9.0
+content_margin_bottom = 3.0
+bg_color = Color(0.23, 0.16, 0.12, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.56, 0.38, 0.25, 1)
+
+[sub_resource type="Theme" id="tema_caixa"]
+default_font = ExtResource("pixel")
+default_font_size = 14
+Button/colors/font_color = Color(0.97, 0.95, 0.87, 1)
+Button/colors/font_hover_color = Color(1, 0.97, 0.88, 1)
+Button/colors/font_focus_color = Color(1, 0.97, 0.88, 1)
+Button/colors/font_disabled_color = Color(0.6, 0.62, 0.55, 1)
+Button/styles/disabled = SubResource("botao_caixa")
+Button/styles/focus = SubResource("botao_caixa_foco")
+Button/styles/hover = SubResource("botao_caixa_realce")
+Button/styles/normal = SubResource("botao_caixa")
+Button/styles/pressed = SubResource("botao_caixa_realce")
+Label/colors/font_color = Color(0.97, 0.95, 0.87, 1)
+Falante/base_type = &"Label"
+Falante/colors/font_color = Color(1, 0.83, 0.53, 1)
+Falante/font_sizes/font_size = 16
+Falante/styles/normal = SubResource("placa_falante")
+PanelContainer/styles/panel = SubResource("caixa")
+
+[node name="UI" type="CanvasLayer" unique_id=1108850740]
+layer = 2
+script = ExtResource("s")
+
+[node name="Cinematica" type="Control" parent="." unique_id=510738494]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Brilho" type="ColorRect" parent="Cinematica" unique_id=887253029]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.25, 0.78, 1, 0)
+
+[node name="Varredura" type="ColorRect" parent="Cinematica" unique_id=857657235]
+visible = false
+layout_mode = 0
+anchor_bottom = 1.0
+offset_right = 3.0
+mouse_filter = 2
+color = Color(0.45, 0.88, 1, 0.85)
+
+[node name="FaixaTopo" type="ColorRect" parent="Cinematica" unique_id=999376730]
+layout_mode = 0
+anchor_right = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.04, 0.035, 0.94)
+
+[node name="FaixaBase" type="ColorRect" parent="Cinematica" unique_id=2120714185]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.04, 0.035, 0.94)
+
+[node name="Aparelho" type="Label" parent="Cinematica" unique_id=1011193308]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 2
+layout_mode = 0
+offset_left = 16.0
+offset_top = 9.0
+offset_right = 400.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.25, 0.4, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "APARELHO ATIVADO  ·  analisando soluções"
+
+[node name="Faixa" type="MarginContainer" parent="." unique_id=1099929675]
+texture_filter = 1
+offset_left = 14.0
+offset_top = 12.0
+mouse_filter = 2
+theme = ExtResource("tema")
+
+[node name="Linhas" type="VBoxContainer" parent="Faixa" unique_id=1243267969]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ParamsHUD" type="Control" parent="Faixa/Linhas" unique_id=214455985]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("params_hud")
+
+[node name="Rodape" type="HBoxContainer" parent="." unique_id=457456393]
+visible = false
+texture_filter = 2
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = SubResource("tema_hud")
+theme_override_constants/separation = 5
+
+[node name="InteractPrompt" type="Label" parent="Rodape" unique_id=103133213]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.95, 0.87, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.06, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+
+[node name="MargemDialogo" type="VBoxContainer" parent="." unique_id=1113371452]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -272.0
+offset_top = -240.0
+offset_right = 272.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+alignment = 2
+
+[node name="DialogueBox" type="PanelContainer" parent="MargemDialogo" unique_id=1763384416]
+visible = false
+texture_filter = 1
+layout_mode = 2
+theme = SubResource("tema_caixa")
+
+[node name="Coluna" type="VBoxContainer" parent="MargemDialogo/DialogueBox" unique_id=1375056213]
+texture_filter = 2
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Nome" type="Label" parent="MargemDialogo/DialogueBox/Coluna" unique_id=772684098]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"Falante"
+
+[node name="Fala" type="Label" parent="MargemDialogo/DialogueBox/Coluna" unique_id=2100882838]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="Avancar" type="Label" parent="MargemDialogo/DialogueBox/Coluna" unique_id=56193730]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.45, 1)
+theme_override_font_sizes/font_size = 11
+text = "Enter · Continuar  ▼"
+horizontal_alignment = 2
+
+[node name="DecisionOverlay" type="VBoxContainer" parent="MargemDialogo/DialogueBox/Coluna" unique_id=1234761201]
+layout_mode = 2
+
+[node name="Blueprint" type="Control" parent="." unique_id=48551557]
+visible = false
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("tema")
+script = ExtResource("blueprint")
+
+[node name="PuzzleOverlay" type="Control" parent="."]
+visible = false
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("tema")
+script = ExtResource("puzzle_overlay")

@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="ProblemaData" format=3 uid="uid://cmvt435gogk2o"]
+
+[ext_resource type="Texture2D" uid="uid://bnm5sj6s5yeno" path="res://assets/placeholder/aldeia/obra_3.png" id="c0"]
+[ext_resource type="Texture2D" uid="uid://sfmxal3xy7fk" path="res://assets/placeholder/aldeia/obra_4.png" id="c1"]
+[ext_resource type="Texture2D" uid="uid://c0oofs1vjqxi1" path="res://assets/placeholder/aldeia/obra_5.png" id="c2"]
+[ext_resource type="Script" uid="uid://ckbm2yrwthxsk" path="res://resources/opcao_data.gd" id="o"]
+[ext_resource type="Script" uid="uid://d2f72qeb24u5u" path="res://resources/problema_data.gd" id="p"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/puzzle_adubo.tscn" id="puzzle"]
+[ext_resource type="Texture2D" uid="uid://dat2lfmxeiqa4" path="res://assets/placeholder/aldeia/cesto.png" id="t0"]
+[ext_resource type="Texture2D" uid="uid://uirnl3gai84k" path="res://assets/placeholder/aldeia/frasco.png" id="t1"]
+[ext_resource type="Texture2D" uid="uid://bw2rqeg22mpqy" path="res://assets/placeholder/aldeia/capsula.png" id="t2"]
+
+[sub_resource type="Resource" id="op0"]
+script = ExtResource("o")
+id = "cultural"
+descricao = "Preparar compostagem e descansar a terra"
+objeto = "cesto de palha"
+textura = ExtResource("t0")
+construcao = ExtResource("c0")
+posicao = Vector2(1228, 275)
+dica_posicao = "Procure na ponta leste da aldeia."
+dica_formato = "É largo na boca e estreito no fundo."
+dica_referencia = "Olhe em volta dos cestos de palha."
+local = "perto dos cestos de palha, na ponta leste"
+satisfacao = 9
+equilibrio = -12
+dica_propria = "Compostagem e descanso, jeito antigo. O material deve estar lá [local]. Sem pressa, a terra agradece."
+dicas_para_outros = Dictionary[String, String]({
+"irrigacao": "A terra está descansando, e por isso nada nasce ainda. Paciência, é assim mesmo. A água deve estar [local].",
+"praga": "Sem colheita agora, o povo anda ansioso, mas tudo passa. Pra praga, olha [local]."
+})
+comentario_em_andamento = "O Bento pediu para todo mundo separar cascas e restos. A terra vai descansar um tempo."
+comentario_pronto = "A compostagem do Bento trouxe vida de volta ao chão, mesmo levando mais tempo."
+agradecimento = "A terra está respirando de novo. Devagar, do jeito que ela gosta. Obrigado!"
+
+[sub_resource type="Resource" id="op1"]
+script = ExtResource("o")
+id = "equilibrada"
+descricao = "Montar um biodigestor com medidor de pH"
+objeto = "frasco de amostra"
+textura = ExtResource("t1")
+construcao = ExtResource("c1")
+posicao = Vector2(272, 275)
+dica_posicao = "Procure no lado oeste da aldeia."
+dica_formato = "Tem base larga e um gargalo curto."
+dica_referencia = "Dê uma olhada perto do poço coberto."
+local = "perto do poço coberto, no lado oeste"
+satisfacao = 10
+equilibrio = 3
+dica_propria = "Esse biodigestor tem futuro. As peças ficam [local]. Dá uma olhada devagar."
+dicas_para_outros = Dictionary[String, String]({
+"irrigacao": "A terra já está mais macia, e o medidor deixou tudo mais fácil. Pra água, dá uma olhada [local].",
+"praga": "As plantas estão mais fortes, e as pragas incomodam menos. Procura a solução da praga [local]."
+})
+comentario_em_andamento = "O Bento vai transformar as sobras da aldeia em adubo e ainda medir o solo. Quero ver isso."
+comentario_pronto = "O biodigestor do Bento surpreendeu todo mundo. Simples de cuidar, e o solo já reagiu."
+agradecimento = "O medidor confirma o que minhas mãos já sentiam. Ficou bom demais. Obrigado!"
+
+[sub_resource type="Resource" id="op2"]
+script = ExtResource("o")
+id = "extremista"
+descricao = "Distribuir nanorrobôs no solo"
+objeto = "cápsula"
+textura = ExtResource("t2")
+construcao = ExtResource("c2")
+posicao = Vector2(696, 275)
+dica_posicao = "Procure no centro da aldeia."
+dica_formato = "É oval e tem uma faixa no meio."
+dica_referencia = "Vi algo junto da pedra alta."
+local = "junto da pedra alta, no centro da aldeia"
+satisfacao = 14
+equilibrio = 15
+dica_propria = "Nanorrobôs... não entendo muito, mas vamos ver. O frasco deve estar [local]."
+dicas_para_outros = Dictionary[String, String]({
+"irrigacao": "Os nanorrobôs deixaram a terra esquisita e o povo desconfiado. Não se culpe tanto, mas aprenda: o novo precisa de cuidado. A água, tenta [local].",
+"praga": "Aquilo funcionou rápido, mas ninguém sabe o que vem depois. Vai com calma na próxima escolha. A praga, procura [local]."
+})
+comentario_em_andamento = "Robôs pequenininhos dentro da terra... será que as minhocas vão gostar?"
+comentario_pronto = "Aqueles nanorrobôs do Bento deixam a terra brilhando demais... não sei se confio nisso."
+agradecimento = "A colheita vai ser enorme... mas a terra já não tem cheiro de terra."
+
+[resource]
+script = ExtResource("p")
+id = "adubo"
+morador = "Bento"
+relato = "A terra está cansada. O que podemos devolver a ela?"
+conversa = Array[String](["Ah, chegou o garoto. Senta aí, com calma, que a terra não foge.", "Neto: Qual é o problema por aqui?", "A terra cansou, sabe? Nada nasce direito, e o que nasce vem fraquinho.", "Já mexi, já esperei, já tentei de tudo... Mas se der pra arrumar, melhor.", "Pensa com calma e escolhe. A terra costuma dar sinal do que quer."])
+opcoes = Array[ExtResource("o")]([SubResource("op0"), SubResource("op1"), SubResource("op2")])
+puzzle = ExtResource("puzzle")

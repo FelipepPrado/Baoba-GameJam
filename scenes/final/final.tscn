@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/conversa_na_cabana/conversa_na_cabana.tscn" id="cabana"]
+[ext_resource type="Script" path="res://scenes/final/final.gd" id="s"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/ceu_noturno.svg" id="ceu_noturno"]
+
+[node name="Final" instance=ExtResource("cabana")]
+script = ExtResource("s")
+letras_por_segundo = 24.0
+pausa_depois = 2.0
+
+[node name="Arte" parent="Cenario/Ceu"]
+texture = ExtResource("ceu_noturno")
+
+[node name="Sol" parent="Cenario/Ceu"]
+visible = false

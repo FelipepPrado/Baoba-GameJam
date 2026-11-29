@@ -1,0 +1,123 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dcmtexgtebss1"]
+
+[ext_resource type="Texture2D" uid="uid://b8rr13e1tqed" path="res://assets/sprites/personagens/personagens.png" id="folha"]
+
+[sub_resource type="AtlasTexture" id="q0"]
+atlas = ExtResource("folha")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q1"]
+atlas = ExtResource("folha")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q2"]
+atlas = ExtResource("folha")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q3"]
+atlas = ExtResource("folha")
+region = Rect2(96, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q4"]
+atlas = ExtResource("folha")
+region = Rect2(128, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q5"]
+atlas = ExtResource("folha")
+region = Rect2(160, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q6"]
+atlas = ExtResource("folha")
+region = Rect2(192, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q7"]
+atlas = ExtResource("folha")
+region = Rect2(224, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q8"]
+atlas = ExtResource("folha")
+region = Rect2(0, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q9"]
+atlas = ExtResource("folha")
+region = Rect2(32, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q10"]
+atlas = ExtResource("folha")
+region = Rect2(64, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q11"]
+atlas = ExtResource("folha")
+region = Rect2(96, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q12"]
+atlas = ExtResource("folha")
+region = Rect2(128, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q13"]
+atlas = ExtResource("folha")
+region = Rect2(160, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q14"]
+atlas = ExtResource("folha")
+region = Rect2(192, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="q15"]
+atlas = ExtResource("folha")
+region = Rect2(224, 224, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q0")
+}, {
+"duration": 1.0,
+"texture": SubResource("q1")
+}, {
+"duration": 1.0,
+"texture": SubResource("q2")
+}, {
+"duration": 1.0,
+"texture": SubResource("q3")
+}, {
+"duration": 1.0,
+"texture": SubResource("q4")
+}, {
+"duration": 1.0,
+"texture": SubResource("q5")
+}, {
+"duration": 1.0,
+"texture": SubResource("q6")
+}, {
+"duration": 1.0,
+"texture": SubResource("q7")
+}, {
+"duration": 1.0,
+"texture": SubResource("q8")
+}, {
+"duration": 1.0,
+"texture": SubResource("q9")
+}, {
+"duration": 1.0,
+"texture": SubResource("q10")
+}, {
+"duration": 1.0,
+"texture": SubResource("q11")
+}, {
+"duration": 1.0,
+"texture": SubResource("q12")
+}, {
+"duration": 1.0,
+"texture": SubResource("q13")
+}, {
+"duration": 1.0,
+"texture": SubResource("q14")
+}, {
+"duration": 1.0,
+"texture": SubResource("q15")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}]

@@ -7,8 +7,7 @@ Instruções para qualquer agente de IA (Codex, Claude Code, Cursor, etc.) traba
 - Game jam de 24 horas com duas pessoas programando em paralelo.
 - Fluxo de arte: funcionalidades primeiro com **placeholders**; a arte final vem do **Figma** e é trocada depois,
   sem mudar código.
-- Estado atual: só a estrutura de pastas existe. Ainda não há cenas, scripts ou autoloads — não crie
-  arquitetura (autoloads, sistemas globais, cena principal) sem o time pedir.
+- O jogo começa em `scenes/intro/intro.tscn`. Consulte `CONTEXT.md` para os termos da aldeia e `CLAUDE.md` para o fluxo narrativo. A dupla compartilha os autoloads `GameState` e `Events`.
 
 ## Leia a skill antes de agir
 As regras detalhadas estão em `.claude/skills/<nome>/SKILL.md`. Abra e siga a skill correspondente **antes** da tarefa:
@@ -24,7 +23,7 @@ As regras detalhadas estão em `.claude/skills/<nome>/SKILL.md`. Abra e siga a s
 ## Pastas
 ```
 scenes/       cenas (.tscn) e seus scripts (.gd), uma subpasta por coisa
-autoload/     scripts globais (singletons) — vazio por enquanto
+autoload/     scripts globais GameState e Events
 resources/    recursos de dados (.tres)
 assets/       arte e som
   sprites/ tiles/ ui/ fonts/ audio/sfx/ audio/music/

@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
+[ext_resource type="PackedScene" path="res://scenes/vila/paisagem.tscn" id="paisagem"]
+[ext_resource type="Script" path="res://scenes/configuracoes/configuracoes.gd" id="s"]
+
+[node name="Configuracoes" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("tema")
+texture_filter = 2
+script = ExtResource("s")
+
+[node name="Paisagem" parent="." instance=ExtResource("paisagem")]
+
+[node name="Veu" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.07, 0.06, 0.66)
+mouse_filter = 2
+
+[node name="Rolagem" type="ScrollContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Centro" type="CenterContainer" parent="Rolagem"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Painel" type="PanelContainer" parent="Rolagem/Centro"]
+custom_minimum_size = Vector2(440, 0)
+
+[node name="Margem" type="MarginContainer" parent="Rolagem/Centro/Painel"]
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="Linhas" type="VBoxContainer" parent="Rolagem/Centro/Painel/Margem"]
+theme_override_constants/separation = 8
+
+[node name="Titulo" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+theme_type_variation = &"Titulo"
+text = "Configurações"
+horizontal_alignment = 1
+
+[node name="LegendaComandos" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+theme_type_variation = &"Legenda"
+text = "Comandos para andar"
+
+[node name="Comandos" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+theme_override_constants/separation = 8
+
+[node name="ComandosAnterior" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas/Comandos"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+text = "‹"
+
+[node name="ComandosValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas/Comandos"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Setas e WASD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ComandosProximo" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas/Comandos"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+text = "›"
+
+[node name="LegendaSom" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+theme_type_variation = &"Legenda"
+text = "Som"
+
+[node name="LinhaVolume" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+theme_override_constants/separation = 10
+
+[node name="Volume" type="HSlider" parent="Rolagem/Centro/Painel/Margem/Linhas/LinhaVolume"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="VolumeValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas/LinhaVolume"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Mudo" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+unique_name_in_owner = true
+text = "Som ligado"
+
+[node name="LegendaLetra" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+theme_type_variation = &"Legenda"
+text = "Tamanho da letra"
+
+[node name="Letra" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+theme_override_constants/separation = 8
+
+[node name="LetraAnterior" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas/Letra"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+text = "‹"
+
+[node name="LetraValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas/Letra"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Média"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LetraProxima" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas/Letra"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+text = "›"
+
+[node name="AmostraLetra" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+theme_override_colors/font_color = Color(0.9, 0.79, 0.57, 1)
+theme_override_font_sizes/font_size = 14
+text = "À sombra da Grande Árvore."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Voltar" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+unique_name_in_owner = true
+text = "Voltar"
