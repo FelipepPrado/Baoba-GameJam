@@ -6,9 +6,9 @@
 [ext_resource type="Script" uid="uid://ckbm2yrwthxsk" path="res://resources/opcao_data.gd" id="o"]
 [ext_resource type="Script" uid="uid://d2f72qeb24u5u" path="res://resources/problema_data.gd" id="p"]
 [ext_resource type="PackedScene" path="res://scenes/puzzles/puzzle_irrigacao.tscn" id="puzzle"]
-[ext_resource type="Texture2D" uid="uid://igg8wl3aqspm" path="res://assets/placeholder/aldeia/enxada.png" id="t0"]
-[ext_resource type="Texture2D" uid="uid://daygam5dklsj7" path="res://assets/placeholder/aldeia/bobina.png" id="t1"]
-[ext_resource type="Texture2D" uid="uid://dh48vy1d4c8ag" path="res://assets/placeholder/aldeia/antena.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/enxada.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/bobina.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/antena.png" id="t2"]
 
 [sub_resource type="Resource" id="op0"]
 script = ExtResource("o")
