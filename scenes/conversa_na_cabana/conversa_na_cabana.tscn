@@ -33,7 +33,7 @@ script = ExtResource("s")
 paralaxe = 1.0
 
 [node name="GrandeArvore" parent="Cenario"]
-position = Vector2(1535, 370)
+position = Vector2(1535, 382)
 centro_da_aldeia = 1535.0
 
 [node name="Cabana" type="Sprite2D" parent="Cenario/Casas"]

@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="npc"]
 [ext_resource type="PackedScene" path="res://scenes/local_de_construcao/local_de_construcao.tscn" id="local_de_construcao"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ui.tscn" id="ui"]
-[ext_resource type="PackedScene" path="res://scenes/folhas/folhas.tscn" id="folhas"]
 [ext_resource type="Resource" path="res://resources/problemas/irrigacao.tres" id="irrigacao"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/irrigacao.tres" id="irrigacao_quadros"]
 [ext_resource type="Resource" path="res://resources/problemas/adubo.tres" id="adubo"]
@@ -17,7 +16,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_1_flores.png" id="casa_figma_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_2n.png" id="casa_figma_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_3.png" id="casa_figma_3"]
-[ext_resource type="Script" path="res://scenes/vila/atmosfera.gd" id="atmosfera"]
 [ext_resource type="Script" path="res://scenes/vila/efeitos_sonoros.gd" id="sfx"]
 [ext_resource type="PackedScene" path="res://scenes/isca/isca.tscn" id="isca"]
 [ext_resource type="Script" path="res://scenes/vila/ciclo_do_ceu.gd" id="ciclo"]
@@ -119,9 +117,6 @@ tipo_dica = 2
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(128, 275)
 
-[node name="Atmosfera" type="Node2D" parent="."]
-script = ExtResource("atmosfera")
-
 [node name="EfeitosSonoros" type="Node" parent="."]
 script = ExtResource("sfx")
 
@@ -188,8 +183,6 @@ textura = ExtResource("isca_carcaca")
 [node name="CicloDoCeu" type="Node" parent="."]
 script = ExtResource("ciclo")
 fases = Array[ExtResource("fase_do_ceu")]([ExtResource("ceu0"), ExtResource("ceu1"), ExtResource("ceu2"), ExtResource("ceu3")])
-
-[node name="Folhas" parent="." instance=ExtResource("folhas")]
 
 [node name="UI" parent="." instance=ExtResource("ui")]
 

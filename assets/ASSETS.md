@@ -4,7 +4,7 @@ Os PNGs em `placeholder/aldeia/` usam pixels inteiros. As cenas e os recursos da
 
 | Uso | Arquivo ou série | Tamanho | Estado |
 | --- | --- | --- | --- |
-| Planos da vila, com marcos de busca à frente da árvore | horizonte_sem_nuvens.png, aldeia_frente.png | 1440×360 | Provisório |
+| Planos da vila, com marcos de busca à frente da árvore | aldeia_frente.png (o céu é um degradê em `cenario.tscn`) | 1440×360 | Provisório |
 | Nuvens móveis atrás da árvore e claras sobre a copa, com formatos diferentes | nuvens.png, nuvens_frente.png | 4 quadros de 148×62 cada | Provisório |
 | Céu em pixels da conversa final à noite (substitui o horizonte só em `scenes/final/final.tscn`) | ceu_noturno.svg | 1440×360 | Provisório |
 | Sol, separado do céu para andar a cada fase (`Cenario/Ceu/Sol`, posição em `resources/ceu/*.tres`) | sol.png | 97×97 | Provisório |
@@ -25,7 +25,7 @@ As camadas abaixo vieram da página `Assets` do arquivo `GJ - Design`, no projet
 
 | Ordem | Camada no Figma | Nó em Cenario | Arquivo | Tamanho | Estado |
 | --- | --- | --- | --- | --- | --- |
-| — | — | Ceu | `placeholder/aldeia/horizonte_sem_nuvens.png` | 1440×360 | Provisório |
+| — | — | Ceu | Degradê `ceu_gradiente` em `cenario.tscn` (azul no alto, brilho quente no horizonte; cores editáveis no Inspector) | 1440×360 | Provisório |
 | — | — | Nuvens | `placeholder/aldeia/nuvens.png` | 4 × 148×62 | Provisório |
 | — | — | Ceu/Sol | `placeholder/aldeia/sol.png` | 97×97 | Provisório |
 | — | — | Montanhas | `placeholder/aldeia/montanhas.png` | 1440×360 | Provisório |
