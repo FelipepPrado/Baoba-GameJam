@@ -1,102 +1,123 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dtgxer0kii8c8"]
 
-[ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
+[ext_resource type="Script" uid="uid://csn4nwghmaah8" path="res://scenes/ui/marcador_de_foco.gd" id="marcador"]
 [ext_resource type="PackedScene" path="res://scenes/vila/paisagem.tscn" id="paisagem"]
-[ext_resource type="Script" path="res://scenes/menu/menu.gd" id="s"]
-[ext_resource type="Script" path="res://scenes/ui/marcador_de_foco.gd" id="marcador"]
-[ext_resource type="FontFile" path="res://assets/fonts/silkscreen.ttf" id="silk"]
+[ext_resource type="Script" uid="uid://bu2v477cermgc" path="res://scenes/menu/menu.gd" id="s"]
+[ext_resource type="FontFile" uid="uid://b51vkajxtc7cr" path="res://assets/fonts/silkscreen.ttf" id="silk"]
+[ext_resource type="Theme" uid="uid://dav40xal0li52" path="res://scenes/ui/aldeia.tres" id="tema"]
 
 [sub_resource type="FontVariation" id="letra_do_titulo"]
 base_font = ExtResource("silk")
 spacing_glyph = 2
 
-[node name="Menu" type="Control"]
+[node name="Menu" type="Control" unique_id=2130543589]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("tema")
-texture_filter = 2
 script = ExtResource("s")
 
-[node name="Paisagem" parent="." instance=ExtResource("paisagem")]
-
-[node name="Veu" type="ColorRect" parent="."]
+[node name="Paisagem" parent="." unique_id=552849119 instance=ExtResource("paisagem")]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.03, 0.07, 0.06, 0.42)
-mouse_filter = 2
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Margem" type="MarginContainer" parent="."]
+[node name="Veu" type="ColorRect" parent="." unique_id=2020945606]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.03, 0.07, 0.06, 0.42)
+
+[node name="Margem" type="MarginContainer" parent="." unique_id=270029489]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 theme_override_constants/margin_left = 24
-theme_override_constants/margin_right = 24
 theme_override_constants/margin_top = 52
+theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 28
 
-[node name="Coluna" type="VBoxContainer" parent="Margem"]
+[node name="Coluna" type="VBoxContainer" parent="Margem" unique_id=1202147094]
+layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="Titulo" type="Label" parent="Margem/Coluna"]
+[node name="Titulo" type="Label" parent="Margem/Coluna" unique_id=1042297125]
+layout_mode = 2
 theme_type_variation = &"Titulo"
 theme_override_colors/font_color = Color(0.98, 0.93, 0.76, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.07, 1)
-theme_override_colors/font_shadow_color = Color(0.04, 0.08, 0.07, 0.75)
-theme_override_constants/outline_size = 14
+theme_override_colors/font_shadow_color = Color(0.2, 0.10980392, 0.050980393, 0.7490196)
+theme_override_colors/font_outline_color = Color(0.2, 0.10980392, 0.050980393, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 14
 theme_override_constants/shadow_outline_size = 14
 theme_override_fonts/font = SubResource("letra_do_titulo")
 theme_override_font_sizes/font_size = 64
 text = "Baobá"
 horizontal_alignment = 1
 
-[node name="Espaco" type="Control" parent="Margem/Coluna"]
+[node name="Espaco" type="Control" parent="Margem/Coluna" unique_id=1324749648]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="Botoes" type="VBoxContainer" parent="Margem/Coluna"]
+[node name="Botoes" type="VBoxContainer" parent="Margem/Coluna" unique_id=2031269349]
 unique_name_in_owner = true
+layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Jogar" type="Button" parent="Margem/Coluna/Botoes"]
+[node name="Jogar" type="Button" parent="Margem/Coluna/Botoes" unique_id=1455770470]
 unique_name_in_owner = true
+layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"BotaoTexto"
 text = "Jogar"
 
-[node name="NovoJogo" type="Button" parent="Margem/Coluna/Botoes"]
+[node name="NovoJogo" type="Button" parent="Margem/Coluna/Botoes" unique_id=1753951420]
 unique_name_in_owner = true
 visible = false
+layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"BotaoTexto"
 text = "Novo jogo"
 
-[node name="Configuracoes" type="Button" parent="Margem/Coluna/Botoes"]
+[node name="Configuracoes" type="Button" parent="Margem/Coluna/Botoes" unique_id=1636635159]
 unique_name_in_owner = true
+layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"BotaoTexto"
 text = "Configurações"
 
-[node name="Creditos" type="Button" parent="Margem/Coluna/Botoes"]
+[node name="Creditos" type="Button" parent="Margem/Coluna/Botoes" unique_id=168642735]
 unique_name_in_owner = true
+layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"BotaoTexto"
 text = "Créditos"
 
-[node name="MarcadorEsquerdo" type="Control" parent="."]
+[node name="MarcadorEsquerdo" type="Control" parent="." unique_id=1977754369]
 unique_name_in_owner = true
 texture_filter = 1
+anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("marcador")
 
-[node name="MarcadorDireito" type="Control" parent="."]
+[node name="MarcadorDireito" type="Control" parent="." unique_id=1066946276]
 unique_name_in_owner = true
 texture_filter = 1
+anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("marcador")
 espelhar = true
