@@ -1,8 +1,13 @@
-[gd_scene format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
+[ext_resource type="Theme" path="res://scenes/ui/madeira.tres" id="madeira"]
 [ext_resource type="PackedScene" path="res://scenes/vila/paisagem.tscn" id="paisagem"]
 [ext_resource type="Script" path="res://scenes/configuracoes/configuracoes.gd" id="s"]
+
+[sub_resource type="ButtonGroup" id="grupo_abas"]
+
+[sub_resource type="ButtonGroup" id="grupo_esquema"]
 
 [node name="Configuracoes" type="Control"]
 anchor_right = 1.0
@@ -36,55 +41,143 @@ size_flags_vertical = 3
 mouse_filter = 2
 
 [node name="Painel" type="PanelContainer" parent="Rolagem/Centro"]
-custom_minimum_size = Vector2(440, 0)
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
+theme = ExtResource("madeira")
 
 [node name="Margem" type="MarginContainer" parent="Rolagem/Centro/Painel"]
-theme_override_constants/margin_left = 26
-theme_override_constants/margin_right = 26
-theme_override_constants/margin_top = 18
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_top = 16
 theme_override_constants/margin_bottom = 18
 
-[node name="Linhas" type="VBoxContainer" parent="Rolagem/Centro/Painel/Margem"]
+[node name="Raiz" type="VBoxContainer" parent="Rolagem/Centro/Painel/Margem"]
+theme_override_constants/separation = 14
+
+[node name="Cabecalho" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz"]
 theme_override_constants/separation = 8
 
-[node name="Titulo" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+[node name="Fechar" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 30)
+text = "X"
+
+[node name="PlacaTitulo" type="PanelContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_type_variation = &"Placa"
+
+[node name="Titulo" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho/PlacaTitulo"]
+layout_mode = 2
 theme_type_variation = &"Titulo"
 text = "Configurações"
 horizontal_alignment = 1
 
-[node name="LegendaComandos" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas"]
-theme_type_variation = &"Legenda"
-text = "Comandos para andar"
+[node name="Espaco" type="Control" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(30, 0)
 
-[node name="Comandos" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+[node name="Abas" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz"]
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="AbaComandos" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/Abas"]
+unique_name_in_owner = true
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("grupo_abas")
+text = "Comandos"
+
+[node name="AbaSom" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/Abas"]
+unique_name_in_owner = true
+toggle_mode = true
+button_group = SubResource("grupo_abas")
+text = "Som"
+
+[node name="AbaLetra" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/Abas"]
+unique_name_in_owner = true
+toggle_mode = true
+button_group = SubResource("grupo_abas")
+text = "Letra"
+
+[node name="ConteudoComandos" type="VBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz"]
+unique_name_in_owner = true
+theme_override_constants/separation = 10
+
+[node name="LegendaComandos" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos"]
+theme_type_variation = &"Legenda"
+text = "Como se mover"
+
+[node name="LinhaEsquema" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos"]
 theme_override_constants/separation = 8
 
-[node name="ComandosAnterior" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas/Comandos"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(36, 0)
-text = "‹"
-
-[node name="ComandosValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas/Comandos"]
+[node name="EsquemaSetas" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos/LinhaEsquema"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Setas e WASD"
-horizontal_alignment = 1
-vertical_alignment = 1
+toggle_mode = true
+button_group = SubResource("grupo_esquema")
+text = "Setas"
 
-[node name="ComandosProximo" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas/Comandos"]
+[node name="EsquemaWasd" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos/LinhaEsquema"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(36, 0)
-text = "›"
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("grupo_esquema")
+text = "A / D"
 
-[node name="LegendaSom" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+[node name="LinhaAndar" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos"]
+theme_override_constants/separation = 8
+
+[node name="RotuloAndar" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos/LinhaAndar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Andar"
+
+[node name="TeclasAndar" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos/LinhaAndar"]
+unique_name_in_owner = true
+theme_override_constants/separation = 6
+
+[node name="LinhaInteragir" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos"]
+theme_override_constants/separation = 8
+
+[node name="RotuloInteragir" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos/LinhaInteragir"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Falar / confirmar"
+
+[node name="TeclaInteragir" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos/LinhaInteragir"]
+unique_name_in_owner = true
+
+[node name="LinhaPegar" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos"]
+theme_override_constants/separation = 8
+
+[node name="RotuloPegar" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos/LinhaPegar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pegar objeto"
+
+[node name="TeclaPegar" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoComandos/LinhaPegar"]
+unique_name_in_owner = true
+
+[node name="ConteudoSom" type="VBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 10
+
+[node name="LegendaSom" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom"]
 theme_type_variation = &"Legenda"
 text = "Som"
 
-[node name="LinhaVolume" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+[node name="LinhaVolume" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom"]
 theme_override_constants/separation = 10
 
-[node name="Volume" type="HSlider" parent="Rolagem/Centro/Painel/Margem/Linhas/LinhaVolume"]
+[node name="RotuloVolume" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaVolume"]
+layout_mode = 2
+text = "Volume geral"
+
+[node name="Volume" type="HSlider" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaVolume"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -93,30 +186,35 @@ max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="VolumeValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas/LinhaVolume"]
+[node name="VolumeValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaVolume"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 text = "100%"
 horizontal_alignment = 2
 
-[node name="Mudo" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+[node name="Mudo" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom"]
 unique_name_in_owner = true
 text = "Som ligado"
 
-[node name="LegendaLetra" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+[node name="ConteudoLetra" type="VBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 10
+
+[node name="LegendaLetra" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoLetra"]
 theme_type_variation = &"Legenda"
 text = "Tamanho da letra"
 
-[node name="Letra" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+[node name="Letra" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoLetra"]
 theme_override_constants/separation = 8
 
-[node name="LetraAnterior" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas/Letra"]
+[node name="LetraAnterior" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoLetra/Letra"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(36, 0)
 text = "‹"
 
-[node name="LetraValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas/Letra"]
+[node name="LetraValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoLetra/Letra"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -124,19 +222,15 @@ text = "Média"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LetraProxima" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas/Letra"]
+[node name="LetraProxima" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoLetra/Letra"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(36, 0)
 text = "›"
 
-[node name="AmostraLetra" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+[node name="AmostraLetra" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoLetra"]
 theme_type_variation = &"Narrativa"
 theme_override_colors/font_color = Color(0.9, 0.79, 0.57, 1)
 theme_override_font_sizes/font_size = 14
 text = "À sombra da Grande Árvore."
 horizontal_alignment = 1
 autowrap_mode = 3
-
-[node name="Voltar" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas"]
-unique_name_in_owner = true
-text = "Voltar"
