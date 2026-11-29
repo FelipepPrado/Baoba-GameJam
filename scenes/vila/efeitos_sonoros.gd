@@ -211,7 +211,7 @@ func tocar_voz(falante: String) -> void:
 	var pitch := 1.0
 	match falante:
 		"Avô": pitch = randf_range(0.72, 0.78)
-		"Neto": pitch = randf_range(1.12, 1.20)
+		"João": pitch = randf_range(1.12, 1.20)
 		"Lina": pitch = randf_range(1.02, 1.08)
 		"Bento": pitch = randf_range(0.84, 0.90)
 		"Tião": pitch = randf_range(0.78, 0.84)

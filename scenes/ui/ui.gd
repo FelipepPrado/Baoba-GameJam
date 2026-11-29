@@ -4,6 +4,8 @@ extends CanvasLayer
 ## (resources/problemas/*.tres, grupo "Falas depois da escolha").
 const AGRADECIMENTO_PADRAO := "Olhe o que construímos juntos. Obrigado pela ajuda!"
 const PREFIXO_NETO := "Neto: "
+## Nome que aparece no balão e que afina a voz (efeitos_sonoros.gd); o prefixo acima só marca a linha.
+const NOME_NETO := "João"
 const PREFIXO_APARELHO := "Aparelho: "
 const PROBLEMAS: Array[String] = ["irrigacao", "adubo", "praga"]
 const MADEIRA := preload("res://scenes/ui/madeira.tres")
@@ -415,7 +417,7 @@ func _conselho_do_avo() -> String:
 ## Mostra uma fala no balão de diálogo. Linhas que começam com "Neto: " são do neto.
 func _mostrar_fala(linha: String) -> void:
 	if linha.begins_with(PREFIXO_NETO):
-		nome_falante.text = "Neto"
+		nome_falante.text = NOME_NETO
 		fala.text = linha.trim_prefix(PREFIXO_NETO)
 	elif linha.begins_with(PREFIXO_APARELHO):
 		nome_falante.text = "Aparelho"
