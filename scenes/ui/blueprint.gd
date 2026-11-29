@@ -44,8 +44,8 @@ func _ready() -> void:
 	_conteudo = VBoxContainer.new()
 	_conteudo.add_theme_constant_override("separation", 8)
 	add_child(_conteudo)
-	_titulo = _label(13, cor_linha)
-	_relato = _label(13, Color(0.9, 0.96, 1.0))
+	_titulo = _label(11, cor_linha)
+	_relato = _label(14, Color(0.9, 0.96, 1.0), true)
 	_relato.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_conteudo.add_child(_titulo)
 	_conteudo.add_child(_relato)
@@ -56,7 +56,7 @@ func _ready() -> void:
 	_adiar = Button.new()
 	_adiar.text = "Pensar depois"
 	_adiar.size_flags_horizontal = Control.SIZE_SHRINK_END
-	_adiar.add_theme_font_size_override("font_size", 12)
+	_adiar.add_theme_font_size_override("font_size", 11)
 	_adiar.pressed.connect(func() -> void: if not _escolhendo: adiada.emit())
 	_conteudo.add_child(_adiar)
 	resized.connect(_posicionar)
@@ -172,7 +172,7 @@ func _planta(opcao: OpcaoData, rotulo: String) -> Button:
 	coluna.add_theme_constant_override("separation", 6)
 	cartao.add_child(coluna)
 
-	var titulo := _label(11, cor_linha)
+	var titulo := _label(10, cor_linha)
 	titulo.text = rotulo
 	coluna.add_child(titulo)
 	var desenho := TextureRect.new()
@@ -185,7 +185,7 @@ func _planta(opcao: OpcaoData, rotulo: String) -> Button:
 	desenho.material = _material_desenho()
 	desenho.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	coluna.add_child(desenho)
-	var descricao := _label(14, Color(0.95, 0.98, 1.0))
+	var descricao := _label(14, Color(0.95, 0.98, 1.0), true)
 	descricao.text = opcao.descricao
 	descricao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	descricao.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -237,8 +237,10 @@ void fragment() {
 	return material
 
 
-func _label(tamanho: int, cor: Color) -> Label:
+func _label(tamanho: int, cor: Color, narrativa := false) -> Label:
 	var label := Label.new()
+	if narrativa:
+		label.theme_type_variation = &"Narrativa"
 	label.add_theme_font_size_override("font_size", tamanho)
 	label.add_theme_color_override("font_color", cor)
 	FolhaBlueprint.contornar(label)

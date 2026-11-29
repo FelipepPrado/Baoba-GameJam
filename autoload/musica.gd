@@ -46,6 +46,8 @@ var _override_intensidade: Intensidade = Intensidade.CALMA
 var _em_conversa: bool = false
 var _caminho_cena_atual: String = ""
 var _tocando: bool = false
+var _timer_sincronia: float = 1.5
+var _web_desbloqueado: bool = false
 
 
 func _ready() -> void:
@@ -65,6 +67,22 @@ func _exit_tree() -> void:
 		player.stream = null
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN and _tocando:
+		_timer_sincronia = 0.15
+
+
+func _input(event: InputEvent) -> void:
+	if _web_desbloqueado or not OS.has_feature("web") or not _tocando:
+		return
+	var gesto: bool = (event is InputEventMouseButton and event.pressed) \
+		or (event is InputEventKey and event.pressed) \
+		or (event is InputEventScreenTouch and event.pressed)
+	if gesto:
+		_web_desbloqueado = true
+		_timer_sincronia = 0.1
+
+
 func _process(delta: float) -> void:
 	_atualizar_cena_atual()
 	var desejada := _override_intensidade if _override_ativo else _calcular_intensidade_automatica()
@@ -74,6 +92,11 @@ func _process(delta: float) -> void:
 
 	if not _tocando:
 		return
+
+	_timer_sincronia -= delta
+	if _timer_sincronia <= 0.0:
+		_timer_sincronia = 2.0
+		_sincronizar_camadas()
 
 	var passo := 1.0 if duracao_transicao <= 0.0 else delta / duracao_transicao
 	for i in range(_players.size()):
@@ -138,6 +161,7 @@ func _configurar_players() -> void:
 		var player := AudioStreamPlayer.new()
 		player.name = "Camada_%d" % i
 		player.bus = &"Master"
+		player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 		player.volume_db = DB_SILENCIO
 		var stream := faixas[i]
 		if stream:
@@ -220,3 +244,37 @@ func _atualizar_volume_player(indice: int) -> void:
 		player.volume_db = DB_SILENCIO
 	else:
 		player.volume_db = linear_to_db(ganho) + volume_base_db
+
+
+## Mantém as 4 camadas cravadas no mesmo compasso (mesmo entre faixas de 8 e 16 compassos)
+## caso o navegador segure/retome o WebAudio ao trocar de aba ou no primeiro clique.
+func _sincronizar_camadas() -> void:
+	var mestre: AudioStreamPlayer = null
+	var maior_duracao := 0.0
+	for p in _players:
+		if p.stream and p.playing:
+			var d := p.stream.get_length()
+			if d > maior_duracao:
+				maior_duracao = d
+				mestre = p
+	if not mestre or maior_duracao <= 0.1:
+		return
+	var pos_mestre := mestre.get_playback_position()
+	for p in _players:
+		if not p.stream:
+			continue
+		if not p.playing:
+			var dur_parada := p.stream.get_length()
+			p.play(fmod(pos_mestre, dur_parada) if dur_parada > 0.1 else 0.0)
+			continue
+		if p == mestre:
+			continue
+		var dur := p.stream.get_length()
+		if dur <= 0.1:
+			continue
+		var alvo := fmod(pos_mestre, dur)
+		var atual := p.get_playback_position()
+		var desvio := absf(atual - alvo)
+		desvio = minf(desvio, dur - desvio)
+		if desvio > 0.055:
+			p.seek(alvo)

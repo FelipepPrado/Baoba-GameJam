@@ -50,7 +50,8 @@ As camadas abaixo vieram da página `Assets` do arquivo `GJ - Design`, no projet
 
 | Uso | Arquivo | Estado |
 | --- | --- | --- |
-| Fonte pixel da HUD, diálogos, menus e avisos | `fonts/pixelify_sans.ttf` | Final; Pixelify Sans, SIL OFL 1.1 (`fonts/OFL-pixelify-sans.txt`) |
+| Fonte pixel de títulos, botões, teclas, HUD e aparelho | `fonts/silkscreen.ttf` | Final; Silkscreen, SIL OFL 1.1 (`fonts/OFL-silkscreen.txt`) |
+| Fonte pixel das falas, descrições narrativas e créditos | `fonts/pixelify_sans.ttf` | Final; Pixelify Sans, SIL OFL 1.1 (`fonts/OFL-pixelify-sans.txt`) |
 
 ## Arte do Figma (arquivo "GJ - Design", página Assets)
 

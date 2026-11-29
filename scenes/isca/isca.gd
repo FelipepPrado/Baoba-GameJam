@@ -193,10 +193,11 @@ func _mostrar_balao() -> void:
 
 	var aviso := Label.new()
 	aviso.theme = TEMA_UI
+	aviso.theme_type_variation = &"Narrativa"
 	aviso.text = texto
 	aviso.z_index = 10
 	aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	aviso.add_theme_font_size_override("font_size", 10)
+	aviso.add_theme_font_size_override("font_size", 11)
 	aviso.add_theme_color_override("font_color", Color(0.84, 0.96, 1.0) if eh_lore else Color(0.98, 0.96, 0.88))
 	aviso.add_theme_color_override("font_outline_color", Color(0.08, 0.12, 0.14, 0.95))
 	aviso.add_theme_constant_override("outline_size", 3)

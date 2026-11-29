@@ -52,9 +52,9 @@ func _ready() -> void:
 	_conteudo = VBoxContainer.new()
 	_conteudo.add_theme_constant_override("separation", 6)
 	add_child(_conteudo)
-	_titulo = _label(13, cor_linha)
+	_titulo = _label(11, cor_linha)
 	_conteudo.add_child(_titulo)
-	_instrucao = _label(12, Color(0.9, 0.96, 1.0))
+	_instrucao = _label(13, Color(0.9, 0.96, 1.0), true)
 	_instrucao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_conteudo.add_child(_instrucao)
 	_area = CenterContainer.new()
@@ -63,7 +63,7 @@ func _ready() -> void:
 	var rodape := HBoxContainer.new()
 	rodape.add_theme_constant_override("separation", 8)
 	_conteudo.add_child(rodape)
-	_status = _label(12, cor_linha)
+	_status = _label(10, cor_linha)
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rodape.add_child(_status)
 	_recomecar = _botao("Recomeçar", func() -> void:
@@ -181,8 +181,10 @@ func _draw() -> void:
 		draw_rect(papel.grow(2.0), Color(cor_linha, _brilho), false, 2.0)
 
 
-func _label(tamanho: int, cor: Color) -> Label:
+func _label(tamanho: int, cor: Color, narrativa := false) -> Label:
 	var label := Label.new()
+	if narrativa:
+		label.theme_type_variation = &"Narrativa"
 	label.add_theme_font_size_override("font_size", tamanho)
 	label.add_theme_color_override("font_color", cor)
 	FolhaBlueprint.contornar(label)
@@ -193,7 +195,7 @@ func _label(tamanho: int, cor: Color) -> Label:
 func _botao(texto: String, acao: Callable) -> Button:
 	var botao := Button.new()
 	botao.text = texto
-	botao.add_theme_font_size_override("font_size", 12)
+	botao.add_theme_font_size_override("font_size", 11)
 	botao.focus_mode = Control.FOCUS_NONE
 	botao.pressed.connect(acao)
 	return botao

@@ -5,8 +5,10 @@ extends Control
 
 const MENU := "res://scenes/menu/menu.tscn"
 
-@export_multiline var equipe := "Programadores — Ana Luiza Soares, Felipe Prado, Vinicius Castro
-Designers — Gabriel Sousa, Amanda Coelho"
+@export_multiline var equipe := "Programação — Ana Luiza Soares, Felipe Prado, Vinicius Castro
+Design e Arte — Gabriel Sousa, Amanda Coelho
+Música e Áudio — Vinicius Castro
+Fontes — Silkscreen e Pixelify Sans (SIL OFL)"
 
 func _ready() -> void:
 	%Equipe.text = equipe
