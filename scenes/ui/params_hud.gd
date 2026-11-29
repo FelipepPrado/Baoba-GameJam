@@ -12,9 +12,12 @@ extends Control
 const PX := 1.5
 ## Estilo de madeira dos menus; a placa do HUD e o balão reaproveitam o do botão de pausa.
 const MADEIRA := preload("res://scenes/ui/madeira.tres")
-## Centro vertical de cada linha na grade de pixel.
-const LINHA_SATISFACAO_Y := 6.0
-const LINHA_EQUILIBRIO_Y := 17.5
+## Centro vertical da primeira linha e distância mínima entre as duas, na grade de pixel.
+## Com letra maior, os dois valores crescem (ver _organizar).
+const CENTRO_MINIMO := 6
+const ESPACO_MINIMO := 11
+## Altura mínima da placa, na grade de pixel.
+const ALTURA_MINIMA := 24
 
 @export_group("Layout")
 ## Largura das barras: (2 * lados + 1) * 7 pixels de arte (49). Satisfação e equilíbrio usam a mesma.
@@ -115,6 +118,10 @@ var _avisos: Array[Control] = [null, null]
 ## Colunas na grade de pixel: ícones depois do nome mais largo, barras depois dos ícones.
 var _x_icone := 0
 var _x_barra := 0
+## Centro de cada linha na grade de pixel; acompanha a altura do texto.
+var _centro: Array[int] = [CENTRO_MINIMO, CENTRO_MINIMO + ESPACO_MINIMO]
+var _rotulos: Array[Label] = []
+var _organizando := false
 var _balao: PanelContainer
 var _balao_rotulo: Label
 var _balao_linha := -1
@@ -123,22 +130,18 @@ var _balao_tween: Tween
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	var larg_nome := maxf(_criar_rotulo(nome_satisfacao, cor_rotulo_satisfacao, LINHA_SATISFACAO_Y),
-			_criar_rotulo(nome_equilibrio, cor_rotulo_equilibrio, LINHA_EQUILIBRIO_Y))
-	_x_icone = ceili(larg_nome / PX) + rotulo_folga
-	_x_barra = _x_icone + 9 + rotulo_folga
-	# Depois da barra vem a folga e a engrenagem (9 px) da linha de equilíbrio.
-	var larg := (_x_barra + _largura_barra() + rotulo_folga + 9) * PX
-	custom_minimum_size = Vector2(larg, 24.0 * PX) + placa_margem * 2.0
+	_criar_rotulo(nome_satisfacao, cor_rotulo_satisfacao)
+	_criar_rotulo(nome_equilibrio, cor_rotulo_equilibrio)
 	_criar_balao()
+	_organizar()
 	mouse_exited.connect(_esconder_balao)
 
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		# A linha de satisfação termina em y = 12 na grade de pixel; abaixo dela fica o equilíbrio.
+		# A fronteira entre as linhas fica no meio dos dois centros.
 		var y := (event as InputEventMouseMotion).position.y - placa_margem.y
-		var linha := 0 if y < 12.0 * PX else 1
+		var linha := 0 if y < (_centro[0] + _centro[1]) * 0.5 * PX else 1
 		if linha != _balao_linha:
 			_mostrar_balao(linha)
 
@@ -148,8 +151,8 @@ func _largura_barra() -> int:
 	return (lados_equilibrio * 2 + 1) * 7
 
 
-## Cria o nome fixo de uma linha e devolve a largura dele em px lógicos.
-func _criar_rotulo(texto: String, cor: Color, centro_y: float) -> float:
+## Cria o nome fixo de uma linha. O tamanho e a posição saem de _organizar.
+func _criar_rotulo(texto: String, cor: Color) -> void:
 	var rotulo := Label.new()
 	rotulo.text = texto
 	rotulo.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -158,11 +161,46 @@ func _criar_rotulo(texto: String, cor: Color, centro_y: float) -> float:
 	rotulo.add_theme_color_override("font_color", cor)
 	rotulo.add_theme_color_override("font_outline_color", cor_contorno)
 	rotulo.add_theme_constant_override("outline_size", 4)
+	# Letra maior (Opções), outra fonte ou outro texto mudam o tamanho do nome: reorganiza tudo.
+	rotulo.minimum_size_changed.connect(_organizar_depois)
 	add_child(rotulo)
-	var tamanho := rotulo.get_combined_minimum_size()
-	rotulo.size = tamanho
-	rotulo.position = Vector2(placa_margem.x, placa_margem.y + centro_y * PX - tamanho.y / 2.0)
-	return tamanho.x
+	_rotulos.append(rotulo)
+
+
+func _organizar_depois() -> void:
+	if not _organizando:
+		_organizar.call_deferred()
+
+
+## Mede os nomes e refaz o layout: colunas dos ícones e das barras, centro de cada linha e
+## tamanho da placa. Roda sempre que o tamanho de um nome muda, então o HUD acompanha a letra.
+func _organizar() -> void:
+	if _organizando or _rotulos.size() < 2:
+		return
+	_organizando = true
+	var larg_nome := 0.0
+	var alt_nome := 0.0
+	for rotulo in _rotulos:
+		var tamanho := rotulo.get_combined_minimum_size()
+		rotulo.size = tamanho
+		larg_nome = maxf(larg_nome, tamanho.x)
+		alt_nome = maxf(alt_nome, tamanho.y)
+	_x_icone = ceili(larg_nome / PX) + rotulo_folga
+	_x_barra = _x_icone + 9 + rotulo_folga
+	# A linha ocupa pelo menos 12 pixels de arte (ícone e barra); nome mais alto abre espaço.
+	var alt_linha := ceili(alt_nome / PX) + 1
+	var espaco := maxi(ESPACO_MINIMO, alt_linha)
+	var centro0 := maxi(CENTRO_MINIMO, ceili(alt_linha / 2.0))
+	_centro.assign([centro0, centro0 + espaco])
+	for i in _rotulos.size():
+		var rotulo := _rotulos[i]
+		rotulo.position = Vector2(placa_margem.x, placa_margem.y + _centro[i] * PX - rotulo.size.y / 2.0)
+	# Depois da barra vem a folga e a engrenagem (9 px) da linha de equilíbrio.
+	var larg := (_x_barra + _largura_barra() + rotulo_folga + 9) * PX
+	var alt := maxi(ALTURA_MINIMA, _centro[1] + CENTRO_MINIMO + 1 + (centro0 - CENTRO_MINIMO)) * PX
+	custom_minimum_size = Vector2(larg, alt) + placa_margem * 2.0
+	queue_redraw()
+	_organizando = false
 
 
 ## Atualiza os valores; anima, a não ser quando `imediato`.
@@ -191,25 +229,27 @@ func _draw() -> void:
 	var larg := _largura_barra()
 
 	# ---- Linha 1: Satisfação (coração + barra contínua) ----
-	_icone(CORACAO, _x_icone, 2, cor_satisfacao, cor_satisfacao_luz)
+	var c0 := _centro[0]
+	_icone(CORACAO, _x_icone, c0 - 4, cor_satisfacao, cor_satisfacao_luz)
 	var cols_sat := roundi(clampf(satisfacao, 0.0, 1.0) * float(larg))
-	_trilho(_x_barra, 3, larg, 6)
-	_preencher(_x_barra, 3, cols_sat, 6, cor_satisfacao, cor_satisfacao_luz)
+	_trilho(_x_barra, c0 - 3, larg, 6)
+	_preencher(_x_barra, c0 - 3, cols_sat, 6, cor_satisfacao, cor_satisfacao_luz)
 
 	# ---- Linha 2: Equilíbrio (folha + barra que cresce do centro + engrenagem) ----
+	var c1 := _centro[1]
 	var eq := clampf(equilibrio, -1.0, 1.0)
 	var em_harmonia := absf(eq) <= zona_harmonia
-	_icone(FOLHA, _x_icone, 13, cor_tradicao, cor_tradicao_luz)
-	_trilho(_x_barra, 14, larg, 6)
+	_icone(FOLHA, _x_icone, c1 - 4, cor_tradicao, cor_tradicao_luz)
+	_trilho(_x_barra, c1 - 3, larg, 6)
 	var x_centro := _x_barra + larg / 2
 	var cols_eq := roundi(absf(eq) * float(larg / 2))
 	if eq < 0.0:
-		_preencher(x_centro - cols_eq, 14, cols_eq, 6, cor_tradicao, cor_tradicao_luz)
+		_preencher(x_centro - cols_eq, c1 - 3, cols_eq, 6, cor_tradicao, cor_tradicao_luz)
 	elif eq > 0.0:
-		_preencher(x_centro + 1, 14, cols_eq, 6, cor_tecnologia, cor_tecnologia_luz)
+		_preencher(x_centro + 1, c1 - 3, cols_eq, 6, cor_tecnologia, cor_tecnologia_luz)
 	# Marca do centro, um pixel mais alta que a barra; acende em harmonia.
-	draw_rect(Rect2(x_centro * PX, 13.0 * PX, PX, 8.0 * PX), cor_harmonia if em_harmonia else cor_vazio_borda)
-	_icone(ENGRENAGEM, _x_barra + larg + rotulo_folga, 13, cor_tecnologia, cor_tecnologia_luz)
+	draw_rect(Rect2(x_centro * PX, (c1 - 4) * PX, PX, 8.0 * PX), cor_harmonia if em_harmonia else cor_vazio_borda)
+	_icone(ENGRENAGEM, _x_barra + larg + rotulo_folga, c1 - 4, cor_tecnologia, cor_tecnologia_luz)
 
 
 ## Balão cinza discreto, só com uma explicação curta.
@@ -264,15 +304,15 @@ func _avisar_mudancas(antiga_sat: float, nova_sat: float, antigo_eq: float, novo
 	var pontos_sat := roundi((nova_sat - antiga_sat) * 100.0)
 	if pontos_sat != 0:
 		var bom := pontos_sat > 0
-		_avisar(0, "%+d%%" % pontos_sat, cor_ganho if bom else cor_perda, bom, LINHA_SATISFACAO_Y)
+		_avisar(0, "%+d%%" % pontos_sat, cor_ganho if bom else cor_perda, bom, _centro[0])
 	var pontos_eq := roundi((novo_eq - antigo_eq) * 100.0)
 	if pontos_eq != 0:
 		var texto := "+%d tecnologia" % pontos_eq if pontos_eq > 0 else "+%d tradição" % -pontos_eq
 		var bom := absf(novo_eq) < absf(antigo_eq)
-		_avisar(1, texto, cor_tecnologia_luz if pontos_eq > 0 else cor_tradicao_luz, bom, LINHA_EQUILIBRIO_Y)
+		_avisar(1, texto, cor_tecnologia_luz if pontos_eq > 0 else cor_tradicao_luz, bom, _centro[1])
 
 
-func _avisar(linha: int, texto: String, cor: Color, bom: bool, centro_y: float) -> void:
+func _avisar(linha: int, texto: String, cor: Color, bom: bool, centro_y: int) -> void:
 	if is_instance_valid(_avisos[linha]):
 		_avisos[linha].queue_free()
 	var aviso := HBoxContainer.new()
