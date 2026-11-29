@@ -36,10 +36,10 @@ As camadas abaixo vieram da página `Assets` do arquivo `GJ - Design`, no projet
 | 4 | Tree_Pclose 2 | ArvoresProximas | `sprites/vila/arvores_proximas.png` | 1440×167 | Figma |
 | 5 | Ground 1 | Chao | `tiles/vila/chao.png` | 817×32 | Figma |
 | 6 | House1 1 | — | (removida; a vila usa `casa_1_flores.png`) | 121×69 | Sem uso |
-| 7 | House3 1 | Casas | `sprites/vila/casa_3.png` | 149×79 | Figma |
-| 8 | House2 1 | — | `sprites/vila/casa_2.png` (substituída por `casa_2n.png`) | 121×69 | Sem uso |
-| 8 | House2N 1 | Casas (CasaOeste) | `sprites/vila/casa_2n.png` | 121×69 | Figma |
-| 9 | House1_Flower 1 | Casas | `sprites/vila/casa_1_flores.png` | 121×69 | Figma |
+| 7 | House3 1 | Casas (CasaDoTiao) | `sprites/vila/casa_3.png` | 149×79 | Figma |
+| 8 | House2 1 | Casas (CasaDoBento, provisória até a 4ª casa) | `sprites/vila/casa_2.png` | 121×69 | Figma |
+| 8 | House2N 1 | Casa do avô (CasaDoAvo e Cabana da intro/final) | `sprites/vila/casa_2n.png` | 121×69 | Figma |
+| 9 | House1_Flower 1 | Casas (CasaDaLina) | `sprites/vila/casa_1_flores.png` | 121×69 | Figma |
 | — | — | Marcos | `placeholder/aldeia/aldeia_frente.png` (regiões) | — | Provisório |
 | 10 | GrassNew 1 | Grama | `tiles/vila/grama.png` | 818×13 | Figma |
 | — | — | Rio | `placeholder/aldeia/aldeia_frente.png` (região) | 1440×55 | Provisório |
@@ -57,8 +57,8 @@ As camadas abaixo vieram da página `Assets` do arquivo `GJ - Design`, no projet
 
 | Uso | Arquivo | Quadros | Estado |
 | --- | --- | --- | --- |
-| Folha original (`gaia-Sheet 1`), quadros de 32×32 com o pé na borda de baixo | sprites/personagens/personagens.png | 8 colunas × 11 linhas | Final |
-| Folha revisada (`gaia-Sheet 2`), usada pela Lina. O primeiro quadro alternativo do Neto aguarda os outros quadros do seu visual novo. | sprites/personagens/personagens_atualizados.png | 8 colunas × 11 linhas | Figma |
+| Folha final (`gaia-Sheet 3`), quadros de 32×32 com o pé na borda de baixo, usada por todos os personagens | sprites/personagens/personagens.png | 8 colunas × 11 linhas | Final |
+| Folha revisada (`gaia-Sheet 2`), substituída pela `gaia-Sheet 3` e sem uso | sprites/personagens/personagens_atualizados.png | 8 colunas × 11 linhas | Figma |
 | Neto: `idle` (linhas 1–2, 8 fps) e `run` (linha 11, 7 quadros, 12 fps) | sprites/personagens/neto.tres | 16 + 7 | Final |
 | Avô: `idle` (linhas 3–4) | sprites/personagens/avo.tres | 16 | Final |
 | Morador da praga: `idle` (linhas 5–6) | sprites/personagens/praga.tres | 16 | Final |
