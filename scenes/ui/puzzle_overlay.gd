@@ -53,6 +53,7 @@ func _ready() -> void:
 	_conteudo.add_theme_constant_override("separation", 6)
 	add_child(_conteudo)
 	_titulo = _label(11, cor_linha)
+	_titulo.theme_type_variation = &"Titulo"
 	_conteudo.add_child(_titulo)
 	_instrucao = _label(13, Color(0.9, 0.96, 1.0), true)
 	_instrucao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -63,7 +64,7 @@ func _ready() -> void:
 	var rodape := HBoxContainer.new()
 	rodape.add_theme_constant_override("separation", 8)
 	_conteudo.add_child(rodape)
-	_status = _label(10, cor_linha)
+	_status = _label(12, cor_linha)
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rodape.add_child(_status)
 	_recomecar = _botao("Recomeçar", func() -> void:
