@@ -1,30 +1,28 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/vila/paisagem.gd" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/vila/cenario.tscn" id="cenario"]
 [ext_resource type="PackedScene" path="res://scenes/efeitos_visuais/ambiencia_luminosa.tscn" id="ambiencia"]
 [ext_resource type="PackedScene" path="res://scenes/efeitos_visuais/efeitos_visuais.tscn" id="efeitos_visuais"]
 
-[node name="Paisagem" type="SubViewportContainer"]
+[node name="Paisagem" type="Control"]
 texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-stretch = true
+script = ExtResource("script")
 
-[node name="Tela" type="SubViewport" parent="."]
-handle_input_locally = false
-canvas_item_default_texture_filter = 0
-size = Vector2i(720, 450)
-render_target_update_mode = 4
+[node name="Tela" type="CanvasLayer" parent="."]
+layer = -10
 
 [node name="Cenario" parent="Tela" instance=ExtResource("cenario")]
 
 [node name="AmbienciaLuminosa" parent="Tela" instance=ExtResource("ambiencia")]
 quantidade_vagalumes = 12
 
-[node name="Camera2D" type="Camera2D" parent="Tela"]
-position = Vector2(720, 180)
-zoom = Vector2(1.25, 1.25)
-
-[node name="EfeitosVisuais" parent="Tela" instance=ExtResource("efeitos_visuais")]
-layer = 1
+[node name="EfeitosVisuais" parent="." instance=ExtResource("efeitos_visuais")]
+layer = -5

@@ -183,11 +183,14 @@ func _posicionar() -> void:
 		return
 	_medir()
 	var folha := _folha().grow(-14.0)
-	# A instrução quebra linha pela própria largura. Na primeira abertura ela ainda
-	# tem largura 0, mede uma letra por linha e o puzzle sai da folha. Dá a largura
-	# certa e descarta a medida antiga antes de montar a coluna.
-	_instrucao.size.x = folha.size.x
-	_instrucao.update_minimum_size()
+	# Título, instrução e status quebram linha pela própria largura. Na primeira abertura
+	# eles ainda têm largura 0, medem uma letra por linha e a coluna cresce até empurrar
+	# o puzzle e os botões para fora da tela. Dá a largura certa e descarta a medida
+	# antiga antes de montar a coluna.
+	var largura_botoes := _recomecar.get_combined_minimum_size().x + _pular.get_combined_minimum_size().x + 16.0
+	for texto: Label in [_titulo, _instrucao, _status]:
+		texto.size.x = folha.size.x - (largura_botoes if texto == _status else 0.0)
+		texto.update_minimum_size()
 	_conteudo.position = folha.position
 	# Volta ao tamanho da folha; o container nunca encolhe sozinho.
 	_conteudo.size = Vector2.ZERO
