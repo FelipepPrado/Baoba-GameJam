@@ -138,6 +138,7 @@ func _ao_resolver() -> void:
 	tween.tween_property(self, "_brilho", 0.0, 0.5)
 	tween.tween_interval(maxf(0.0, pausa_ao_resolver - 0.62))
 	tween.tween_property(self, "modulate:a", 0.0, 0.25)
+	tween.tween_callback(get_tree().call_group.bind("sfx", "tocar_aparelho_fechar"))
 	await tween.finished
 	if abertura != _abertura:
 		return

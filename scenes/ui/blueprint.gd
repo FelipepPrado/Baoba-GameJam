@@ -109,6 +109,7 @@ func mostrar(problema: ProblemaData) -> void:
 func esconder() -> void:
 	if not visible:
 		return
+	get_tree().call_group("sfx", "tocar_aparelho_fechar")
 	var abertura := _abertura
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.2)

@@ -18,6 +18,14 @@ const DB_SILENCIO := -80.0
 @export var som_blueprint: AudioStream
 @export var som_foco: AudioStream
 @export var som_clique: AudioStream
+@export var som_martelada: AudioStream
+@export var som_aparelho_abrir: AudioStream
+@export var som_aparelho_fechar: AudioStream
+@export_group("Obra")
+## Batidas durante a animação de construção (ela dura cerca de 1,4 s).
+@export var marteladas_na_obra := 5
+@export var intervalo_martelada := 0.24
+@export_group("")
 @export var som_ambiente: AudioStream
 @export var musica_natureza: AudioStream
 @export var musica_tech: AudioStream
@@ -35,6 +43,9 @@ var _musica_tech_player: AudioStreamPlayer
 var _timer_passaro := 5.0
 var _tween_ambiente: Tween
 var _na_vila := false
+var _ultimo_foco := 0
+## Satisfação antes da obra, para saber se o resultado subiu ou desceu.
+var _satisfacao_antes := 0
 
 
 ## Garante um único nó de áudio persistente na raiz, cobrindo Menu, Intro, Vila e Finais.
@@ -80,6 +91,11 @@ func _ready() -> void:
 	_sons["giro"] = _gerar_pop_madeira(380.0, 560.0, 0.045, 0.18)
 	_sons["terra"] = _gerar_passo_organico()
 	_sons["clique"] = som_clique if som_clique else _gerar_pop_madeira(460.0, 300.0, 0.05, 0.22)
+	_sons["martelada"] = som_martelada if som_martelada else _gerar_martelada()
+	_sons["aparelho_abrir"] = som_aparelho_abrir if som_aparelho_abrir else _gerar_bip([880.0, 1318.5])
+	_sons["aparelho_fechar"] = som_aparelho_fechar if som_aparelho_fechar else _gerar_bip([1318.5, 880.0])
+	_sons["subiu"] = _gerar_kalimba_sobreposta([523.25, 659.25, 783.99], 0.07, 0.4, 0.2)
+	_sons["desceu"] = _gerar_kalimba_sobreposta([493.88, 415.30, 349.23], 0.09, 0.45, 0.2)
 	_sons["erro"] = _gerar_pop_madeira(210.0, 130.0, 0.09, 0.20)
 
 	_ambiente_vento = AudioStreamPlayer.new()
@@ -121,6 +137,8 @@ func _ready() -> void:
 	Events.objeto_encontrado.connect(func() -> void: _tocar("recolher", 1.0, -4.0))
 	Events.construcao_concluida.connect(func(_p: ProblemaData) -> void: _tocar("construcao", 1.0, -3.5))
 	Events.parametros_mudaram.connect(_atualizar_ambiente)
+	Events.construcao_iniciada.connect(_tocar_obra)
+	Events.parametros_mudaram.connect(_tocar_resultado)
 	# Todo botão do jogo, de qualquer tela, faz o clique ao ser apertado.
 	get_tree().node_added.connect(_ligar_botao)
 	for botao in get_tree().root.find_children("*", "BaseButton", true, false):
@@ -141,6 +159,11 @@ func _aplicar_substituicoes(outro: EfeitosSonoros) -> void:
 	if outro.som_blueprint: _sons["blueprint"] = outro.som_blueprint
 	if outro.som_foco: _sons["foco"] = outro.som_foco
 	if outro.som_clique: _sons["clique"] = outro.som_clique
+	if outro.som_martelada: _sons["martelada"] = outro.som_martelada
+	if outro.som_aparelho_abrir: _sons["aparelho_abrir"] = outro.som_aparelho_abrir
+	if outro.som_aparelho_fechar: _sons["aparelho_fechar"] = outro.som_aparelho_fechar
+	marteladas_na_obra = outro.marteladas_na_obra
+	intervalo_martelada = outro.intervalo_martelada
 	if outro.som_ambiente and _ambiente_vento:
 		_ambiente_vento.stream = outro.som_ambiente
 		_ambiente_vento.play()
@@ -208,8 +231,45 @@ func tocar_vestigio() -> void:
 
 func tocar_blueprint() -> void:
 	_tocar("blueprint", randf_range(0.96, 1.04), -9.0)
+	tocar_aparelho_abrir()
+
+## Bip do aparelho: sobe ao abrir uma prancheta, desce ao fechar.
+func tocar_aparelho_abrir() -> void:
+	_tocar("aparelho_abrir", 1.0, -14.0)
+
+func tocar_aparelho_fechar() -> void:
+	_tocar("aparelho_fechar", 1.0, -15.0)
+
+## Marteladas enquanto a obra sobe. A extremista soa mais aguda e metálica.
+func _tocar_obra(_problema: ProblemaData, opcao: OpcaoData) -> void:
+	_satisfacao_antes = GameState.satisfacao
+	var tom := 1.0
+	match opcao.id:
+		"extremista": tom = 1.45
+		"equilibrada": tom = 1.18
+	for i in marteladas_na_obra:
+		var atraso := intervalo_martelada * i
+		if atraso <= 0.0:
+			_tocar("martelada", tom * randf_range(0.94, 1.06), -9.0)
+		else:
+			get_tree().create_timer(atraso).timeout.connect(func() -> void:
+				_tocar("martelada", tom * randf_range(0.94, 1.06), -9.0))
+
+## Depois da obra: notas subindo se a aldeia ficou mais satisfeita, descendo se ficou menos.
+func _tocar_resultado() -> void:
+	var diferenca := GameState.satisfacao - _satisfacao_antes
+	_satisfacao_antes = GameState.satisfacao
+	if diferenca > 0:
+		get_tree().create_timer(0.5).timeout.connect(func() -> void: _tocar("subiu", 1.0, -8.0))
+	elif diferenca < 0:
+		get_tree().create_timer(0.5).timeout.connect(func() -> void: _tocar("desceu", 1.0, -8.0))
 
 func tocar_foco() -> void:
+	# Mouse e teclado podem focar o mesmo botão no mesmo instante: toca uma vez só.
+	var agora := Time.get_ticks_msec()
+	if agora - _ultimo_foco < 70:
+		return
+	_ultimo_foco = agora
 	_tocar("foco", randf_range(0.97, 1.04), -13.0)
 
 func tocar_dica() -> void:
@@ -237,8 +297,9 @@ func tocar_clique() -> void:
 
 func _ligar_botao(no: Node) -> void:
 	var botao := no as BaseButton
-	if botao and not botao.pressed.is_connected(tocar_clique):
-		botao.pressed.connect(tocar_clique)
+	if not botao or botao.pressed.is_connected(tocar_clique):
+		return
+	botao.pressed.connect(tocar_clique)
 
 func tocar_giro() -> void:
 	_tocar("giro", randf_range(0.92, 1.08), -11.0)
@@ -308,6 +369,34 @@ func _gerar_kalimba_sobreposta(frequencias: Array[float], atraso: float, cauda: 
 	for i in range(delay_samples, total):
 		buf[i] += buf[i - delay_samples] * 0.22
 
+	return _empacotar_wav(buf)
+
+## Batida seca de madeira: ataque com ruído e um corpo grave curto.
+func _gerar_martelada() -> AudioStreamWAV:
+	var total := int(TAXA * 0.12)
+	var buf := PackedFloat32Array()
+	buf.resize(total)
+	var fase := 0.0
+	for i in range(total):
+		var u := float(i) / float(total)
+		fase += TAU * lerpf(190.0, 120.0, u) / float(TAXA)
+		var corpo := sin(fase) * exp(-u * 9.0)
+		var estalo := randf_range(-1.0, 1.0) * exp(-u * 60.0)
+		buf[i] = (corpo * 0.7 + estalo * 0.45) * 0.4
+	return _empacotar_wav(buf)
+
+## Bip curto e limpo do aparelho, uma nota por frequência.
+func _gerar_bip(frequencias: Array[float]) -> AudioStreamWAV:
+	var nota := int(TAXA * 0.06)
+	var buf := PackedFloat32Array()
+	buf.resize(nota * frequencias.size())
+	for n in frequencias.size():
+		var fase := 0.0
+		for i in range(nota):
+			var u := float(i) / float(nota)
+			fase += TAU * frequencias[n] / float(TAXA)
+			var env := minf(1.0, u * 20.0) * pow(1.0 - u, 1.5)
+			buf[n * nota + i] = (sin(fase) * 0.8 + sin(fase * 3.0) * 0.08) * env * 0.18
 	return _empacotar_wav(buf)
 
 ## Passo suave na terra/grama: pequeno baque grave + leve roçar de folhas.
