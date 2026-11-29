@@ -12,6 +12,9 @@ extends Resource
 @export var cor_arvore := Color.WHITE
 ## Tinge as camadas com luz MUNDO (chão, casas, grama, rio). Personagens não são afetados.
 @export var cor_mundo := Color.WHITE
+## Onde fica o centro do sol, relativo à camada Ceu (0, 0 = centro da tela da aldeia).
+## O sol fica atrás das montanhas: um y alto o esconde (pôr do sol, noite).
+@export var posicao_do_sol := Vector2(100, -30)
 
 
 func cor(luz: CamadaDoCenario.Luz) -> Color:

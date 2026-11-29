@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/vila/cenario.gd" id="cenario"]
 [ext_resource type="Script" path="res://scenes/vila/camada_do_cenario.gd" id="camada"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/horizonte.png" id="ceu"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/sol.png" id="sol"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/montanhas.png" id="montanhas"]
 [ext_resource type="Texture2D" path="res://assets/sprites/vila/arvores_distantes.png" id="distantes"]
 [ext_resource type="Texture2D" path="res://assets/sprites/vila/arvores_medias.png" id="medias"]
@@ -23,6 +24,10 @@ paralaxe = 0.03
 
 [node name="Arte" type="Sprite2D" parent="Ceu"]
 texture = ExtResource("ceu")
+
+[node name="Sol" type="Sprite2D" parent="Ceu" groups=["sol"]]
+position = Vector2(100, -30)
+texture = ExtResource("sol")
 
 [node name="Montanhas" type="Node2D" parent="."]
 position = Vector2(720, 180)

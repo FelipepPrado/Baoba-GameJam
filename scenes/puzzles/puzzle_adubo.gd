@@ -150,7 +150,7 @@ func _draw() -> void:
 	for i in _fertil.size():
 		var retangulo := _retangulo(i)
 		var escala := 1.0 + sin(clampf(_salto[i], 0.0, 1.0) * PI) * 0.14
-		draw_set_transform(retangulo.get_center(), 0.0, Vector2.ONE * escala)
+		draw_set_transform(PixelArte.grade(retangulo.get_center()), 0.0, Vector2.ONE * escala)
 		var local := Rect2(-retangulo.size * 0.5, retangulo.size)
 		if _fertil[i]:
 			_desenhar_fertil(local, i)
@@ -169,15 +169,15 @@ func _desenhar_fertil(retangulo: Rect2, indice: int) -> void:
 	var tamanho := retangulo.size
 	for sulco in 3:
 		var y := retangulo.position.y + tamanho.y * (0.3 + sulco * 0.25)
-		draw_line(Vector2(retangulo.position.x + 5.0, y), Vector2(retangulo.end.x - 5.0, y), cor_fertil.darkened(0.3), 2.0)
-	# Brotos balançando, um por sulco.
+		PixelArte.retangulo(self, Rect2(retangulo.position.x + 5.0, y - 1.0, tamanho.x - 10.0, 2.0), cor_fertil.darkened(0.3))
+	# Brotos balançando, um por sulco: o topo pula de bloco em bloco.
 	for broto in 3:
 		var base := retangulo.position + Vector2(tamanho.x * (0.25 + broto * 0.25), tamanho.y * (0.3 + broto * 0.25))
-		var balanco := sin(_tempo * 2.2 + indice + broto) * 1.5
+		var balanco := roundf(sin(_tempo * 2.2 + indice + broto)) * PixelArte.TAMANHO
 		var topo := base + Vector2(balanco, -8.0)
-		draw_line(base, topo, cor_broto, 1.5)
-		draw_circle(topo + Vector2(-3.0, 0.0), 2.6, cor_broto)
-		draw_circle(topo + Vector2(3.0, -1.0), 2.6, cor_broto)
+		PixelArte.linha(self, base, topo, cor_broto)
+		PixelArte.circulo(self, topo + Vector2(-3.0, 0.0), 2.8, cor_broto)
+		PixelArte.circulo(self, topo + Vector2(3.0, -1.0), 2.8, cor_broto)
 
 
 func _desenhar_cansada(retangulo: Rect2, indice: int) -> void:
@@ -194,4 +194,4 @@ func _desenhar_cansada(retangulo: Rect2, indice: int) -> void:
 		var pontos := PackedVector2Array()
 		for ponto in rachadura:
 			pontos.append(retangulo.get_center() + Vector2(ponto.x * lado, ponto.y) * tamanho)
-		draw_polyline(pontos, cor_rachadura, 1.5)
+		PixelArte.caminho(self, pontos, cor_rachadura)

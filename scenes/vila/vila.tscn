@@ -60,7 +60,7 @@ centered = false
 texture = ExtResource("casa_figma_3")
 
 [node name="Poco" type="Sprite2D" parent="Cenario/Marcos"]
-position = Vector2(265.3, 221.6)
+position = Vector2(265.3, 224.6)
 scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("frente")
@@ -68,7 +68,7 @@ region_enabled = true
 region_rect = Rect2(269, 226, 37, 42)
 
 [node name="Pedra" type="Sprite2D" parent="Cenario/Marcos"]
-position = Vector2(712.5, 227.6)
+position = Vector2(712.5, 230.6)
 scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("frente")
@@ -76,7 +76,7 @@ region_enabled = true
 region_rect = Rect2(716, 228, 35, 37)
 
 [node name="Cestos" type="Sprite2D" parent="Cenario/Marcos"]
-position = Vector2(1190.1, 245.6)
+position = Vector2(1190.1, 248.6)
 scale = Vector2(1.2, 1.2)
 centered = false
 texture = ExtResource("frente")
@@ -84,7 +84,7 @@ region_enabled = true
 region_rect = Rect2(1194, 246, 40, 22)
 
 [node name="Obra_irrigacao" parent="." instance=ExtResource("local_de_construcao")]
-position = Vector2(235, 269)
+position = Vector2(235, 275)
 scale = Vector2(1.2, 1.2)
 problema = ExtResource("irrigacao")
 
@@ -95,7 +95,7 @@ animacoes = ExtResource("irrigacao_quadros")
 tipo_dica = 0
 
 [node name="Obra_adubo" parent="." instance=ExtResource("local_de_construcao")]
-position = Vector2(771, 269)
+position = Vector2(771, 275)
 scale = Vector2(1.2, 1.2)
 problema = ExtResource("adubo")
 
@@ -106,7 +106,7 @@ animacoes = ExtResource("adubo_quadros")
 tipo_dica = 1
 
 [node name="Obra_praga" parent="." instance=ExtResource("local_de_construcao")]
-position = Vector2(1305, 269)
+position = Vector2(1305, 275)
 scale = Vector2(1.2, 1.2)
 problema = ExtResource("praga")
 
@@ -126,64 +126,64 @@ script = ExtResource("atmosfera")
 script = ExtResource("sfx")
 
 [node name="Isca_oeste_moita" parent="." instance=ExtResource("isca")]
-position = Vector2(395, 274)
+position = Vector2(395, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 0
 textura = ExtResource("isca_moita")
 
 [node name="Isca_oeste_vaso" parent="." instance=ExtResource("isca")]
-position = Vector2(345, 272)
+position = Vector2(345, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 1
 textura = ExtResource("isca_vaso")
 
 [node name="Isca_centro_moita" parent="." instance=ExtResource("isca")]
-position = Vector2(840, 274)
+position = Vector2(840, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 0
 textura = ExtResource("isca_moita")
 
 [node name="Isca_centro_cesto" parent="." instance=ExtResource("isca")]
-position = Vector2(885, 272)
+position = Vector2(885, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 2
 textura = ExtResource("isca_cesto")
 
 [node name="Isca_leste_vaso" parent="." instance=ExtResource("isca")]
-position = Vector2(995, 272)
+position = Vector2(995, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 1
 textura = ExtResource("isca_vaso")
 
 [node name="Isca_leste_moita" parent="." instance=ExtResource("isca")]
-position = Vector2(1365, 274)
+position = Vector2(1365, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 0
 textura = ExtResource("isca_moita")
 
 [node name="Vestigio_placa" parent="." instance=ExtResource("isca")]
-position = Vector2(435, 274)
+position = Vector2(435, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 3
 textura = ExtResource("isca_placa")
 falas = PackedStringArray("Placa corroída: “...SETOR AGRÍCOLA 04 — ACESSO AUTOMATIZADO...”", "O avô contou que quase ninguém punha a mão na terra no velho mundo.")
 
 [node name="Vestigio_carcaca" parent="." instance=ExtResource("isca")]
-position = Vector2(640, 274)
+position = Vector2(640, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 4
 textura = ExtResource("isca_carcaca")
 falas = PackedStringArray("Um visor quebrado entre as raízes. Ainda reflete a copa da Grande Árvore.", "No velho mundo, olhavam para vidros como este o dia inteiro.")
 
 [node name="Vestigio_poste" parent="." instance=ExtResource("isca")]
-position = Vector2(965, 274)
+position = Vector2(965, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 5
 textura = ExtResource("isca_poste")
 falas = PackedStringArray("Um poste de cabos partidos tomado por musgo. Os pássaros fazem ninho no topo.", "Quando a rede caiu, a aldeia reaprendeu a se ouvir de perto.")
 
 [node name="Vestigio_terminal" parent="." instance=ExtResource("isca")]
-position = Vector2(1408, 274)
+position = Vector2(1408, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 4
 textura = ExtResource("isca_carcaca")
