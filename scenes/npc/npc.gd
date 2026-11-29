@@ -2,6 +2,7 @@ class_name Morador
 extends Area2D
 
 enum TipoDica { POSICAO, FORMATO, REFERENCIA }
+enum Indicador { CONVERSA, DICA, ENTREGA }
 @export var problema: ProblemaData
 ## Animações do morador (precisa de "idle"), em assets/sprites/personagens/.
 @export var animacoes: SpriteFrames
@@ -9,24 +10,13 @@ enum TipoDica { POSICAO, FORMATO, REFERENCIA }
 @export_range(0.0, 0.5) var variacao_ritmo := 0.15
 @export var tipo_dica: TipoDica
 
-const ESTRELA_ENTREGA: Array[String] = [
-	"...1...",
-	"...1...",
-	".11211.",
-	"1122211",
-	".11211.",
-	"..1.1..",
-	".1...1.",
-]
-
 var _tempo := 0.0
 var _fase := 0.0
 var _dica_dada := false
-var _mostrar_estrela := false
 var _player: Node2D
 @onready var visual: AnimatedSprite2D = $Visual
-@onready var status_label: Label = $Status
-@onready var _altura_status: float = status_label.position.y
+@onready var status: Sprite2D = $Status
+@onready var _altura_status: float = status.position.y
 
 func _ready() -> void:
 	visual.sprite_frames = animacoes
@@ -54,59 +44,37 @@ func _pular() -> void:
 
 func _process(delta: float) -> void:
 	_tempo += delta
-	if status_label.visible:
-		status_label.position.y = _altura_status + sin(_tempo * 4.2 + _fase) * 2.5
-	if _mostrar_estrela:
-		queue_redraw()
+	if status.visible:
+		status.position.y = _altura_status + roundf(sin(_tempo * 4.2 + _fase))
 	if _player and absf(_player.position.x - position.x) <= 120.0:
 		visual.flip_h = _player.position.x < position.x
-
-func _draw() -> void:
-	if not _mostrar_estrela:
-		return
-	var px := 1.4
-	var ox := -3.5 * px
-	var oy := _altura_status + 4.0 + sin(_tempo * 4.2 + _fase) * 2.5
-	var contorno := Color(0.05, 0.08, 0.06, 0.96)
-	var base := Color(0.56, 0.98, 0.64)
-	var luz := Color(0.90, 1.0, 0.88)
-	for y in ESTRELA_ENTREGA.size():
-		for x in ESTRELA_ENTREGA[y].length():
-			if ESTRELA_ENTREGA[y][x] != ".":
-				draw_rect(Rect2(ox + (x - 1) * px, oy + (y - 1) * px, 3.0 * px, 3.0 * px), contorno)
-	for y in ESTRELA_ENTREGA.size():
-		for x in ESTRELA_ENTREGA[y].length():
-			var c := ESTRELA_ENTREGA[y][x]
-			if c != ".":
-				draw_rect(Rect2(ox + x * px, oy + y * px, px, px), luz if c == "2" else base)
 
 func _on_nova_busca(_p: ProblemaData, _o: OpcaoData) -> void:
 	_dica_dada = false
 	_atualizar_status()
 
 func _atualizar_status() -> void:
-	_mostrar_estrela = false
 	match GameState.etapa:
 		GameState.Etapa.LIVRE:
 			if not GameState.resolvidos.has(problema.id):
-				status_label.text = "!"
-				status_label.add_theme_color_override("font_color", Color(0.98, 0.82, 0.42))
-				status_label.show()
+				status.frame = Indicador.CONVERSA
+				status.show()
 			else:
-				status_label.hide()
+				status.hide()
 		GameState.Etapa.BUSCANDO:
 			if not _dica_dada:
-				status_label.text = "?"
-				status_label.add_theme_color_override("font_color", Color(0.55, 0.88, 1.0))
-				status_label.show()
+				status.frame = Indicador.DICA
+				status.show()
 			else:
-				status_label.hide()
+				status.hide()
 		GameState.Etapa.RETORNANDO:
-			status_label.hide()
-			_mostrar_estrela = GameState.ativo == problema
+			if GameState.ativo == problema:
+				status.frame = Indicador.ENTREGA
+				status.show()
+			else:
+				status.hide()
 		_:
-			status_label.hide()
-	queue_redraw()
+			status.hide()
 
 ## O que o morador diz enquanto o jogador procura o objeto da opção ativa.
 ## Quem pediu a obra e quem já tem a sua pronta seguem o roteiro (dica_propria e

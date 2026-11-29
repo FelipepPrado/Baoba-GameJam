@@ -5,6 +5,7 @@ Os PNGs em `placeholder/aldeia/` usam pixels inteiros. As cenas e os recursos da
 | Uso | Arquivo ou série | Tamanho | Estado |
 | --- | --- | --- | --- |
 | Planos da vila, com marcos de busca à frente da árvore | horizonte.png, aldeia_frente.png | 1440×360 | Provisório |
+| Céu em pixels da conversa final à noite (substitui o horizonte só em `scenes/final/final.tscn`) | ceu_noturno.svg | 1440×360 | Provisório |
 | Sol, separado do céu para andar a cada fase (`Cenario/Ceu/Sol`, posição em `resources/ceu/*.tres`) | sol.png | 97×97 | Provisório |
 | Montanhas que cobrem a base da árvore | montanhas.png | 1440×360 | Provisório |
 | Objetos de irrigação | enxada, bobina, antena | 16×16 | Provisório |
@@ -59,3 +60,9 @@ As camadas abaixo vieram da página `Assets` do arquivo `GJ - Design`, no projet
 | Morador da praga: `idle` (linhas 5–6) | sprites/personagens/praga.tres | 16 | Final |
 | Morador do adubo: `idle` (linhas 7–8) | sprites/personagens/adubo.tres | 16 | Final |
 | Moradora da irrigação: `idle` (linhas 9–10) | sprites/personagens/irrigacao.tres | 16 | Final |
+
+## Indicadores dos moradores
+
+| Uso | Arquivo | Quadros | Estado |
+| --- | --- | --- | --- |
+| Conversa (`!` amarelo), dica (`?` azul) e entrega (estrela amarela), com filtro Nearest | `sprites/personagens/indicadores.png` | 3 de 12×12 px | Final |
