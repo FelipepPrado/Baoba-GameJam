@@ -3,6 +3,12 @@
 [ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
 [ext_resource type="PackedScene" path="res://scenes/vila/paisagem.tscn" id="paisagem"]
 [ext_resource type="Script" path="res://scenes/menu/menu.gd" id="s"]
+[ext_resource type="Script" path="res://scenes/ui/marcador_de_foco.gd" id="marcador"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixelify_sans.ttf" id="pixel"]
+
+[sub_resource type="FontVariation" id="letra_do_titulo"]
+base_font = ExtResource("pixel")
+spacing_glyph = 3
 
 [node name="Menu" type="Control"]
 anchor_right = 1.0
@@ -16,59 +22,81 @@ script = ExtResource("s")
 [node name="Veu" type="ColorRect" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.03, 0.07, 0.06, 0.66)
+color = Color(0.03, 0.07, 0.06, 0.42)
 mouse_filter = 2
 
-[node name="Centro" type="CenterContainer" parent="."]
+[node name="Margem" type="MarginContainer" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_top = 52
+theme_override_constants/margin_bottom = 28
 
-[node name="Painel" type="PanelContainer" parent="Centro"]
-custom_minimum_size = Vector2(440, 0)
+[node name="Coluna" type="VBoxContainer" parent="Margem"]
+mouse_filter = 2
+theme_override_constants/separation = 4
 
-[node name="Margem" type="MarginContainer" parent="Centro/Painel"]
-theme_override_constants/margin_left = 26
-theme_override_constants/margin_right = 26
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_bottom = 18
-
-[node name="Linhas" type="VBoxContainer" parent="Centro/Painel/Margem"]
-theme_override_constants/separation = 10
-
-[node name="Titulo" type="Label" parent="Centro/Painel/Margem/Linhas"]
+[node name="Titulo" type="Label" parent="Margem/Coluna"]
 theme_type_variation = &"Titulo"
-theme_override_font_sizes/font_size = 26
-text = "À sombra da Grande Árvore"
+theme_override_colors/font_color = Color(0.98, 0.93, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.07, 1)
+theme_override_colors/font_shadow_color = Color(0.04, 0.08, 0.07, 0.75)
+theme_override_constants/outline_size = 14
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/shadow_outline_size = 14
+theme_override_fonts/font = SubResource("letra_do_titulo")
+theme_override_font_sizes/font_size = 64
+text = "Baobá"
 horizontal_alignment = 1
-autowrap_mode = 3
 
-[node name="Subtitulo" type="Label" parent="Centro/Painel/Margem/Linhas"]
-theme_type_variation = &"Legenda"
-text = "Avançar para o futuro sem arrancar a raiz"
-horizontal_alignment = 1
-autowrap_mode = 3
+[node name="Espaco" type="Control" parent="Margem/Coluna"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
 
-[node name="Progresso" type="Label" parent="Centro/Painel/Margem/Linhas"]
+[node name="Botoes" type="VBoxContainer" parent="Margem/Coluna"]
 unique_name_in_owner = true
-visible = false
-theme_type_variation = &"Legenda"
-text = "0 de 3 problemas resolvidos"
-horizontal_alignment = 1
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 6
 
-[node name="Jogar" type="Button" parent="Centro/Painel/Margem/Linhas"]
+[node name="Jogar" type="Button" parent="Margem/Coluna/Botoes"]
 unique_name_in_owner = true
+size_flags_horizontal = 4
+theme_type_variation = &"BotaoTexto"
 text = "Jogar"
 
-[node name="NovoJogo" type="Button" parent="Centro/Painel/Margem/Linhas"]
+[node name="NovoJogo" type="Button" parent="Margem/Coluna/Botoes"]
 unique_name_in_owner = true
 visible = false
+size_flags_horizontal = 4
+theme_type_variation = &"BotaoTexto"
 text = "Novo jogo"
 
-[node name="Configuracoes" type="Button" parent="Centro/Painel/Margem/Linhas"]
+[node name="Configuracoes" type="Button" parent="Margem/Coluna/Botoes"]
 unique_name_in_owner = true
+size_flags_horizontal = 4
+theme_type_variation = &"BotaoTexto"
 text = "Configurações"
 
-[node name="Creditos" type="Button" parent="Centro/Painel/Margem/Linhas"]
+[node name="Creditos" type="Button" parent="Margem/Coluna/Botoes"]
 unique_name_in_owner = true
+size_flags_horizontal = 4
+theme_type_variation = &"BotaoTexto"
 text = "Créditos"
+
+[node name="MarcadorEsquerdo" type="Control" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+mouse_filter = 2
+script = ExtResource("marcador")
+
+[node name="MarcadorDireito" type="Control" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+mouse_filter = 2
+script = ExtResource("marcador")
+espelhar = true

@@ -63,7 +63,7 @@ custom_minimum_size = Vector2(30, 0)
 
 [node name="Jogo" type="Label" parent="Centro/Painel/Margem/Linhas"]
 theme_type_variation = &"Legenda"
-text = "À sombra da Grande Árvore"
+text = "Baobá"
 horizontal_alignment = 1
 
 [node name="Equipe" type="Label" parent="Centro/Painel/Margem/Linhas"]

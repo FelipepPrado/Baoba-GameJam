@@ -19,11 +19,26 @@ func _ready() -> void:
 	%NovoJogo.visible = continuar
 	%Configuracoes.pressed.connect(func() -> void: Transicao.ir_para(get_tree(), CONFIGURACOES))
 	%Creditos.pressed.connect(func() -> void: Transicao.ir_para(get_tree(), CREDITOS))
-	if continuar:
-		var feitos := GameState.resolvidos_salvos()
-		%Progresso.text = "%d de 3 problemas resolvidos" % feitos if feitos else "partida em andamento"
-		%Progresso.show()
+	for botao: Button in %Botoes.get_children():
+		## Mouse e teclado mostram o mesmo destaque: passar o mouse já dá o foco.
+		botao.mouse_entered.connect(botao.grab_focus)
 	%Jogar.grab_focus()
+
+## Põe uma folhinha de cada lado do botão em foco. Roda todo frame para acompanhar
+## mudanças de layout (janela redimensionada, texto do "Novo jogo" trocado).
+func _process(_delta: float) -> void:
+	var botao := get_viewport().gui_get_focus_owner() as Button
+	var esquerdo: Control = %MarcadorEsquerdo
+	var direito: Control = %MarcadorDireito
+	var visivel := botao != null and botao.get_parent() == %Botoes
+	esquerdo.visible = visivel
+	direito.visible = visivel
+	if not visivel:
+		return
+	var area := botao.get_global_rect()
+	var meio := area.get_center().y
+	esquerdo.global_position = Vector2(area.position.x - esquerdo.size.x - 4.0, meio - esquerdo.size.y / 2.0).round()
+	direito.global_position = Vector2(area.end.x + 4.0, meio - direito.size.y / 2.0).round()
 
 ## Recomeça do zero, apagando o progresso salvo. Pede um segundo clique para confirmar.
 func _novo_jogo() -> void:
