@@ -6,9 +6,9 @@
 [ext_resource type="Script" uid="uid://ckbm2yrwthxsk" path="res://resources/opcao_data.gd" id="o"]
 [ext_resource type="Script" uid="uid://d2f72qeb24u5u" path="res://resources/problema_data.gd" id="p"]
 [ext_resource type="PackedScene" path="res://scenes/puzzles/puzzle_adubo.tscn" id="puzzle"]
-[ext_resource type="Texture2D" path="res://assets/sprites/objetos/cesto.png" id="t0"]
-[ext_resource type="Texture2D" path="res://assets/sprites/objetos/frasco.png" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/objetos/capsula.png" id="t2"]
+[ext_resource type="Texture2D" uid="uid://b3efhkosy4wqb" path="res://assets/sprites/objetos/cesto.png" id="t0"]
+[ext_resource type="Texture2D" uid="uid://8vmhi2ocquq1" path="res://assets/sprites/objetos/frasco.png" id="t1"]
+[ext_resource type="Texture2D" uid="uid://bfm528rw6pxcm" path="res://assets/sprites/objetos/capsula.png" id="t2"]
 
 [sub_resource type="Resource" id="op0"]
 script = ExtResource("o")
@@ -83,6 +83,7 @@ agradecimento = "A colheita vai ser enorme... mas a terra já não tem cheiro de
 script = ExtResource("p")
 id = "adubo"
 morador = "Bento"
+titulo = "A TERRA CANSADA"
 relato = "A terra está cansada. O que podemos devolver a ela?"
 conversa = Array[String](["Ah, chegou o garoto. Senta aí, com calma, que a terra não foge.", "Neto: Qual é o problema por aqui?", "A terra cansou, sabe? Nada nasce direito, e o que nasce vem fraquinho.", "Já mexi, já esperei, já tentei de tudo... Mas se der pra arrumar, melhor.", "Pensa com calma e escolhe. A terra costuma dar sinal do que quer."])
 opcoes = Array[ExtResource("o")]([SubResource("op0"), SubResource("op1"), SubResource("op2")])

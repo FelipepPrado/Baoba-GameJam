@@ -83,6 +83,7 @@ agradecimento = "Não sobrou uma praga... nem uma borboleta. Está limpo, mas t�
 script = ExtResource("p")
 id = "praga"
 morador = "Tião"
+titulo = "A PRAGA NA HORTA"
 relato = "As folhas amanheceram furadas. Como protegemos a horta?"
 conversa = Array[String](["Finalmente você chegou. Estamos com um problema sério, e já passava da hora de alguém resolver isso.", "Neto: Qual é o problema por aqui?", "Pragas. Comem as plantações pela raiz, e quando a gente percebe, já foi metade da colheita.", "Já tentei de tudo o que sei, e não basta. Aldeia que perde comida perde tudo.", "Resolve isso. Vou te dizer o que sei, mas a decisão é sua e o peso também."])
 opcoes = Array[ExtResource("o")]([SubResource("op0"), SubResource("op1"), SubResource("op2")])

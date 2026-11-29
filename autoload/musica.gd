@@ -160,7 +160,8 @@ func _configurar_players() -> void:
 	for i in range(faixas.size()):
 		var player := AudioStreamPlayer.new()
 		player.name = "Camada_%d" % i
-		player.bus = &"Master"
+		Opcoes.garantir_barramentos()
+		player.bus = Opcoes.BARRAMENTO_MUSICA
 		player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 		player.volume_db = DB_SILENCIO
 		var stream := faixas[i]

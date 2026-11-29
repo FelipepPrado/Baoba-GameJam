@@ -15,8 +15,8 @@ signal resolvido
 @export var passo_grade := 12.0
 @export_group("Textos")
 ## %s vira o título do puzzle.
-@export var texto_titulo := "APARELHO  ·  PLANTA DA OBRA  ·  %s"
-@export var texto_resolvido := "PLANTA MONTADA  ·  a aldeia vai construir"
+@export var texto_titulo := "%s"
+@export var texto_resolvido := "PLANTA MONTADA"
 @export_group("Ritmo")
 @export var duracao_desenho := 0.5
 ## Segundos até aparecer o botão de pular o puzzle. 0 nunca mostra.

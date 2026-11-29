@@ -25,6 +25,12 @@ func _ready() -> void:
 	%EfeitosAnterior.pressed.connect(_mudar_efeitos.bind(-1))
 	%EfeitosProximo.pressed.connect(_mudar_efeitos.bind(1))
 	%Volume.value_changed.connect(_mudar_volume)
+	%VolumeMusica.value_changed.connect(func(v: float) -> void:
+		Opcoes.definir_volume_musica(v)
+		_atualizar())
+	%VolumeEfeitos.value_changed.connect(func(v: float) -> void:
+		Opcoes.definir_volume_efeitos(v)
+		_atualizar())
 	%Mudo.pressed.connect(_alternar_mudo)
 	%TeclaInteragir.add_child(_tecla("E"))
 	%TeclaPegar.add_child(_tecla("Clique", 56.0))
@@ -53,6 +59,10 @@ func _atualizar() -> void:
 	%EfeitosValor.text = Opcoes.NOMES_EFEITOS[Opcoes.efeitos]
 	%Volume.set_value_no_signal(Opcoes.volume)
 	%VolumeValor.text = "%d%%" % roundi(Opcoes.volume * 100.0)
+	%VolumeMusica.set_value_no_signal(Opcoes.volume_musica)
+	%VolumeMusicaValor.text = "%d%%" % roundi(Opcoes.volume_musica * 100.0)
+	%VolumeEfeitos.set_value_no_signal(Opcoes.volume_efeitos)
+	%VolumeEfeitosValor.text = "%d%%" % roundi(Opcoes.volume_efeitos * 100.0)
 	%Mudo.text = "Som desligado" if Opcoes.mudo else "Som ligado"
 
 ## Mostra só as teclas do esquema ativo: setas OU WASD, nunca os dois juntos.

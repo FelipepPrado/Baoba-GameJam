@@ -9,6 +9,8 @@ enum Comandos { SETAS, WASD }
 enum Letra { PEQUENA, MEDIA, GRANDE, MUITO_GRANDE }
 enum Efeitos { COMPLETOS, SUAVES, DESLIGADOS }
 
+const BARRAMENTO_MUSICA := &"Musica"
+const BARRAMENTO_EFEITOS := &"Efeitos"
 const ARQUIVO := "user://configuracoes.cfg"
 const GRUPO_EFEITOS := &"efeitos_visuais"
 const META_FONTE_BASE := &"fonte_base"
@@ -23,6 +25,8 @@ static var comandos: Comandos = Comandos.SETAS
 static var letra: Letra = Letra.MEDIA
 static var efeitos: Efeitos = Efeitos.COMPLETOS
 static var volume := 1.0
+static var volume_musica := 1.0
+static var volume_efeitos := 1.0
 static var mudo := false
 
 static var _arvore: SceneTree
@@ -51,6 +55,16 @@ static func definir_volume(valor: float) -> void:
 	aplicar_som()
 	_salvar()
 
+static func definir_volume_musica(valor: float) -> void:
+	volume_musica = clampf(valor, 0.0, 1.0)
+	aplicar_som()
+	_salvar()
+
+static func definir_volume_efeitos(valor: float) -> void:
+	volume_efeitos = clampf(valor, 0.0, 1.0)
+	aplicar_som()
+	_salvar()
+
 static func definir_mudo(valor: bool) -> void:
 	mudo = valor
 	aplicar_som()
@@ -75,9 +89,27 @@ static func tamanho_da_letra(base: int) -> int:
 	return maxi(1, roundi(base * ESCALA_LETRA[letra]))
 
 static func aplicar_som() -> void:
-	var barramento := AudioServer.get_bus_index("Master")
-	AudioServer.set_bus_mute(barramento, mudo or volume <= 0.0)
-	AudioServer.set_bus_volume_db(barramento, linear_to_db(maxf(volume, 0.0001)))
+	garantir_barramentos()
+	_volume_do_barramento(&"Master", 0.0 if mudo else volume)
+	_volume_do_barramento(BARRAMENTO_MUSICA, volume_musica)
+	_volume_do_barramento(BARRAMENTO_EFEITOS, volume_efeitos)
+
+## Cria os barramentos Musica e Efeitos (ligados ao Master) se ainda não existem.
+## Quem toca som chama isto antes de escolher o barramento do seu player.
+static func garantir_barramentos() -> void:
+	for nome: StringName in [BARRAMENTO_MUSICA, BARRAMENTO_EFEITOS]:
+		if AudioServer.get_bus_index(nome) == -1:
+			AudioServer.add_bus()
+			var indice := AudioServer.bus_count - 1
+			AudioServer.set_bus_name(indice, nome)
+			AudioServer.set_bus_send(indice, &"Master")
+
+static func _volume_do_barramento(nome: StringName, valor: float) -> void:
+	var indice := AudioServer.get_bus_index(nome)
+	if indice == -1:
+		return
+	AudioServer.set_bus_mute(indice, valor <= 0.0)
+	AudioServer.set_bus_volume_db(indice, linear_to_db(maxf(valor, 0.0001)))
 
 ## ---- Letra ----
 ## Guarda o tamanho original de cada texto numa meta e aplica original x escala.
@@ -114,6 +146,8 @@ static func _carregar() -> void:
 	letra = clampi(cfg.get_value("jogo", "letra", Letra.MEDIA), 0, Letra.size() - 1) as Letra
 	efeitos = clampi(cfg.get_value("video", "efeitos", Efeitos.COMPLETOS), 0, Efeitos.size() - 1) as Efeitos
 	volume = clampf(cfg.get_value("som", "volume", 1.0), 0.0, 1.0)
+	volume_musica = clampf(cfg.get_value("som", "musica", 1.0), 0.0, 1.0)
+	volume_efeitos = clampf(cfg.get_value("som", "efeitos", 1.0), 0.0, 1.0)
 	mudo = cfg.get_value("som", "mudo", false)
 
 static func _salvar() -> void:
@@ -122,5 +156,7 @@ static func _salvar() -> void:
 	cfg.set_value("jogo", "letra", letra)
 	cfg.set_value("video", "efeitos", efeitos)
 	cfg.set_value("som", "volume", volume)
+	cfg.set_value("som", "musica", volume_musica)
+	cfg.set_value("som", "efeitos", volume_efeitos)
 	cfg.set_value("som", "mudo", mudo)
 	cfg.save(ARQUIVO)
