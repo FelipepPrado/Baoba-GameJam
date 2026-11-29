@@ -36,10 +36,13 @@ As camadas abaixo vieram da página `Assets` do arquivo `GJ - Design`, no projet
 | 4 | Tree_Pclose 2 | ArvoresProximas | `sprites/vila/arvores_proximas.png` | 1440×167 | Figma |
 | 5 | Ground 1 | Chao | `tiles/vila/chao.png` | 817×32 | Figma |
 | 6 | House1 1 | — | (removida; a vila usa `casa_1_flores.png`) | 121×69 | Sem uso |
-| 7 | House3 1 | Casas (CasaDoTiao) | `sprites/vila/casa_3.png` | 149×79 | Figma |
-| 8 | House2 1 | Casas (CasaDoBento, provisória até a 4ª casa) | `sprites/vila/casa_2.png` | 121×69 | Figma |
+| 7 | House3 1 | — | `sprites/vila/casa_3.png` (substituída por `casa_3_nova.png`) | 149×79 | Sem uso |
+| 7 | House3_NEW 1 | Casas (CasaDoTiao) | `sprites/vila/casa_3_nova.png` | 149×79 | Figma |
+| 8 | House2 1 | — | `sprites/vila/casa_2.png` | 121×69 | Sem uso |
+| 8 | House4 1 | Casas (CasaDoBento) | `sprites/vila/casa_4.png` | 121×69 | Figma |
 | 8 | House2N 1 | Casa do avô (CasaDoAvo e Cabana da intro/final) | `sprites/vila/casa_2n.png` | 121×69 | Figma |
-| 9 | House1_Flower 1 | Casas (CasaDaLina) | `sprites/vila/casa_1_flores.png` | 121×69 | Figma |
+| 9 | House1_Flower 1 | — | `sprites/vila/casa_1_flores.png` (substituída por `casa_1_nova.png`) | 121×69 | Sem uso |
+| 9 | House1_NEW 1 | Casas (CasaDaLina) | `sprites/vila/casa_1_nova.png` | 121×69 | Figma |
 | — | — | Marcos | `placeholder/aldeia/aldeia_frente.png` (regiões) | — | Provisório |
 | 10 | GrassNew 1 | Grama | `tiles/vila/grama.png` | 818×13 | Figma |
 | — | — | Rio | `placeholder/aldeia/aldeia_frente.png` (região) | 1440×55 | Provisório |

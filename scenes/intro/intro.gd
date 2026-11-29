@@ -7,15 +7,11 @@ const VILA := "res://scenes/vila/vila.tscn"
 @export var falas: Array[String] = [
 	"Eu não estou bem, meu neto. A doença já tomou quase tudo de mim, e não vai me largar.",
 	"Neto: Vô, não fala assim...",
-	"Escuta com atenção. Séculos atrás, o mundo viveu o auge da tecnologia. Parecia que nada era impossível.",
-	"Mas usaram demais, sem medir o que perdiam. Esqueceram a terra, a água e uns aos outros. E tudo ruiu.",
-	"Foi dos restos desse mundo que nossa aldeia nasceu, com a Grande Árvore no centro e a natureza como guia.",
-	"Agora a aldeia passa por dificuldades. Falta água, a terra enfraqueceu e a praga ataca as plantações.",
-	"E eu já não tenho forças para resolver. A responsabilidade de cuidar da aldeia, e de fazê-la prosperar, agora é sua.",
+	"Séculos atrás, a tecnologia levou o mundo ao seu auge. Mas, ao esquecerem a natureza e uns aos outros, os homens perderam tudo.",
+	"Das ruínas desse mundo nasceu nossa aldeia, sob as raízes da Grande Árvore. Agora, ela enfrenta dificuldades, e cabe a você fazê-la prosperar.",
 	"Neto: Eu? Mas eu não sei por onde começar...",
-	"A tecnologia não é nossa inimiga. O erro do passado foi usá-la sem raízes. Você vai aprender a usá-la sem perder as tradições.",
+	"A tecnologia nunca foi nossa inimiga. O erro foi usá-la sem raízes.",
 	"Pegue este aparelho. Ele vai te mostrar caminhos para cada problema, mas a escolha será sempre sua.",
-	"Lembre-se: a Grande Árvore tem raízes fundas, e é por isso que alcança o céu.",
 	"Neto: Eu vou cuidar de tudo, vô. Prometo.",
 	"Eu sei que vai. Agora vá, a aldeia está esperando por você.",
 ]

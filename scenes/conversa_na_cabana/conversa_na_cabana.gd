@@ -13,6 +13,7 @@ const PREFIXO_NETO := "Neto: "
 ## Nome que aparece no balão e que afina a voz (efeitos_sonoros.gd); o prefixo acima só marca a linha.
 const NOME_NETO := "João"
 const TEMA_UI := preload("res://scenes/ui/aldeia.tres")
+const MADEIRA := preload("res://scenes/ui/madeira.tres")
 const TEXTO_PULAR := "Pular »"
 const TEXTO_CONFIRMAR_PULAR := "Confirmar pular »"
 
@@ -108,20 +109,15 @@ func _montar_botao_pular() -> void:
 	_botao_pular.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_botao_pular.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_botao_pular.add_theme_font_size_override("font_size", 10)
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.06, 0.11, 0.10, 0.65)
-	normal.border_color = Color(0.35, 0.44, 0.38, 0.78)
-	normal.set_border_width_all(1)
-	normal.content_margin_left = 8.0
-	normal.content_margin_right = 8.0
-	normal.content_margin_top = 4.0
-	normal.content_margin_bottom = 4.0
-	var realce := normal.duplicate() as StyleBoxFlat
-	realce.bg_color = Color(0.16, 0.27, 0.23, 0.92)
-	realce.border_color = Color(0.89, 0.77, 0.50, 0.95)
-	_botao_pular.add_theme_stylebox_override("normal", normal)
-	_botao_pular.add_theme_stylebox_override("hover", realce)
-	_botao_pular.add_theme_stylebox_override("pressed", realce)
+	# Madeira, como o botão de pausa e o HUD da vila.
+	_botao_pular.theme = MADEIRA
+	for estado: String in ["normal", "hover", "pressed"]:
+		var estilo := (MADEIRA.get_stylebox(estado, "Button") as StyleBoxFlat).duplicate() as StyleBoxFlat
+		estilo.content_margin_top = 4.0
+		estilo.content_margin_bottom = 5.0
+		estilo.content_margin_left = 8.0
+		estilo.content_margin_right = 8.0
+		_botao_pular.add_theme_stylebox_override(estado, estilo)
 	_botao_pular.pressed.connect(_clicar_pular)
 	camada.add_child(_botao_pular)
 

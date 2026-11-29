@@ -70,7 +70,7 @@ dica_referencia = "Vi algo junto da pedra alta."
 local = "junto da pedra alta, no centro da aldeia"
 satisfacao = 8
 equilibrio = 12
-dica_propria = "Nanorrobôs... não entendo muito, mas vamos ver. O frasco deve estar [local]."
+dica_propria = "Nanorrobôs... não entendo muito, mas vamos ver. A cápsula deve estar [local]."
 dicas_para_outros = Dictionary[String, String]({
 "irrigacao": "Os nanorrobôs deixaram a terra esquisita e o povo desconfiado. Não se culpe tanto, mas aprenda: o novo precisa de cuidado. A água, tenta [local].",
 "praga": "Aquilo funcionou rápido, mas ninguém sabe o que vem depois. Vai com calma na próxima escolha. A praga, procura [local]."

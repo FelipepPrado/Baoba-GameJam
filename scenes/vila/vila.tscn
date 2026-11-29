@@ -15,9 +15,9 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/praga.tres" id="praga_quadros"]
 
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/aldeia_frente.png" id="frente"]
-[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_1_flores.png" id="casa_figma_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_1_nova.png" id="casa_figma_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_2n.png" id="casa_figma_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_3.png" id="casa_figma_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_3_nova.png" id="casa_figma_3"]
 [ext_resource type="Script" path="res://scenes/vila/efeitos_sonoros.gd" id="sfx"]
 [ext_resource type="PackedScene" path="res://scenes/isca/isca.tscn" id="isca"]
 [ext_resource type="Script" path="res://scenes/vila/ciclo_do_ceu.gd" id="ciclo"]
@@ -32,7 +32,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/iscas/poste.png" id="isca_poste"]
 
 [ext_resource type="PackedScene" path="res://scenes/vila/cenario.tscn" id="cenario"]
-[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_2.png" id="casa_bento"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_4.png" id="casa_bento"]
 [ext_resource type="Resource" path="res://resources/problemas/avo.tres" id="avo"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/avo.tres" id="avo_quadros"]
 

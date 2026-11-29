@@ -212,8 +212,9 @@ func _criar_luzes_casas() -> void:
 		var tam := sp.texture.get_size() * sp.scale
 		var origem := sp.position if not sp.centered else (sp.position - tam * 0.5)
 		var caminho_tex := sp.texture.resource_path
-		# Na casa_1_flores (CasaCentro e Cabana do avô) a janela fica à direita; nas outras, à esquerda.
-		var janela_x := 0.69 if caminho_tex.ends_with("casa_1_flores.png") else 0.27
+		# Casas com a janela à direita (Lina e Bento); nas outras (avô e Tião), à esquerda.
+		var janela_direita := caminho_tex.get_file() in ["casa_1_flores.png", "casa_1_nova.png", "casa_4.png"]
+		var janela_x := 0.72 if janela_direita else 0.27
 		var pos_janela := origem + Vector2(tam.x * janela_x, tam.y * 0.67)
 
 		# Brilho quente localizado na janela + difusão ampla e suave na fachada.

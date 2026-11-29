@@ -20,6 +20,7 @@ const PROBLEMAS_ORDEM: Array[String] = ["irrigacao", "adubo", "praga"]
 @export var falas_orgulhoso: Array[String] = [
 	"Eu vi o que você fez, meu neto. A água corre, a terra respira e a aldeia está de pé.",
 	"Você usou o novo sem soltar as raízes. Foi isso que eu quis te ensinar, e você aprendeu sozinho.",
+	"Olhe a Grande Árvore. Ela só alcança o céu porque nunca largou a terra. A aldeia agora é assim.",
 	"Agora posso descansar em paz. A Grande Árvore está em boas mãos, e a aldeia também.",
 	"Estou orgulhoso de você. Vá, cuide dela.",
 ]
@@ -27,19 +28,20 @@ const PROBLEMAS_ORDEM: Array[String] = ["irrigacao", "adubo", "praga"]
 @export var falas_cauteloso: Array[String] = [
 	"Você segurou a balança de pé, meu neto, mas compensar um extremo com o outro deixou marcas.",
 	"Onde faltou ferramenta, o povo cansou; onde sobrou máquina, o coração da aldeia teve medo.",
-	"A harmonia de verdade nasce quando o novo e a raiz caminham juntos. Continue ouvindo a terra.",
+	"Uma árvore não cresce puxando para um lado e depois para o outro. Ela cresce para cima porque a raiz e o galho andam juntos.",
+	"Continue ouvindo a terra, e deixe o novo crescer a partir dela.",
 ]
 @export var falas_preocupado: Array[String] = [
 	"(quase sem voz) Então foi isso... Você escolheu a máquina antes de ouvir a terra.",
 	"Eu vi tudo isso uma vez, na história. Foi assim que o mundo antigo caiu.",
-	"Tenho medo, meu neto. Medo de que tudo se repita e que a aldeia desapareça.",
+	"Uma árvore sem raiz até cresce rápido, meu neto. Mas cai no primeiro vento.",
 	"Ainda dá tempo. Volte às raízes, antes que não sobre nada...",
 ]
 @export var falas_decepcionado: Array[String] = [
 	"(voz fraca) Você cuidou da aldeia com o coração, e isso não é pouco...",
 	"Mas a aldeia ainda sofre. Sem usar o que o mundo antigo nos deixou, como vamos nos salvar dos problemas?",
 	"As tradições são raízes, meu neto, mas uma árvore também precisa crescer para o alto.",
-	"Eu temo pelo futuro. Prometa que vai aprender mais, antes que seja tarde.",
+	"Raiz que tem medo do céu fica presa no escuro. Prometa que vai aprender mais, antes que seja tarde.",
 ]
 
 var _resumo_aberto := false
@@ -167,12 +169,11 @@ func _mostrar_resumo(tipo: String, descobertos: int) -> void:
 
 	var painel := PanelContainer.new()
 	painel.custom_minimum_size = Vector2(460, 0)
-	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = Color(0.10, 0.15, 0.13, 0.96)
-	estilo.border_color = _cor_do_final(tipo)
-	estilo.set_border_width_all(2)
+	# Placa de madeira, como a pausa e o HUD; o título leva a cor do final.
+	var estilo := (MADEIRA.get_stylebox("panel", "PanelContainer") as StyleBoxFlat).duplicate() as StyleBoxFlat
 	estilo.set_content_margin_all(18)
 	painel.add_theme_stylebox_override("panel", estilo)
+	painel.theme = MADEIRA
 	centro.add_child(painel)
 
 	var col := VBoxContainer.new()
