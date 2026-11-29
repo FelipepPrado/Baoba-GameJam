@@ -169,12 +169,11 @@ func _mostrar_resumo(tipo: String, descobertos: int) -> void:
 
 	var painel := PanelContainer.new()
 	painel.custom_minimum_size = Vector2(460, 0)
-	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = Color(0.10, 0.15, 0.13, 0.96)
-	estilo.border_color = _cor_do_final(tipo)
-	estilo.set_border_width_all(2)
+	# Placa de madeira, como a pausa e o HUD; o título leva a cor do final.
+	var estilo := (MADEIRA.get_stylebox("panel", "PanelContainer") as StyleBoxFlat).duplicate() as StyleBoxFlat
 	estilo.set_content_margin_all(18)
 	painel.add_theme_stylebox_override("panel", estilo)
+	painel.theme = MADEIRA
 	centro.add_child(painel)
 
 	var col := VBoxContainer.new()
