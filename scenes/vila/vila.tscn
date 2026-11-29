@@ -1,200 +1,193 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bu3i3kcvbn4hg"]
 
-[ext_resource type="Script" path="res://scenes/vila/vila.gd" id="s"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="npc"]
-[ext_resource type="PackedScene" path="res://scenes/local_de_construcao/local_de_construcao.tscn" id="local_de_construcao"]
-[ext_resource type="PackedScene" path="res://scenes/ui/ui.tscn" id="ui"]
-[ext_resource type="PackedScene" path="res://scenes/efeitos_visuais/efeitos_visuais.tscn" id="efeitos_visuais"]
+[ext_resource type="Resource" uid="uid://cmvt435gogk2o" path="res://resources/problemas/adubo.tres" id="adubo"]
+[ext_resource type="SpriteFrames" uid="uid://dcmtexgtebss1" path="res://assets/sprites/personagens/adubo.tres" id="adubo_quadros"]
 [ext_resource type="PackedScene" path="res://scenes/efeitos_visuais/ambiencia_luminosa.tscn" id="ambiencia"]
-[ext_resource type="Resource" path="res://resources/problemas/irrigacao.tres" id="irrigacao"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/irrigacao.tres" id="irrigacao_quadros"]
-[ext_resource type="Resource" path="res://resources/problemas/adubo.tres" id="adubo"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/adubo.tres" id="adubo_quadros"]
-[ext_resource type="Resource" path="res://resources/problemas/praga.tres" id="praga"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/praga.tres" id="praga_quadros"]
-
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/aldeia_frente.png" id="frente"]
-[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_1_nova.png" id="casa_figma_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_2n.png" id="casa_figma_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_3_nova.png" id="casa_figma_3"]
-[ext_resource type="Script" path="res://scenes/vila/efeitos_sonoros.gd" id="sfx"]
-[ext_resource type="PackedScene" path="res://scenes/isca/isca.tscn" id="isca"]
-[ext_resource type="Script" path="res://scenes/vila/ciclo_do_ceu.gd" id="ciclo"]
-[ext_resource type="Script" path="res://resources/fase_do_ceu.gd" id="fase_do_ceu"]
+[ext_resource type="Resource" path="res://resources/problemas/avo.tres" id="avo"]
+[ext_resource type="SpriteFrames" uid="uid://c6m7us8auwc5y" path="res://assets/sprites/personagens/avo.tres" id="avo_quadros"]
+[ext_resource type="Texture2D" uid="uid://pqbaxvl087gi" path="res://assets/sprites/vila/casa_4.png" id="casa_bento"]
+[ext_resource type="Texture2D" uid="uid://2dgceplkv4cs" path="res://assets/sprites/vila/casa_1_nova.png" id="casa_figma_1"]
+[ext_resource type="Texture2D" uid="uid://ki115vdbosy7" path="res://assets/sprites/vila/casa_2n.png" id="casa_figma_2"]
+[ext_resource type="Texture2D" uid="uid://bawq7kf1dyonn" path="res://assets/sprites/vila/casa_3_nova.png" id="casa_figma_3"]
+[ext_resource type="PackedScene" path="res://scenes/vila/cenario.tscn" id="cenario"]
 [ext_resource type="Resource" path="res://resources/ceu/0_manha.tres" id="ceu0"]
 [ext_resource type="Resource" path="res://resources/ceu/2_por_do_sol.tres" id="ceu2"]
-[ext_resource type="Resource" path="res://resources/ceu/4_noite.tres" id="ceu4"]
+[ext_resource type="Resource" uid="uid://db7g5hytosr1o" path="res://resources/ceu/4_noite.tres" id="ceu4"]
+[ext_resource type="Script" uid="uid://caastwbsge4ql" path="res://scenes/vila/ciclo_do_ceu.gd" id="ciclo"]
+[ext_resource type="PackedScene" path="res://scenes/efeitos_visuais/efeitos_visuais.tscn" id="efeitos_visuais"]
+[ext_resource type="Script" uid="uid://cygf34ru87fki" path="res://resources/fase_do_ceu.gd" id="fase_do_ceu"]
+[ext_resource type="Texture2D" uid="uid://b775syokvs2qd" path="res://assets/placeholder/aldeia/aldeia_frente.png" id="frente"]
+[ext_resource type="Resource" uid="uid://fn35hsnhnu3k" path="res://resources/problemas/irrigacao.tres" id="irrigacao"]
+[ext_resource type="SpriteFrames" uid="uid://b1wpd3t88as7u" path="res://assets/sprites/personagens/irrigacao.tres" id="irrigacao_quadros"]
+[ext_resource type="PackedScene" path="res://scenes/isca/isca.tscn" id="isca"]
+[ext_resource type="Texture2D" uid="uid://cq5jkmaoedh85" path="res://assets/sprites/iscas/carcaca.png" id="isca_carcaca"]
+[ext_resource type="Texture2D" uid="uid://dtiaw4m3wuklc" path="res://assets/sprites/iscas/moita.png" id="isca_moita"]
+[ext_resource type="Texture2D" uid="uid://b587fhe6134gd" path="res://assets/sprites/iscas/poste.png" id="isca_poste"]
+[ext_resource type="Texture2D" uid="uid://rsyiju405okr" path="res://assets/sprites/iscas/vaso.png" id="isca_vaso"]
+[ext_resource type="PackedScene" path="res://scenes/local_de_construcao/local_de_construcao.tscn" id="local_de_construcao"]
+[ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Resource" uid="uid://cn5vp50bbkqf7" path="res://resources/problemas/praga.tres" id="praga"]
+[ext_resource type="SpriteFrames" uid="uid://dc3p8pq7ce1d2" path="res://assets/sprites/personagens/praga.tres" id="praga_quadros"]
+[ext_resource type="Script" uid="uid://b315l82sq65vm" path="res://scenes/vila/vila.gd" id="s"]
+[ext_resource type="Script" uid="uid://dkj2gwg7hdsl1" path="res://scenes/vila/efeitos_sonoros.gd" id="sfx"]
+[ext_resource type="PackedScene" uid="uid://dh0jhumhy7tih" path="res://scenes/ui/ui.tscn" id="ui"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/iscas/moita.png" id="isca_moita"]
-[ext_resource type="Texture2D" path="res://assets/sprites/iscas/vaso.png" id="isca_vaso"]
-[ext_resource type="Texture2D" path="res://assets/sprites/iscas/carcaca.png" id="isca_carcaca"]
-[ext_resource type="Texture2D" path="res://assets/sprites/iscas/poste.png" id="isca_poste"]
-
-[ext_resource type="PackedScene" path="res://scenes/vila/cenario.tscn" id="cenario"]
-[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_4.png" id="casa_bento"]
-[ext_resource type="Resource" path="res://resources/problemas/avo.tres" id="avo"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/avo.tres" id="avo_quadros"]
-
-[node name="Vila" type="Node2D"]
+[node name="Vila" type="Node2D" unique_id=1224868933]
 script = ExtResource("s")
 
-[node name="Cenario" parent="." instance=ExtResource("cenario")]
+[node name="Cenario" parent="." unique_id=1917497758 instance=ExtResource("cenario")]
 
-[node name="CasaDaLina" type="Sprite2D" parent="Cenario/Casas"]
+[node name="CasaDaLina" type="Sprite2D" parent="Cenario/Casas" index="0" unique_id=391355995]
 position = Vector2(17.9, 192.2)
 scale = Vector2(1.2, 1.2)
-centered = false
 texture = ExtResource("casa_figma_1")
+centered = false
 
-[node name="CasaDoAvo" type="Sprite2D" parent="Cenario/Casas"]
+[node name="CasaDoAvo" type="Sprite2D" parent="Cenario/Casas" index="1" unique_id=540751091]
 position = Vector2(400, 192.2)
 scale = Vector2(1.2, 1.2)
-centered = false
 texture = ExtResource("casa_figma_2")
+centered = false
 
-[node name="CasaDoBento" type="Sprite2D" parent="Cenario/Casas"]
+[node name="CasaDoBento" type="Sprite2D" parent="Cenario/Casas" index="2" unique_id=1315447045]
 position = Vector2(800, 192.2)
 scale = Vector2(1.2, 1.2)
-centered = false
 texture = ExtResource("casa_bento")
+centered = false
 
-[node name="CasaDoTiao" type="Sprite2D" parent="Cenario/Casas"]
+[node name="CasaDoTiao" type="Sprite2D" parent="Cenario/Casas" index="3" unique_id=716069775]
 position = Vector2(1110, 180.2)
 scale = Vector2(1.2, 1.2)
-centered = false
 texture = ExtResource("casa_figma_3")
+centered = false
 
-[node name="Poco" type="Sprite2D" parent="Cenario/Marcos"]
+[node name="Poco" type="Sprite2D" parent="Cenario/Marcos" index="0" unique_id=1225280082]
 position = Vector2(265.3, 224.6)
 scale = Vector2(1.2, 1.2)
-centered = false
 texture = ExtResource("frente")
+centered = false
 region_enabled = true
 region_rect = Rect2(269, 226, 37, 42)
 
-[node name="Pedra" type="Sprite2D" parent="Cenario/Marcos"]
+[node name="Pedra" type="Sprite2D" parent="Cenario/Marcos" index="1" unique_id=1398735284]
 position = Vector2(712.5, 230.6)
 scale = Vector2(1.2, 1.2)
-centered = false
 texture = ExtResource("frente")
+centered = false
 region_enabled = true
 region_rect = Rect2(716, 228, 35, 37)
 
-[node name="Cestos" type="Sprite2D" parent="Cenario/Marcos"]
+[node name="Cestos" type="Sprite2D" parent="Cenario/Marcos" index="2" unique_id=1914094025]
 position = Vector2(1190.1, 248.6)
 scale = Vector2(1.2, 1.2)
-centered = false
 texture = ExtResource("frente")
+centered = false
 region_enabled = true
 region_rect = Rect2(1194, 246, 40, 22)
 
-[node name="Obra_irrigacao" parent="." instance=ExtResource("local_de_construcao")]
+[node name="Obra_irrigacao" parent="." unique_id=701207246 instance=ExtResource("local_de_construcao")]
 position = Vector2(210, 275)
 scale = Vector2(1.2, 1.2)
 problema = ExtResource("irrigacao")
 
-[node name="NPC_irrigacao" parent="." groups=["moradores"] instance=ExtResource("npc")]
+[node name="NPC_irrigacao" parent="." unique_id=1574966988 groups=["moradores"] instance=ExtResource("npc")]
 position = Vector2(130, 273)
 problema = ExtResource("irrigacao")
 animacoes = ExtResource("irrigacao_quadros")
-tipo_dica = 0
 
-[node name="Obra_adubo" parent="." instance=ExtResource("local_de_construcao")]
+[node name="Obra_adubo" parent="." unique_id=616683721 instance=ExtResource("local_de_construcao")]
 position = Vector2(985, 275)
 scale = Vector2(1.2, 1.2)
 problema = ExtResource("adubo")
 
-[node name="NPC_adubo" parent="." groups=["moradores"] instance=ExtResource("npc")]
+[node name="NPC_adubo" parent="." unique_id=518767739 groups=["moradores"] instance=ExtResource("npc")]
 position = Vector2(905, 273)
 problema = ExtResource("adubo")
 animacoes = ExtResource("adubo_quadros")
 tipo_dica = 1
 
-[node name="Obra_praga" parent="." instance=ExtResource("local_de_construcao")]
+[node name="Obra_praga" parent="." unique_id=594880342 instance=ExtResource("local_de_construcao")]
 position = Vector2(1325, 275)
 scale = Vector2(1.2, 1.2)
 problema = ExtResource("praga")
 
-[node name="NPC_praga" parent="." groups=["moradores"] instance=ExtResource("npc")]
+[node name="NPC_praga" parent="." unique_id=1923133454 groups=["moradores"] instance=ExtResource("npc")]
 position = Vector2(1270, 273)
 problema = ExtResource("praga")
 animacoes = ExtResource("praga_quadros")
 tipo_dica = 2
 
-[node name="Avo" parent="." instance=ExtResource("npc")]
+[node name="Avo" parent="." unique_id=2099529250 instance=ExtResource("npc")]
 position = Vector2(470, 273)
 problema = ExtResource("avo")
 animacoes = ExtResource("avo_quadros")
 
-[node name="Player" parent="." instance=ExtResource("player")]
+[node name="Player" parent="." unique_id=1802049730 instance=ExtResource("player")]
 position = Vector2(430, 275)
 
-[node name="AmbienciaLuminosa" parent="." instance=ExtResource("ambiencia")]
+[node name="AmbienciaLuminosa" parent="." unique_id=968382750 instance=ExtResource("ambiencia")]
 
-[node name="EfeitosSonoros" type="Node" parent="."]
+[node name="EfeitosSonoros" type="Node" parent="." unique_id=1610188347]
 script = ExtResource("sfx")
 
-[node name="Isca_oeste_moita" parent="." instance=ExtResource("isca")]
-position = Vector2(395, 275)
+[node name="Isca_oeste_moita" parent="." unique_id=1328747806 instance=ExtResource("isca")]
+position = Vector2(92, 275)
 scale = Vector2(1.2, 1.2)
-tipo = 0
 textura = ExtResource("isca_moita")
 
-[node name="Isca_oeste_vaso" parent="." instance=ExtResource("isca")]
-position = Vector2(345, 275)
+[node name="Isca_oeste_vaso" parent="." unique_id=1392215084 instance=ExtResource("isca")]
+position = Vector2(372, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 1
 textura = ExtResource("isca_vaso")
 
-[node name="Isca_centro_moita" parent="." instance=ExtResource("isca")]
-position = Vector2(840, 275)
+[node name="Isca_centro_moita" parent="." unique_id=1482461181 instance=ExtResource("isca")]
+position = Vector2(778, 275)
 scale = Vector2(1.2, 1.2)
-tipo = 0
 textura = ExtResource("isca_moita")
 
-[node name="Isca_centro_vaso" parent="." instance=ExtResource("isca")]
-position = Vector2(775, 275)
+[node name="Isca_centro_vaso" parent="." unique_id=624836284 instance=ExtResource("isca")]
+position = Vector2(520, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 1
 textura = ExtResource("isca_vaso")
 
-[node name="Isca_leste_vaso" parent="." instance=ExtResource("isca")]
-position = Vector2(1075, 275)
+[node name="Isca_leste_vaso" parent="." unique_id=1212851586 instance=ExtResource("isca")]
+position = Vector2(1128, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 1
 textura = ExtResource("isca_vaso")
 
-[node name="Isca_leste_moita" parent="." instance=ExtResource("isca")]
-position = Vector2(1385, 275)
+[node name="Isca_leste_moita" parent="." unique_id=586321348 instance=ExtResource("isca")]
+position = Vector2(1395, 275)
 scale = Vector2(1.2, 1.2)
-tipo = 0
 textura = ExtResource("isca_moita")
 
-[node name="Vestigio_carcaca" parent="." instance=ExtResource("isca")]
-position = Vector2(640, 275)
+[node name="Vestigio_carcaca" parent="." unique_id=1584429891 instance=ExtResource("isca")]
+position = Vector2(590, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 3
 textura = ExtResource("isca_carcaca")
 
-[node name="Vestigio_poste" parent="." instance=ExtResource("isca")]
-position = Vector2(1045, 275)
+[node name="Vestigio_poste" parent="." unique_id=294832154 instance=ExtResource("isca")]
+position = Vector2(1082, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 4
 textura = ExtResource("isca_poste")
 
-[node name="Vestigio_terminal" parent="." instance=ExtResource("isca")]
-position = Vector2(1420, 275)
+[node name="Vestigio_terminal" parent="." unique_id=723123320 instance=ExtResource("isca")]
+position = Vector2(1038, 275)
 scale = Vector2(1.2, 1.2)
 tipo = 3
 textura = ExtResource("isca_carcaca")
 
-[node name="CicloDoCeu" type="Node" parent="."]
+[node name="CicloDoCeu" type="Node" parent="." unique_id=935257728]
 script = ExtResource("ciclo")
 fases = Array[ExtResource("fase_do_ceu")]([ExtResource("ceu0"), ExtResource("ceu2"), ExtResource("ceu4"), ExtResource("ceu4")])
 
-[node name="EfeitosVisuais" parent="." instance=ExtResource("efeitos_visuais")]
+[node name="EfeitosVisuais" parent="." unique_id=828855367 instance=ExtResource("efeitos_visuais")]
 
-[node name="UI" parent="." instance=ExtResource("ui")]
+[node name="UI" parent="." unique_id=1162630894 instance=ExtResource("ui")]
 
 [editable path="Cenario"]
