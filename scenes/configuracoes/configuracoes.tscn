@@ -180,6 +180,7 @@ text = "Som"
 theme_override_constants/separation = 10
 
 [node name="RotuloVolume" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaVolume"]
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Volume geral"
 
@@ -193,6 +194,54 @@ step = 0.05
 value = 1.0
 
 [node name="VolumeValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaVolume"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="LinhaMusica" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom"]
+theme_override_constants/separation = 10
+
+[node name="RotuloMusica" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaMusica"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Música"
+
+[node name="VolumeMusica" type="HSlider" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaMusica"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="VolumeMusicaValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaMusica"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="LinhaEfeitos" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom"]
+theme_override_constants/separation = 10
+
+[node name="RotuloEfeitos" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaEfeitos"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Efeitos sonoros"
+
+[node name="VolumeEfeitos" type="HSlider" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaEfeitos"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="VolumeEfeitosValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaEfeitos"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 0)
 layout_mode = 2

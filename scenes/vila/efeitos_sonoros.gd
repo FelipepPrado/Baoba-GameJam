@@ -17,6 +17,7 @@ const DB_SILENCIO := -80.0
 @export var som_construcao: AudioStream
 @export var som_blueprint: AudioStream
 @export var som_foco: AudioStream
+@export var som_clique: AudioStream
 @export var som_ambiente: AudioStream
 @export var musica_natureza: AudioStream
 @export var musica_tech: AudioStream
@@ -54,11 +55,13 @@ func _ready() -> void:
 		queue_free()
 		return
 	_instancia = self
+	Opcoes.garantir_barramentos()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("sfx")
 	for i in range(10):
 		var player := AudioStreamPlayer.new()
 		player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
+		player.bus = Opcoes.BARRAMENTO_EFEITOS
 		add_child(player)
 		_canais.append(player)
 
@@ -76,9 +79,11 @@ func _ready() -> void:
 	_sons["voz"] = _gerar_voz()
 	_sons["giro"] = _gerar_pop_madeira(380.0, 560.0, 0.045, 0.18)
 	_sons["terra"] = _gerar_passo_organico()
+	_sons["clique"] = som_clique if som_clique else _gerar_pop_madeira(460.0, 300.0, 0.05, 0.22)
 	_sons["erro"] = _gerar_pop_madeira(210.0, 130.0, 0.09, 0.20)
 
 	_ambiente_vento = AudioStreamPlayer.new()
+	_ambiente_vento.bus = Opcoes.BARRAMENTO_EFEITOS
 	_ambiente_vento.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	_ambiente_vento.stream = som_ambiente if som_ambiente else _gerar_brisa_loop()
 	_ambiente_vento.volume_db = -24.0
@@ -86,6 +91,7 @@ func _ready() -> void:
 	_ambiente_vento.play()
 
 	_ambiente_tech = AudioStreamPlayer.new()
+	_ambiente_tech.bus = Opcoes.BARRAMENTO_EFEITOS
 	_ambiente_tech.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	_ambiente_tech.stream = _gerar_zumbido_tech_loop()
 	_ambiente_tech.volume_db = -60.0
@@ -94,6 +100,7 @@ func _ready() -> void:
 
 	if not _musica_autoload_ativa():
 		_musica_nat_player = AudioStreamPlayer.new()
+		_musica_nat_player.bus = Opcoes.BARRAMENTO_MUSICA
 		_musica_nat_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 		_musica_nat_player.stream = musica_natureza if musica_natureza else _gerar_musica_natureza_loop()
 		_musica_nat_player.volume_db = -22.0
@@ -101,6 +108,7 @@ func _ready() -> void:
 		_musica_nat_player.play()
 
 		_musica_tech_player = AudioStreamPlayer.new()
+		_musica_tech_player.bus = Opcoes.BARRAMENTO_MUSICA
 		_musica_tech_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 		_musica_tech_player.stream = musica_tech if musica_tech else _gerar_musica_tech_loop()
 		_musica_tech_player.volume_db = -60.0
@@ -113,6 +121,10 @@ func _ready() -> void:
 	Events.objeto_encontrado.connect(func() -> void: _tocar("recolher", 1.0, -4.0))
 	Events.construcao_concluida.connect(func(_p: ProblemaData) -> void: _tocar("construcao", 1.0, -3.5))
 	Events.parametros_mudaram.connect(_atualizar_ambiente)
+	# Todo botão do jogo, de qualquer tela, faz o clique ao ser apertado.
+	get_tree().node_added.connect(_ligar_botao)
+	for botao in get_tree().root.find_children("*", "BaseButton", true, false):
+		_ligar_botao(botao)
 	_na_vila = _esta_na_vila()
 	_atualizar_ambiente(true)
 
@@ -128,6 +140,7 @@ func _aplicar_substituicoes(outro: EfeitosSonoros) -> void:
 	if outro.som_construcao: _sons["construcao"] = outro.som_construcao
 	if outro.som_blueprint: _sons["blueprint"] = outro.som_blueprint
 	if outro.som_foco: _sons["foco"] = outro.som_foco
+	if outro.som_clique: _sons["clique"] = outro.som_clique
 	if outro.som_ambiente and _ambiente_vento:
 		_ambiente_vento.stream = outro.som_ambiente
 		_ambiente_vento.play()
@@ -218,6 +231,14 @@ func tocar_voz(falante: String) -> void:
 		"Aparelho": pitch = randf_range(1.36, 1.44)
 		_: pitch = randf_range(0.95, 1.05)
 	_tocar("voz", pitch, -19.0)
+
+func tocar_clique() -> void:
+	_tocar("clique", randf_range(0.96, 1.06), -9.0)
+
+func _ligar_botao(no: Node) -> void:
+	var botao := no as BaseButton
+	if botao and not botao.pressed.is_connected(tocar_clique):
+		botao.pressed.connect(tocar_clique)
 
 func tocar_giro() -> void:
 	_tocar("giro", randf_range(0.92, 1.08), -11.0)
