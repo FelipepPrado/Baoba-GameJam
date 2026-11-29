@@ -41,10 +41,9 @@ theme_override_constants/separation = 10
 [node name="Cabecalho" type="HBoxContainer" parent="Centro/Painel/Margem/Linhas"]
 theme_override_constants/separation = 8
 
-[node name="Voltar" type="Button" parent="Centro/Painel/Margem/Linhas/Cabecalho"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(30, 30)
-text = "X"
+[node name="Espaco" type="Control" parent="Centro/Painel/Margem/Linhas/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(30, 0)
 
 [node name="PlacaTitulo" type="PanelContainer" parent="Centro/Painel/Margem/Linhas/Cabecalho"]
 layout_mode = 2
@@ -57,9 +56,10 @@ theme_type_variation = &"Titulo"
 text = "Créditos"
 horizontal_alignment = 1
 
-[node name="Espaco" type="Control" parent="Centro/Painel/Margem/Linhas/Cabecalho"]
-layout_mode = 2
-custom_minimum_size = Vector2(30, 0)
+[node name="Voltar" type="Button" parent="Centro/Painel/Margem/Linhas/Cabecalho"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 30)
+text = "X"
 
 [node name="Jogo" type="Label" parent="Centro/Painel/Margem/Linhas"]
 theme_type_variation = &"Legenda"

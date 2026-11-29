@@ -2,8 +2,9 @@ extends CharacterBody2D
 
 const LIMITE_ESQUERDO := 16.0
 const LIMITE_DIREITO := 1424.0
+const SHADER_LUZ := preload("res://scenes/efeitos_visuais/luz_suave.gdshader")
 
-@export var velocidade := 170.0
+@export var velocidade := 120.0
 @export var distancia_conversa := 24.0
 @export var velocidade_aproximacao := 100.0
 @export var camera_base_y := -88.0
@@ -21,6 +22,8 @@ var _tempo_passo := 0.0
 var _estava_andando := false
 var _carregando: Sprite2D
 var _poeira: CPUParticles2D
+var _brilho_aparelho: Polygon2D
+var _mat_aparelho: ShaderMaterial
 var aproximacao := 1.0:
 	set(valor):
 		aproximacao = valor
@@ -56,6 +59,25 @@ func _ready() -> void:
 	_poeira.scale_amount_max = 2.0
 	_poeira.color = Color(0.88, 0.84, 0.72, 0.55)
 	add_child(_poeira)
+
+	_brilho_aparelho = Polygon2D.new()
+	_brilho_aparelho.name = "BrilhoAparelho"
+	_brilho_aparelho.polygon = PackedVector2Array([
+		Vector2(-6.0, -6.0), Vector2(6.0, -6.0), Vector2(6.0, 6.0), Vector2(-6.0, 6.0)
+	])
+	_brilho_aparelho.uv = PackedVector2Array([
+		Vector2(0.0, 0.0), Vector2(1.0, 0.0), Vector2(1.0, 1.0), Vector2(0.0, 1.0)
+	])
+	_brilho_aparelho.z_index = 2
+	_mat_aparelho = ShaderMaterial.new()
+	_mat_aparelho.shader = SHADER_LUZ
+	_mat_aparelho.set_shader_parameter("raio", 6.0)
+	_mat_aparelho.set_shader_parameter("cor", Color(0.32, 0.86, 1.0, 1.0))
+	_mat_aparelho.set_shader_parameter("resolucao_grade", 10.0)
+	_mat_aparelho.set_shader_parameter("decaimento", 2.3)
+	_mat_aparelho.set_shader_parameter("tremor", 0.06)
+	_brilho_aparelho.material = _mat_aparelho
+	add_child(_brilho_aparelho)
 
 	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void: _conversa(true))
 	Events.conversa_terminada.connect(func() -> void: _conversa(false))
@@ -106,6 +128,14 @@ func _physics_process(delta: float) -> void:
 	if _carregando.visible:
 		var lado := 11.0 if visual.flip_h else -11.0
 		_carregando.position = Vector2(lado, -24.0 + sin(_tempo * 4.5) * 2.0)
+	if _brilho_aparelho:
+		var escala_fx := Opcoes.escala_efeitos()
+		_brilho_aparelho.visible = escala_fx > 0.001
+		if _brilho_aparelho.visible:
+			var orelha_x := 3.0 if visual.flip_h else -3.0
+			_brilho_aparelho.position = Vector2(orelha_x, -21.0)
+			var base_e := 0.72 if conversando else (0.50 if _carregando.visible else 0.28)
+			_mat_aparelho.set_shader_parameter("energia", (base_e + 0.16 * sin(_tempo * 3.4)) * escala_fx)
 	if not conversando:
 		var direcao_y := _eixo("ui_up", "ui_down", KEY_W, KEY_S)
 		var deslocamento := -espiar_cima if direcao_y < 0.0 else (espiar_baixo if direcao_y > 0.0 else 0.0)

@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/efeitos_visuais/efeitos_visuais.gd" id="s"]
+[ext_resource type="Shader" path="res://scenes/efeitos_visuais/pos_processamento.gdshader" id="sh"]
+
+[sub_resource type="ShaderMaterial" id="mat"]
+shader = ExtResource("sh")
+shader_parameter/ativo = true
+shader_parameter/bloom_intensidade = 0.58
+shader_parameter/bloom_limiar = 0.79
+shader_parameter/bloom_suavidade = 0.42
+shader_parameter/bloom_raio = 14.0
+shader_parameter/bloom_peso_cor = 0.36
+shader_parameter/bloom_amortecimento = 0.55
+shader_parameter/bloom_tinta = Color(1, 0.98, 0.92, 1)
+shader_parameter/vinheta_intensidade = 0.14
+shader_parameter/vinheta_suavidade = 0.7
+shader_parameter/cor_vinheta = Color(0.03, 0.07, 0.06, 1)
+shader_parameter/saturacao = 1.04
+shader_parameter/contraste = 1.01
+shader_parameter/aberracao = 0.0
+shader_parameter/resolucao_base = Vector2(720, 450)
+
+[node name="EfeitosVisuais" type="CanvasLayer"]
+layer = 2
+script = ExtResource("s")
+
+[node name="Tela" type="ColorRect" parent="."]
+material = SubResource("mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

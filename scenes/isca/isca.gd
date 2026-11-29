@@ -1,48 +1,13 @@
 class_name Isca
 extends Area2D
 
-const TEMA_UI := preload("res://scenes/ui/aldeia.tres")
-
 enum Tipo { MOITA, VASO, CESTO, PLACA, CARCACA, POSTE }
-
-const FALAS_PADRAO := {
-	Tipo.MOITA: [
-		"Só um sapo assustado...",
-		"Nada aqui, só folhas secas.",
-		"Um grilo pulou para longe!",
-	],
-	Tipo.VASO: [
-		"Vazio — só cheiro de barro úmido.",
-		"Um besouro saiu correndo!",
-		"Só algumas pedrinhas no fundo.",
-	],
-	Tipo.CESTO: [
-		"Apenas palha e gravetos.",
-		"Nada útil por aqui.",
-		"Só sementes guardadas para a próxima safra.",
-	],
-	Tipo.PLACA: [
-		"Metal corroído do velho mundo. Quase não dá para ler as letras.",
-		"As raízes já atravessaram a base desta placa.",
-	],
-	Tipo.CARCACA: [
-		"Um aparelho quebrado do velho mundo, coberto de musgo.",
-		"A tela rachada só reflete a copa da Grande Árvore agora.",
-	],
-	Tipo.POSTE: [
-		"Um poste antigo de cabos partidos. Os pássaros gostam dele.",
-		"Ainda tem fios de cobre pendurados, mas o silêncio venceu.",
-	],
-}
 
 @export var tipo: Tipo = Tipo.MOITA
 @export var textura: Texture2D
-@export var mensagem := ""
-@export var falas: PackedStringArray = PackedStringArray()
 
 var _em_conversa := false
 var _cooldown := false
-var _indice_fala := 0
 var _jogador_perto := false
 var _investigado := false
 var _tempo_pulso := 0.0
@@ -85,7 +50,7 @@ func _process(delta: float) -> void:
 	if absf(_player.position.x - position.x) <= 130.0:
 		_tempo_pulso -= delta
 		if _tempo_pulso <= 0.0:
-			_tempo_pulso = 2.8
+			_tempo_pulso = 4.0
 			_pulsar_vestigio()
 
 func _physics_process(_delta: float) -> void:
@@ -93,7 +58,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	var perto := absf(_player.position.x - position.x) <= 20.0
 	if perto and not _jogador_perto and not _cooldown:
-		_tremer(0.05 if _eh_vestigio() else 0.08)
+		_tremer(0.04)
 	_jogador_perto = perto
 
 func _eh_vestigio() -> bool:
@@ -101,12 +66,26 @@ func _eh_vestigio() -> bool:
 
 func _configurar_particulas() -> void:
 	match tipo:
-		Tipo.MOITA: particulas.color = Color(0.45, 0.72, 0.34, 0.95)
+		Tipo.MOITA: particulas.color = Color(0.74, 0.88, 0.50, 0.95)
 		Tipo.VASO: particulas.color = Color(0.78, 0.56, 0.42, 0.9)
 		Tipo.CESTO: particulas.color = Color(0.88, 0.76, 0.44, 0.95)
 		Tipo.PLACA: particulas.color = Color(0.72, 0.54, 0.38, 0.9)
 		Tipo.CARCACA: particulas.color = Color(0.42, 0.84, 0.96, 0.9)
 		Tipo.POSTE: particulas.color = Color(0.55, 0.78, 0.86, 0.9)
+	# Resposta sutil ao clique: um sopro discreto na cor do material, sem texto.
+	particulas.amount = 4
+	particulas.lifetime = 0.9
+	particulas.explosiveness = 0.7
+	particulas.spread = 55.0
+	particulas.gravity = Vector2(0.0, 30.0)
+	particulas.initial_velocity_min = 12.0
+	particulas.initial_velocity_max = 22.0
+	particulas.scale_amount_min = 1.5
+	particulas.scale_amount_max = 1.5
+	var sumir := Gradient.new()
+	sumir.set_color(0, Color.WHITE)
+	sumir.set_color(1, Color(1.0, 1.0, 1.0, 0.0))
+	particulas.color_ramp = sumir
 
 func _draw() -> void:
 	if textura:
@@ -170,58 +149,18 @@ func _tremer(angulo: float) -> void:
 
 func _pulsar_vestigio() -> void:
 	var t := create_tween()
-	t.tween_property(self, "modulate", Color(0.90, 1.18, 1.28, 1.0), 0.24)
-	t.tween_property(self, "modulate", Color.WHITE, 0.36)
+	t.tween_property(self, "modulate", Color(0.97, 1.05, 1.08, 1.0), 0.4)
+	t.tween_property(self, "modulate", Color.WHITE, 0.6)
 
 func _investigar() -> void:
 	_cooldown = true
 	_investigado = true
-	_tremer(0.10 if _eh_vestigio() else 0.16)
+	_tremer(0.07)
 	if _eh_vestigio():
 		get_tree().call_group("sfx", "tocar_vestigio")
 	else:
 		get_tree().call_group("sfx", "tocar_isca")
 	particulas.restart()
 	particulas.emitting = true
-	_mostrar_balao()
 	await get_tree().create_timer(1.8 if _eh_vestigio() else 1.2).timeout
 	_cooldown = false
-
-func _mostrar_balao() -> void:
-	var texto := _proxima_fala()
-	var eh_lore := _eh_vestigio() or not falas.is_empty()
-
-	var aviso := Label.new()
-	aviso.theme = TEMA_UI
-	aviso.theme_type_variation = &"Narrativa"
-	aviso.text = texto
-	aviso.z_index = 10
-	aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	aviso.add_theme_font_size_override("font_size", 11)
-	aviso.add_theme_color_override("font_color", Color(0.84, 0.96, 1.0) if eh_lore else Color(0.98, 0.96, 0.88))
-	aviso.add_theme_color_override("font_outline_color", Color(0.08, 0.12, 0.14, 0.95))
-	aviso.add_theme_constant_override("outline_size", 3)
-	var largura := 195.0 if eh_lore else 140.0
-	aviso.position = Vector2(-largura * 0.5, -46.0 if eh_lore else -34.0)
-	aviso.custom_minimum_size = Vector2(largura, 0.0)
-	aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(aviso)
-
-	var duracao := 2.9 if eh_lore else 1.5
-	var atraso_fade := 1.4 if eh_lore else 0.45
-	var anim := create_tween().set_parallel(true)
-	anim.tween_property(aviso, "position:y", aviso.position.y - 18.0, duracao)
-	anim.tween_property(aviso, "modulate:a", 0.0, duracao - atraso_fade).set_delay(atraso_fade)
-	anim.finished.connect(aviso.queue_free)
-
-func _proxima_fala() -> String:
-	if not falas.is_empty():
-		var escolhida := falas[_indice_fala % falas.size()]
-		_indice_fala += 1
-		return escolhida
-	if not mensagem.is_empty():
-		return mensagem
-	var lista: Array = FALAS_PADRAO.get(tipo, ["Nada por aqui."])
-	var texto := str(lista[_indice_fala % lista.size()])
-	_indice_fala += 1
-	return texto

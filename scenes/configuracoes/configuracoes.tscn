@@ -57,10 +57,9 @@ theme_override_constants/separation = 14
 [node name="Cabecalho" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz"]
 theme_override_constants/separation = 8
 
-[node name="Fechar" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(30, 30)
-text = "X"
+[node name="Espaco" type="Control" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(30, 0)
 
 [node name="PlacaTitulo" type="PanelContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
 layout_mode = 2
@@ -73,9 +72,10 @@ theme_type_variation = &"Titulo"
 text = "Configurações"
 horizontal_alignment = 1
 
-[node name="Espaco" type="Control" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
-layout_mode = 2
-custom_minimum_size = Vector2(30, 0)
+[node name="Fechar" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 30)
+text = "X"
 
 [node name="Abas" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz"]
 theme_override_constants/separation = 6
@@ -99,6 +99,12 @@ unique_name_in_owner = true
 toggle_mode = true
 button_group = SubResource("grupo_abas")
 text = "Letra"
+
+[node name="AbaEfeitos" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/Abas"]
+unique_name_in_owner = true
+toggle_mode = true
+button_group = SubResource("grupo_abas")
+text = "Efeitos"
 
 [node name="ConteudoComandos" type="VBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz"]
 unique_name_in_owner = true
@@ -234,3 +240,33 @@ theme_override_font_sizes/font_size = 14
 text = "Baobá."
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="ConteudoEfeitos" type="VBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 10
+
+[node name="LegendaEfeitos" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoEfeitos"]
+theme_type_variation = &"Legenda"
+text = "Efeitos visuais"
+
+[node name="Efeitos" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoEfeitos"]
+theme_override_constants/separation = 8
+
+[node name="EfeitosAnterior" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoEfeitos/Efeitos"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+text = "‹"
+
+[node name="EfeitosValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoEfeitos/Efeitos"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Completos"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EfeitosProximo" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoEfeitos/Efeitos"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+text = "›"

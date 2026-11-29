@@ -111,7 +111,7 @@ Falante/styles/normal = SubResource("placa_falante")
 PanelContainer/styles/panel = SubResource("caixa")
 
 [node name="UI" type="CanvasLayer" unique_id=1108850740]
-layer = 2
+layer = 3
 script = ExtResource("s")
 
 [node name="Cinematica" type="Control" parent="." unique_id=510738494]
@@ -178,7 +178,7 @@ mouse_filter = 2
 
 [node name="ParamsHUD" type="Control" parent="Faixa/Linhas" unique_id=214455985]
 layout_mode = 2
-mouse_filter = 2
+mouse_filter = 1
 script = ExtResource("params_hud")
 
 [node name="Rodape" type="HBoxContainer" parent="." unique_id=457456393]
