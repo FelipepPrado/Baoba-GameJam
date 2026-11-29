@@ -52,9 +52,9 @@ var _hud_na_conversa := false
 @export var letras_por_segundo := 55.0
 ## Quanto tempo o aparelho passa analisando antes de mostrar as opções.
 @export var duracao_aparelho := 2.6
-@export var texto_analisando := "APARELHO ATIVADO  ·  analisando soluções"
+@export var texto_analisando := "ANALISANDO SOLUÇÕES"
 ## %d vira o número de soluções.
-@export var texto_resultado := "APARELHO  ·  %d soluções encontradas"
+@export var texto_resultado := "%d SOLUÇÕES ENCONTRADAS"
 @export var atraso_entre_opcoes := 0.12
 @onready var faixa_topo: ColorRect = $Cinematica/FaixaTopo
 @onready var faixa_base: ColorRect = $Cinematica/FaixaBase

@@ -120,7 +120,7 @@ func _comemorar() -> void:
 
 func _avisar() -> void:
 	var ferteis := _fertil.count(1)
-	status_mudou.emit("Jogadas: %d   ·   Canteiros férteis: %d/%d" % [_jogadas, ferteis, _fertil.size()])
+	status_mudou.emit("Canteiros férteis: %d/%d" % [ferteis, _fertil.size()])
 
 
 func _celula(indice: int) -> Vector2i:

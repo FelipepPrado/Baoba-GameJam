@@ -79,7 +79,7 @@ func mostrar(problema: ProblemaData) -> void:
 	_abertura += 1
 	_escolhendo = false
 	modulate.a = 1.0
-	_titulo.text = "APARELHO  ·  %s  ·  %s" % [problema.morador.to_upper(), problema.id.to_upper()]
+	_titulo.text = problema.titulo if not problema.titulo.is_empty() else problema.id.to_upper()
 	_relato.text = problema.relato
 	var opcoes := _opcoes_embaralhadas(problema)
 	var cartoes: Array[Button] = []
