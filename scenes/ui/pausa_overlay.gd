@@ -2,7 +2,7 @@ class_name PausaOverlay
 extends Control
 
 ## Menu de pausa dentro da vila (Esc), em madeira como a tela de configurações.
-## Só abre as configurações (por cima, sem sair da vila) ou volta ao menu inicial.
+## Volta ao jogo, abre as configurações (por cima, sem sair da vila) ou volta ao menu inicial.
 
 const MENU := "res://scenes/menu/menu.tscn"
 const TEMA := preload("res://scenes/ui/aldeia.tres")
@@ -10,6 +10,7 @@ const MADEIRA := preload("res://scenes/ui/madeira.tres")
 const CONFIGURACOES := preload("res://scenes/configuracoes/configuracoes.tscn")
 
 var _painel: Control
+var _continuar_btn: Button
 var _configuracoes_btn: Button
 var _configuracoes: Control
 
@@ -56,6 +57,8 @@ func _ready() -> void:
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	placa.add_child(titulo)
 
+	_continuar_btn = _botao("Voltar ao jogo", fechar)
+	col.add_child(_continuar_btn)
 	_configuracoes_btn = _botao("Configurações", _abrir_configuracoes)
 	col.add_child(_configuracoes_btn)
 	col.add_child(_botao("Menu inicial", _voltar_menu))
@@ -70,7 +73,7 @@ func abrir() -> void:
 	show()
 	get_tree().paused = true
 	get_tree().call_group("sfx", "tocar_foco")
-	_configuracoes_btn.grab_focus()
+	_continuar_btn.grab_focus()
 
 
 func fechar() -> void:
