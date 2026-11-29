@@ -3,7 +3,8 @@ extends Control
 ## Tela inicial. O botao vira "Continuar" quando existe progresso salvo.
 ## Ao abrir o jogo, a própria tela faz a abertura: "Game Jam Cuca apresenta"
 ## sobre a vila escurecida, depois a vila clareia e o título e os botões aparecem.
-## Qualquer tecla ou clique pula. Voltando de outra tela, o menu já aparece pronto.
+## Enter, Espaço ou Esc (ou os botões equivalentes do controle) pulam.
+## Voltando de outra tela, o menu já aparece pronto.
 
 const INTRO := "res://scenes/intro/intro.tscn"
 const VILA := "res://scenes/vila/vila.tscn"
@@ -16,6 +17,8 @@ const TEXTO_CONFIRMAR := "Apagar o progresso e recomeçar?"
 @export var legenda_apresentacao := "apresenta"
 ## Quão escura a vila fica enquanto o apresentador aparece (0 a 1).
 @export_range(0.0, 1.0) var veu_escuro: float = 0.85
+## Tempo com a vila escura antes do apresentador começar a aparecer.
+@export_range(0.0, 3.0, 0.05) var atraso_inicial: float = 0.9
 @export_range(0.0, 3.0, 0.05) var duracao_entrada: float = 0.8
 @export_range(0.0, 6.0, 0.05) var duracao_espera: float = 1.4
 @export_range(0.0, 3.0, 0.05) var duracao_saida: float = 0.6
@@ -74,7 +77,8 @@ func _tocar_abertura() -> void:
 	%Titulo.pivot_offset = %Titulo.size / 2.0
 
 	_tween = create_tween()
-	# 1. Apresentador sobre a vila escura.
+	# 1. Um respiro com a vila escura, depois o apresentador.
+	_tween.tween_interval(atraso_inicial)
 	_tween.tween_property(%Apresentador, "modulate:a", 1.0, duracao_entrada)
 	_tween.parallel().tween_property(%ApresentaLegenda, "modulate:a", 1.0, duracao_entrada).set_delay(0.35)
 	_tween.tween_interval(duracao_espera)
@@ -113,13 +117,12 @@ func _botoes_visiveis() -> Array[Button]:
 			botoes.append(botao)
 	return botoes
 
-## Durante a abertura, qualquer tecla, clique ou botão do controle pula para o menu pronto,
-## sem acionar nenhum botão.
+## Durante a abertura, as teclas padrão de confirmar e voltar (Enter, Espaço, Esc e os
+## botões equivalentes do controle) pulam para o menu pronto, sem acionar nenhum botão.
 func _input(event: InputEvent) -> void:
 	if not _abrindo:
 		return
-	var apertou := event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton
-	if apertou and event.is_pressed() and not event.is_echo():
+	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_concluir_abertura()
 

@@ -10,6 +10,7 @@ const MADEIRA := preload("res://scenes/ui/madeira.tres")
 ## Amarelo dos títulos e destaques dos menus de madeira.
 const COR_ICONE_PAUSA := Color(1.0, 0.84, 0.5)
 const TEXTO_CONTINUAR := "Enter · Continuar  »"
+const TutorialMovimento := preload("res://scenes/ui/tutorial_movimento.gd")
 
 ## Aviso de interação vindo da vila, como "[E] Conversar com Lina":
 ## cada [..] vira uma tecla desenhada.
@@ -77,6 +78,7 @@ func _ready() -> void:
 	_calcular_maximos()
 	_montar_botao_pausa()
 	_montar_objetivo_hud()
+	_montar_tutorial()
 	_pausa = PausaOverlay.new()
 	add_child(_pausa)
 	Events.conversa_iniciada.connect(_abrir)
@@ -180,6 +182,17 @@ func _montar_objetivo_hud() -> void:
 	_painel_objetivo.add_theme_constant_override("separation", 2)
 	_cartao_objetivo.add_child(_painel_objetivo)
 
+
+## Mini tutorial de andar, só no começo de uma partida nova e uma vez por jogo aberto.
+func _montar_tutorial() -> void:
+	if TutorialMovimento.concluido or not GameState.resolvidos.is_empty() or GameState.etapa != GameState.Etapa.LIVRE:
+		return
+	var tutorial := TutorialMovimento.new()
+	tutorial.name = "TutorialMovimento"
+	tutorial.theme = rodape.theme
+	tutorial.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	tutorial.configurar(prompt)
+	add_child(tutorial)
 
 func _atualizar_objetivo() -> void:
 	if not _painel_objetivo or not _cartao_objetivo:
@@ -343,6 +356,18 @@ func _abrir(morador: ProblemaData) -> void:
 	rodape.hide()
 	_problema_aberto = morador
 	_falas.clear()
+	# Sem opções é o avô: só conversa e indica o próximo passo.
+	if morador.opcoes.is_empty():
+		if not _conversas_ouvidas.has(morador.id) and not morador.conversa.is_empty():
+			_conversas_ouvidas.append(morador.id)
+			_falas.assign(morador.conversa)
+		else:
+			_falas.append(_conselho_do_avo())
+		_hud_na_conversa = false
+		_mostrar_fala(_falas[0])
+		_botao("Continuar andando", Events.conversa_terminada.emit)
+		_tocar_cinematica.call_deferred(false)
+		return
 	match GameState.etapa:
 		GameState.Etapa.LIVRE:
 			if GameState.resolvidos.has(morador.id):
@@ -371,6 +396,21 @@ func _abrir(morador: ProblemaData) -> void:
 		_botao("Continuar andando", Events.conversa_terminada.emit)
 	# Adiado para a dica (emitida logo depois) já estar no texto.
 	_tocar_cinematica.call_deferred(com_aparelho)
+
+## O que o avô sugere fazer agora, conforme o andamento da partida.
+func _conselho_do_avo() -> String:
+	match GameState.etapa:
+		GameState.Etapa.BUSCANDO:
+			if GameState.escolhida:
+				return "Procure o %s pela aldeia. Pergunte aos outros moradores, eles sempre viram alguma coisa. Quando achar, é só clicar nele." % GameState.escolhida.objeto
+		GameState.Etapa.RETORNANDO:
+			if GameState.ativo:
+				return "Você já achou o que precisava. Agora leve até %s." % GameState.ativo.morador
+	if GameState.resolvidos.size() >= PROBLEMAS.size():
+		return "Você fez tudo o que eu pedi. Estou orgulhoso, meu neto."
+	if GameState.resolvidos.is_empty():
+		return "Ande pela aldeia e converse com o povo. Quem tem um balão sobre a cabeça precisa de ajuda. Comece por quem você quiser."
+	return "Ainda tem gente precisando de você. Procure quem tem um balão sobre a cabeça."
 
 ## Mostra uma fala no balão de diálogo. Linhas que começam com "Neto: " são do neto.
 func _mostrar_fala(linha: String) -> void:
