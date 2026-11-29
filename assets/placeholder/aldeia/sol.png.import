@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7ada2kw3jen5"
-path="res://.godot/imported/neto.png-d88ae37d0894fa1bb248ba75a8137018.ctex"
+uid="uid://bshhc05ciy5m4"
+path="res://.godot/imported/sol.png-0289b3b5525ee05e0e380971dc365f34.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/aldeia/neto.png"
-dest_files=["res://.godot/imported/neto.png-d88ae37d0894fa1bb248ba75a8137018.ctex"]
+source_file="res://assets/placeholder/aldeia/sol.png"
+dest_files=["res://.godot/imported/sol.png-0289b3b5525ee05e0e380971dc365f34.ctex"]
 
 [params]
 

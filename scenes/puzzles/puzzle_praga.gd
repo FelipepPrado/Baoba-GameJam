@@ -196,48 +196,55 @@ func _draw() -> void:
 
 
 func _desenhar_planta(centro: Vector2, vida: float) -> void:
+	centro = PixelArte.grade(centro)
 	if vida <= 0.0:
 		# Talo seco e caído.
-		draw_line(centro, centro + Vector2(6.0, -8.0), Color(0.55, 0.42, 0.25), 2.0)
-		draw_line(centro + Vector2(6.0, -8.0), centro + Vector2(12.0, -4.0), Color(0.55, 0.42, 0.25), 2.0)
+		PixelArte.linha(self, centro, centro + Vector2(6.0, -8.0), Color(0.55, 0.42, 0.25))
+		PixelArte.linha(self, centro + Vector2(6.0, -8.0), centro + Vector2(12.0, -4.0), Color(0.55, 0.42, 0.25))
 		return
 	var raio := 14.0 * (0.45 + 0.55 * vida)
 	var folha := cor_planta.darkened(0.25)
 	for k in 5:
 		var angulo := -PI * 0.5 + (k - 2) * 0.55
-		draw_circle(centro + Vector2.from_angle(angulo) * raio * 0.55, raio * 0.55, folha)
-	draw_circle(centro, raio * 0.7, cor_planta)
-	draw_circle(centro + Vector2(-raio * 0.2, -raio * 0.2), raio * 0.25, cor_planta.lightened(0.35))
+		PixelArte.circulo(self, centro + Vector2.from_angle(angulo) * raio * 0.55, raio * 0.55, folha)
+	PixelArte.circulo(self, centro, raio * 0.7, cor_planta)
+	PixelArte.circulo(self, centro + Vector2(-raio * 0.2, -raio * 0.2), raio * 0.25, cor_planta.lightened(0.35))
 	# Anel da vida: diminui enquanto a praga come.
-	draw_arc(centro, 20.0, -PI * 0.5, -PI * 0.5 + TAU * vida, 32, Color(cor_linha, 0.8), 2.0)
+	PixelArte.arco(self, centro, 20.0, -PI * 0.5, -PI * 0.5 + TAU * vida, Color(cor_linha, 0.8))
+
+
+## Gira um ponto do desenho da praga para a direção em que ela anda.
+func _no_corpo(praga: Praga, ponto: Vector2, origem: Vector2) -> Vector2:
+	return origem + ponto.rotated(praga.direcao.angle())
 
 
 func _desenhar_praga(praga: Praga) -> void:
-	var tremida := Vector2(sin(_tempo * 40.0 + praga.fase), 0.0) * 0.8 if praga.comendo else Vector2.ZERO
-	var angulo := praga.direcao.angle()
-	draw_set_transform(praga.posicao + tremida, angulo)
+	# Sem girar a tela: cada ponto é girado e vira um bloco na grade, então a
+	# praga continua em pixel art andando em qualquer direção.
+	var tremida := Vector2(roundf(sin(_tempo * 40.0 + praga.fase)) * PixelArte.TAMANHO, 0.0) if praga.comendo else Vector2.ZERO
+	var origem := PixelArte.grade(praga.posicao) + tremida
 	# Pernas claras para aparecer no fundo escuro da prancheta.
 	var perna := cor_praga.lightened(0.25)
 	for lado in [-1.0, 1.0]:
 		for k in 3:
 			var x := -5.0 + k * 5.0
 			var balanco := sin(praga.fase + k * 2.1) * 2.5
-			draw_line(Vector2(x, 0.0), Vector2(x + balanco, lado * 9.0), perna, 1.5)
-	draw_circle(Vector2(8.0, 0.0), 3.5, cor_praga.darkened(0.45))
-	draw_set_transform(praga.posicao + tremida, angulo, Vector2(1.4, 1.0))
-	draw_circle(Vector2.ZERO, 6.5, cor_praga)
-	draw_set_transform(praga.posicao + tremida, angulo)
-	draw_line(Vector2(-8.0, 0.0), Vector2(4.0, 0.0), cor_praga.darkened(0.35), 1.5)
-	draw_set_transform(Vector2.ZERO)
+			PixelArte.linha(self, _no_corpo(praga, Vector2(x, 0.0), origem), _no_corpo(praga, Vector2(x + balanco, lado * 9.0), origem), perna)
+	# Corpo comprido: duas bolas ao longo da direção, e a cabeça na frente.
+	PixelArte.circulo(self, _no_corpo(praga, Vector2(-3.0, 0.0), origem), 6.0, cor_praga)
+	PixelArte.circulo(self, _no_corpo(praga, Vector2(2.0, 0.0), origem), 6.0, cor_praga)
+	PixelArte.circulo(self, _no_corpo(praga, Vector2(8.0, 0.0), origem), 3.6, cor_praga.darkened(0.45))
+	PixelArte.linha(self, _no_corpo(praga, Vector2(-7.0, 0.0), origem), _no_corpo(praga, Vector2(3.0, 0.0), origem), cor_praga.darkened(0.35))
 
 
 func _desenhar_efeito(efeito: Efeito) -> void:
 	var t := efeito.tempo / 0.5
+	var centro := PixelArte.grade(efeito.posicao)
 	if not efeito.acerto:
-		draw_arc(efeito.posicao, 4.0 + t * 8.0, 0.0, TAU, 16, Color(cor_linha, 0.4 * (1.0 - t)), 1.0)
+		PixelArte.arco(self, centro, 4.0 + t * 8.0, 0.0, TAU, Color(cor_linha, 0.4 * (1.0 - t)))
 		return
 	var cor := Color(_cor_da_opcao(), 1.0 - t)
-	draw_arc(efeito.posicao, 6.0 + t * 18.0, 0.0, TAU, 24, cor, 2.0)
+	PixelArte.arco(self, centro, 6.0 + t * 18.0, 0.0, TAU, cor)
 	for k in 4:
 		var direcao := Vector2.from_angle(PI * 0.25 + k * PI * 0.5)
-		draw_line(efeito.posicao + direcao * (4.0 + t * 10.0), efeito.posicao + direcao * (8.0 + t * 16.0), cor, 1.5)
+		PixelArte.linha(self, centro + direcao * (4.0 + t * 10.0), centro + direcao * (8.0 + t * 16.0), cor)
