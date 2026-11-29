@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/vila/cenario.tscn" id="cenario"]
+[ext_resource type="PackedScene" path="res://scenes/efeitos_visuais/ambiencia_luminosa.tscn" id="ambiencia"]
+[ext_resource type="PackedScene" path="res://scenes/efeitos_visuais/efeitos_visuais.tscn" id="efeitos_visuais"]
 
 [node name="Paisagem" type="SubViewportContainer"]
 texture_filter = 1
@@ -17,6 +19,12 @@ render_target_update_mode = 4
 
 [node name="Cenario" parent="Tela" instance=ExtResource("cenario")]
 
+[node name="AmbienciaLuminosa" parent="Tela" instance=ExtResource("ambiencia")]
+quantidade_vagalumes = 12
+
 [node name="Camera2D" type="Camera2D" parent="Tela"]
 position = Vector2(720, 180)
 zoom = Vector2(1.25, 1.25)
+
+[node name="EfeitosVisuais" parent="Tela" instance=ExtResource("efeitos_visuais")]
+layer = 1

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/efeitos_visuais/ambiencia_luminosa.gd" id="s"]
+
+[node name="AmbienciaLuminosa" type="Node2D"]
+script = ExtResource("s")
