@@ -6,6 +6,9 @@ const AGRADECIMENTO_PADRAO := "Olhe o que construímos juntos. Obrigado pela aju
 const PREFIXO_NETO := "Neto: "
 const PREFIXO_APARELHO := "Aparelho: "
 const PROBLEMAS: Array[String] = ["irrigacao", "adubo", "praga"]
+const MADEIRA := preload("res://scenes/ui/madeira.tres")
+## Amarelo dos títulos e destaques dos menus de madeira.
+const COR_ICONE_PAUSA := Color(1.0, 0.84, 0.5)
 const TEXTO_CONTINUAR := "Enter · Continuar  »"
 
 ## Aviso de interação vindo da vila, como "[E] Conversar com Lina":
@@ -120,34 +123,28 @@ func _registrar_dica(texto: String, pista: String) -> void:
 func _montar_botao_pausa() -> void:
 	_botao_pausa = Button.new()
 	_botao_pausa.name = "BotaoPausa"
-	_botao_pausa.text = "II  P"
-	_botao_pausa.theme = ($Faixa as Control).theme
+	_botao_pausa.theme = MADEIRA
 	_botao_pausa.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_botao_pausa.focus_mode = Control.FOCUS_NONE
 	_botao_pausa.anchor_left = 1.0
 	_botao_pausa.anchor_right = 1.0
 	_botao_pausa.anchor_top = 0.0
 	_botao_pausa.anchor_bottom = 0.0
-	_botao_pausa.offset_left = -64.0
+	_botao_pausa.offset_left = -46.0
 	_botao_pausa.offset_right = -12.0
 	_botao_pausa.offset_top = 10.0
-	_botao_pausa.offset_bottom = 32.0
+	_botao_pausa.offset_bottom = 36.0
 	_botao_pausa.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_botao_pausa.add_theme_font_size_override("font_size", 10)
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.08, 0.14, 0.13, 0.72)
-	normal.border_color = Color(0.35, 0.46, 0.40, 0.85)
-	normal.set_border_width_all(1)
-	normal.content_margin_left = 7.0
-	normal.content_margin_right = 7.0
-	normal.content_margin_top = 3.0
-	normal.content_margin_bottom = 3.0
-	var realce := normal.duplicate() as StyleBoxFlat
-	realce.bg_color = Color(0.18, 0.29, 0.25, 0.92)
-	realce.border_color = Color(0.89, 0.77, 0.50, 0.95)
-	_botao_pausa.add_theme_stylebox_override("normal", normal)
-	_botao_pausa.add_theme_stylebox_override("hover", realce)
-	_botao_pausa.add_theme_stylebox_override("pressed", realce)
+	for lado in [-4.0, 1.0]:
+		var barra := ColorRect.new()
+		barra.color = COR_ICONE_PAUSA
+		barra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		barra.set_anchors_preset(Control.PRESET_CENTER)
+		barra.offset_left = lado
+		barra.offset_right = lado + 3.0
+		barra.offset_top = -5.0
+		barra.offset_bottom = 5.0
+		_botao_pausa.add_child(barra)
 	_botao_pausa.pressed.connect(func() -> void:
 		if _pode_pausar() and not _pausa.visible:
 			_pausa.abrir()

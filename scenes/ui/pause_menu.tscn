@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
+[ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="s"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 90
+process_mode = 3
+script = ExtResource("s")
+
+[node name="Veu" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.07, 0.06, 0.66)
+mouse_filter = 0
+visible = false
+
+[node name="Centro" type="CenterContainer" parent="Veu"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Painel" type="PanelContainer" parent="Veu/Centro"]
+custom_minimum_size = Vector2(220, 0)
+
+[node name="Margem" type="MarginContainer" parent="Veu/Centro/Painel"]
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Linhas" type="VBoxContainer" parent="Veu/Centro/Painel/Margem"]
+theme_override_constants/separation = 8
+
+[node name="Titulo" type="Label" parent="Veu/Centro/Painel/Margem/Linhas"]
+theme = ExtResource("tema")
+theme_type_variation = &"Titulo"
+theme_override_font_sizes/font_size = 22
+text = "Pausado"
+horizontal_alignment = 1
+
+[node name="Continuar" type="Button" parent="Veu/Centro/Painel/Margem/Linhas"]
+unique_name_in_owner = true
+theme = ExtResource("tema")
+text = "Continuar"
+
+[node name="Configuracoes" type="Button" parent="Veu/Centro/Painel/Margem/Linhas"]
+unique_name_in_owner = true
+theme = ExtResource("tema")
+text = "Configurações"
+
+[node name="MenuPrincipal" type="Button" parent="Veu/Centro/Painel/Margem/Linhas"]
+unique_name_in_owner = true
+theme = ExtResource("tema")
+text = "Menu principal"
+
+[node name="Botao" type="Button" parent="."]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 32.0
+theme = ExtResource("tema")
+text = "❚❚"
