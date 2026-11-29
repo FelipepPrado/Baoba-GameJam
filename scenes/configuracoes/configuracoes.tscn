@@ -137,6 +137,31 @@ text = "À sombra da Grande Árvore."
 horizontal_alignment = 1
 autowrap_mode = 3
 
+[node name="LegendaEfeitos" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+theme_type_variation = &"Legenda"
+text = "Efeitos visuais"
+
+[node name="Efeitos" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Linhas"]
+theme_override_constants/separation = 8
+
+[node name="EfeitosAnterior" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas/Efeitos"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+text = "‹"
+
+[node name="EfeitosValor" type="Label" parent="Rolagem/Centro/Painel/Margem/Linhas/Efeitos"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Completos"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EfeitosProximo" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas/Efeitos"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+text = "›"
+
 [node name="Voltar" type="Button" parent="Rolagem/Centro/Painel/Margem/Linhas"]
 unique_name_in_owner = true
 text = "Voltar"

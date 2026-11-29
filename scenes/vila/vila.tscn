@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://scenes/local_de_construcao/local_de_construcao.tscn" id="local_de_construcao"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ui.tscn" id="ui"]
 [ext_resource type="PackedScene" path="res://scenes/folhas/folhas.tscn" id="folhas"]
+[ext_resource type="PackedScene" path="res://scenes/efeitos_visuais/efeitos_visuais.tscn" id="efeitos_visuais"]
+[ext_resource type="PackedScene" path="res://scenes/efeitos_visuais/ambiencia_luminosa.tscn" id="ambiencia"]
 [ext_resource type="Resource" path="res://resources/problemas/irrigacao.tres" id="irrigacao"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/irrigacao.tres" id="irrigacao_quadros"]
 [ext_resource type="Resource" path="res://resources/problemas/adubo.tres" id="adubo"]
@@ -23,9 +25,8 @@
 [ext_resource type="Script" path="res://scenes/vila/ciclo_do_ceu.gd" id="ciclo"]
 [ext_resource type="Script" path="res://resources/fase_do_ceu.gd" id="fase_do_ceu"]
 [ext_resource type="Resource" path="res://resources/ceu/0_manha.tres" id="ceu0"]
-[ext_resource type="Resource" path="res://resources/ceu/1_tarde.tres" id="ceu1"]
 [ext_resource type="Resource" path="res://resources/ceu/2_por_do_sol.tres" id="ceu2"]
-[ext_resource type="Resource" path="res://resources/ceu/3_anoitecer.tres" id="ceu3"]
+[ext_resource type="Resource" path="res://resources/ceu/4_noite.tres" id="ceu4"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/iscas/moita.png" id="isca_moita"]
 [ext_resource type="Texture2D" path="res://assets/sprites/iscas/vaso.png" id="isca_vaso"]
@@ -122,6 +123,8 @@ position = Vector2(128, 275)
 [node name="Atmosfera" type="Node2D" parent="."]
 script = ExtResource("atmosfera")
 
+[node name="AmbienciaLuminosa" parent="." instance=ExtResource("ambiencia")]
+
 [node name="EfeitosSonoros" type="Node" parent="."]
 script = ExtResource("sfx")
 
@@ -191,9 +194,11 @@ falas = PackedStringArray("Caixa de energia selada pela ferrugem. O aparelho no 
 
 [node name="CicloDoCeu" type="Node" parent="."]
 script = ExtResource("ciclo")
-fases = Array[ExtResource("fase_do_ceu")]([ExtResource("ceu0"), ExtResource("ceu1"), ExtResource("ceu2"), ExtResource("ceu3")])
+fases = Array[ExtResource("fase_do_ceu")]([ExtResource("ceu0"), ExtResource("ceu2"), ExtResource("ceu4"), ExtResource("ceu4")])
 
 [node name="Folhas" parent="." instance=ExtResource("folhas")]
+
+[node name="EfeitosVisuais" parent="." instance=ExtResource("efeitos_visuais")]
 
 [node name="UI" parent="." instance=ExtResource("ui")]
 

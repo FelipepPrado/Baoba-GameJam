@@ -9,6 +9,7 @@ const TEMA := preload("res://scenes/ui/aldeia.tres")
 
 var _comandos_valor: Label
 var _letra_valor: Label
+var _efeitos_valor: Label
 var _volume_slider: HSlider
 var _volume_valor: Label
 var _mudo_btn: Button
@@ -87,6 +88,21 @@ func _ready() -> void:
 	linha_letra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grade.add_child(linha_letra)
 
+	# Efeitos
+	grade.add_child(_rotulo("Efeitos"))
+	var linha_fx := HBoxContainer.new()
+	linha_fx.add_theme_constant_override("separation", 6)
+	var fx_ant := _botao("<", _mudar_efeitos.bind(-1))
+	_efeitos_valor = _rotulo("")
+	_efeitos_valor.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_efeitos_valor.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var fx_prox := _botao(">", _mudar_efeitos.bind(1))
+	linha_fx.add_child(fx_ant)
+	linha_fx.add_child(_efeitos_valor)
+	linha_fx.add_child(fx_prox)
+	linha_fx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grade.add_child(linha_fx)
+
 	# Volume
 	grade.add_child(_rotulo("Volume"))
 	var linha_vol := HBoxContainer.new()
@@ -155,6 +171,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _atualizar() -> void:
 	_comandos_valor.text = Opcoes.NOMES_COMANDOS[Opcoes.comandos]
 	_letra_valor.text = Opcoes.NOMES_LETRA[Opcoes.letra]
+	_efeitos_valor.text = Opcoes.NOMES_EFEITOS[Opcoes.efeitos]
 	_volume_slider.set_value_no_signal(Opcoes.volume)
 	_volume_valor.text = "%d%%" % roundi(Opcoes.volume * 100.0)
 	_mudo_btn.text = "Som desligado" if Opcoes.mudo else "Som ligado"
@@ -169,6 +186,12 @@ func _mudar_comandos(passo: int) -> void:
 func _mudar_letra(passo: int) -> void:
 	var total := Opcoes.NOMES_LETRA.size()
 	Opcoes.definir_letra(((Opcoes.letra + passo + total) % total) as Opcoes.Letra)
+	_atualizar()
+
+
+func _mudar_efeitos(passo: int) -> void:
+	var total := Opcoes.NOMES_EFEITOS.size()
+	Opcoes.definir_efeitos(((Opcoes.efeitos + passo + total) % total) as Opcoes.Efeitos)
 	_atualizar()
 
 

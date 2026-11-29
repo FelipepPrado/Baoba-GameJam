@@ -12,6 +12,15 @@
 [ext_resource type="Texture2D" path="res://assets/tiles/vila/chao.png" id="terra"]
 [ext_resource type="Texture2D" path="res://assets/tiles/vila/grama.png" id="grama"]
 [ext_resource type="PackedScene" path="res://scenes/vila/rio.tscn" id="rio"]
+[ext_resource type="Shader" path="res://scenes/vila/vento_grama.gdshader" id="vento_grama"]
+[ext_resource type="Shader" path="res://scenes/efeitos_visuais/raios_de_luz.gdshader" id="sh_raios"]
+[ext_resource type="Script" path="res://scenes/efeitos_visuais/raios_de_luz.gd" id="sc_raios"]
+
+[sub_resource type="ShaderMaterial" id="mat_grama"]
+shader = ExtResource("vento_grama")
+
+[sub_resource type="ShaderMaterial" id="mat_raios"]
+shader = ExtResource("sh_raios")
 
 [node name="Cenario" type="Node2D"]
 script = ExtResource("cenario")
@@ -92,6 +101,12 @@ camada_no_figma = "House1 1, House3 1, House2 1, House1_Flower 1"
 [node name="Marcos" type="Node2D" parent="."]
 script = ExtResource("camada")
 
+[node name="RaiosDeLuz" type="Polygon2D" parent="."]
+z_index = 1
+material = SubResource("mat_raios")
+polygon = PackedVector2Array(-240, -140, 1760, -140, 1760, 310, -240, 310)
+script = ExtResource("sc_raios")
+
 [node name="Grama" type="Node2D" parent="."]
 position = Vector2(0, 267.8)
 scale = Vector2(1.2, 1.2)
@@ -100,6 +115,7 @@ camada_no_figma = "GrassNew 1"
 na_frente = true
 
 [node name="Arte" type="Sprite2D" parent="Grama"]
+material = SubResource("mat_grama")
 texture_repeat = 2
 texture = ExtResource("grama")
 centered = false

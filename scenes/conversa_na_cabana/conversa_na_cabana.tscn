@@ -7,6 +7,8 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/neto.tres" id="neto"]
 [ext_resource type="FontFile" path="res://assets/fonts/pixelify_sans.ttf" id="pixel"]
 [ext_resource type="FontFile" path="res://assets/fonts/silkscreen.ttf" id="silk"]
+[ext_resource type="PackedScene" path="res://scenes/efeitos_visuais/ambiencia_luminosa.tscn" id="ambiencia"]
+[ext_resource type="PackedScene" path="res://scenes/efeitos_visuais/efeitos_visuais.tscn" id="efeitos_visuais"]
 
 [sub_resource type="StyleBoxFlat" id="balao"]
 content_margin_left = 7.0
@@ -63,7 +65,13 @@ flip_h = true
 position = Vector2(518, 208)
 zoom = Vector2(2.5, 2.5)
 
+[node name="AmbienciaLuminosa" parent="." instance=ExtResource("ambiencia")]
+
+[node name="EfeitosVisuais" parent="." instance=ExtResource("efeitos_visuais")]
+layer = 1
+
 [node name="Falas" type="CanvasLayer" parent="."]
+layer = 2
 
 [node name="Balao" type="Control" parent="Falas"]
 unique_name_in_owner = true
