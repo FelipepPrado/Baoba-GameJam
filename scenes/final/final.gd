@@ -12,6 +12,8 @@ const PROBLEMAS_ORDEM: Array[String] = ["irrigacao", "adubo", "praga"]
 
 @export var limite_equilibrio := 10
 @export var satisfacao_minima := 28
+@export var fase_final: FaseDoCeu = preload("res://resources/ceu/4_noite.tres")
+@export var cor_personagens := Color(0.78, 0.82, 0.9, 1.0)
 
 @export_group("Falas")
 @export var falas_orgulhoso: Array[String] = [
@@ -43,6 +45,7 @@ var _resumo_aberto := false
 
 
 func _ready() -> void:
+	_aplicar_noite()
 	GameState.limpar_progresso()
 	var tipo := _tipo_do_final()
 	_aplicar_clima_final(tipo)
@@ -50,11 +53,17 @@ func _ready() -> void:
 	await tocar(_falas_do_final(tipo))
 	_mostrar_resumo(tipo, descobertos)
 
-
 func _unhandled_input(event: InputEvent) -> void:
 	if _resumo_aberto:
 		return
 	super._unhandled_input(event)
+
+
+func _aplicar_noite() -> void:
+	for camada: CamadaDoCenario in get_tree().get_nodes_in_group(CamadaDoCenario.GRUPO):
+		camada.modulate = fase_final.cor(camada.luz)
+	avo.modulate = cor_personagens
+	neto.modulate = cor_personagens
 
 
 func _tipo_do_final() -> String:
