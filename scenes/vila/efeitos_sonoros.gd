@@ -71,7 +71,10 @@ func _ready() -> void:
 	add_to_group("sfx")
 	for i in range(10):
 		var player := AudioStreamPlayer.new()
-		player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
+		# Na web sem threads, o modo stream mistura o som na thread principal: um clique que
+		# troca de tela trava essa thread e o som some. O modo padrão da web (sample) toca
+		# direto no navegador; no desktop o padrão continua sendo stream.
+		player.playback_type = AudioServer.PLAYBACK_TYPE_DEFAULT
 		player.bus = Opcoes.BARRAMENTO_EFEITOS
 		add_child(player)
 		_canais.append(player)
