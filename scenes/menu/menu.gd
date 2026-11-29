@@ -13,7 +13,7 @@ const CONFIGURACOES := "res://scenes/configuracoes/configuracoes.tscn"
 const TEXTO_CONFIRMAR := "Apagar o progresso e recomeçar?"
 
 @export_group("Abertura")
-@export var apresentador := "Game Jam Cuca"
+@export var apresentador := "Command"
 @export var legenda_apresentacao := "apresenta"
 ## Quão escura a vila fica enquanto o apresentador aparece (0 a 1).
 @export_range(0.0, 1.0) var veu_escuro: float = 0.85

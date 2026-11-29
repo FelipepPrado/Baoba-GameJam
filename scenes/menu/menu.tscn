@@ -104,7 +104,7 @@ theme_override_constants/separation = 10
 [node name="Apresentador" type="Label" parent="Apresentacao/Linhas"]
 unique_name_in_owner = true
 theme_type_variation = &"Titulo"
-text = "Game Jam Cuca"
+text = "Command"
 horizontal_alignment = 1
 
 [node name="ApresentaLegenda" type="Label" parent="Apresentacao/Linhas"]

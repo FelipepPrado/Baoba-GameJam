@@ -76,6 +76,6 @@ autowrap_mode = 3
 
 [node name="Nota" type="Label" parent="Centro/Painel/Margem/Linhas"]
 theme_type_variation = &"Legenda"
-text = "Game jam de 24 horas  ·  Feito em Godot 4.7"
+text = "Game Jam Horizonte Digital  ·  Feito em Godot 4.7"
 horizontal_alignment = 1
 autowrap_mode = 3
