@@ -20,6 +20,7 @@ script = ExtResource("s")
 [node name="Paisagem" parent="." instance=ExtResource("paisagem")]
 
 [node name="Veu" type="ColorRect" parent="."]
+unique_name_in_owner = true
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.03, 0.07, 0.06, 0.42)
@@ -39,10 +40,11 @@ mouse_filter = 2
 theme_override_constants/separation = 4
 
 [node name="Titulo" type="Label" parent="Margem/Coluna"]
+unique_name_in_owner = true
 theme_type_variation = &"Titulo"
 theme_override_colors/font_color = Color(0.98, 0.93, 0.76, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.07, 1)
-theme_override_colors/font_shadow_color = Color(0.04, 0.08, 0.07, 0.75)
+theme_override_colors/font_outline_color = Color(0.2, 0.10980392, 0.050980393, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.10980392, 0.050980393, 0.7490196)
 theme_override_constants/outline_size = 14
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 5
@@ -87,6 +89,29 @@ unique_name_in_owner = true
 size_flags_horizontal = 4
 theme_type_variation = &"BotaoTexto"
 text = "Créditos"
+
+[node name="Apresentacao" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Linhas" type="VBoxContainer" parent="Apresentacao"]
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Apresentador" type="Label" parent="Apresentacao/Linhas"]
+unique_name_in_owner = true
+theme_type_variation = &"Titulo"
+text = "Game Jam Cuca"
+horizontal_alignment = 1
+
+[node name="ApresentaLegenda" type="Label" parent="Apresentacao/Linhas"]
+unique_name_in_owner = true
+theme_type_variation = &"Legenda"
+text = "apresenta"
+horizontal_alignment = 1
 
 [node name="MarcadorEsquerdo" type="Control" parent="."]
 unique_name_in_owner = true

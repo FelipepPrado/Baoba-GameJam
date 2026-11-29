@@ -3,7 +3,7 @@ extends CamadaDoCenario
 ## A Grande Árvore é a camada "Big_Tree 1" do cenário. Vive no mundo, como em
 ## Kingdom: o zoom da câmera a aumenta junto com o resto da vila. A paralaxe
 ## horizontal vem de CamadaDoCenario; a altura do solo é position.y e o
-## tamanho é scale, ambos no nó GrandeArvore de cenario.tscn.
+## tamanho é scale, ambos no nó raiz de grande_arvore.tscn (vale para todas as cenas).
 ## Quanto a copa balança com o vento (radianos). Árvore gigante: bem pouco.
 @export_range(0.0, 0.05) var balanco := 0.002
 @export_group("Névoa")

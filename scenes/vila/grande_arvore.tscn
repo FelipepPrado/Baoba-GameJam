@@ -8,8 +8,8 @@
 shader = ExtResource("nevoa")
 
 [node name="GrandeArvore" type="Node2D"]
-position = Vector2(720, 370)
-scale = Vector2(2, 2)
+position = Vector2(720, 382)
+scale = Vector2(1.85, 1.85)
 script = ExtResource("arvore")
 camada_no_figma = "Big_Tree 1"
 luz = 2

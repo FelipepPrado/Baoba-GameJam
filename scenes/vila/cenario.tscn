@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://scenes/vila/cenario.gd" id="cenario"]
 [ext_resource type="Script" path="res://scenes/vila/camada_do_cenario.gd" id="camada"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/horizonte_sem_nuvens.png" id="ceu"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/nuvens.png" id="nuvens"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/nuvens_frente.png" id="nuvens_frente"]
 [ext_resource type="Script" path="res://scenes/vila/nuvem.gd" id="nuvem_script"]
@@ -18,12 +17,24 @@
 [ext_resource type="Shader" path="res://scenes/vila/vento_grama.gdshader" id="vento_grama"]
 [ext_resource type="Shader" path="res://scenes/efeitos_visuais/raios_de_luz.gdshader" id="sh_raios"]
 [ext_resource type="Script" path="res://scenes/efeitos_visuais/raios_de_luz.gd" id="sc_raios"]
+[ext_resource type="Script" path="res://scenes/vila/atmosfera.gd" id="atmosfera"]
+[ext_resource type="PackedScene" path="res://scenes/folhas/folhas.tscn" id="folhas"]
 
 [sub_resource type="ShaderMaterial" id="mat_grama"]
 shader = ExtResource("vento_grama")
 
 [sub_resource type="ShaderMaterial" id="mat_raios"]
 shader = ExtResource("sh_raios")
+
+[sub_resource type="Gradient" id="ceu_gradiente"]
+offsets = PackedFloat32Array(0.0, 0.15, 0.27, 0.36, 0.43, 0.49, 0.55, 1.0)
+colors = PackedColorArray(0.322, 0.588, 0.902, 1, 0.384, 0.639, 0.918, 1, 0.49, 0.702, 0.902, 1, 0.612, 0.784, 0.91, 1, 0.737, 0.867, 0.91, 1, 0.863, 0.925, 0.875, 1, 0.945, 0.965, 0.863, 1, 0.945, 0.965, 0.863, 1)
+
+[sub_resource type="GradientTexture2D" id="ceu_textura"]
+gradient = SubResource("ceu_gradiente")
+width = 1
+height = 72
+fill_to = Vector2(0, 1)
 
 [node name="Cenario" type="Node2D"]
 script = ExtResource("cenario")
@@ -35,7 +46,8 @@ luz = 0
 paralaxe = 0.03
 
 [node name="Arte" type="Sprite2D" parent="Ceu"]
-texture = ExtResource("ceu")
+scale = Vector2(1440, 5)
+texture = SubResource("ceu_textura")
 
 [node name="Sol" type="Sprite2D" parent="Ceu" groups=["sol"]]
 position = Vector2(100, -30)
@@ -204,3 +216,8 @@ script = ExtResource("camada")
 na_frente = true
 
 [node name="Arte" parent="Rio" instance=ExtResource("rio")]
+
+[node name="Atmosfera" type="Node2D" parent="."]
+script = ExtResource("atmosfera")
+
+[node name="Folhas" parent="." instance=ExtResource("folhas")]

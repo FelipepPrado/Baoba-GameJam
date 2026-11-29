@@ -57,10 +57,9 @@ theme_override_constants/separation = 14
 [node name="Cabecalho" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz"]
 theme_override_constants/separation = 8
 
-[node name="Fechar" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(30, 30)
-text = "X"
+[node name="Espaco" type="Control" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(30, 0)
 
 [node name="PlacaTitulo" type="PanelContainer" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
 layout_mode = 2
@@ -73,9 +72,10 @@ theme_type_variation = &"Titulo"
 text = "Configurações"
 horizontal_alignment = 1
 
-[node name="Espaco" type="Control" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
-layout_mode = 2
-custom_minimum_size = Vector2(30, 0)
+[node name="Fechar" type="Button" parent="Rolagem/Centro/Painel/Margem/Raiz/Cabecalho"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 30)
+text = "X"
 
 [node name="Abas" type="HBoxContainer" parent="Rolagem/Centro/Painel/Margem/Raiz"]
 theme_override_constants/separation = 6

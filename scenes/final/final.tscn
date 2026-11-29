@@ -10,6 +10,7 @@ letras_por_segundo = 24.0
 pausa_depois = 2.0
 
 [node name="Arte" parent="Cenario/Ceu"]
+scale = Vector2(1, 1)
 texture = ExtResource("ceu_noturno")
 
 [node name="Sol" parent="Cenario/Ceu"]

@@ -1,4 +1,62 @@
-[gd_resource type="Theme" load_steps=8 format=3]
+[gd_resource type="Theme" format=3 uid="uid://cg84ll71yui5d"]
+
+[sub_resource type="StyleBoxFlat" id="madeira_foco"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.78, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="madeira_realce"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.52, 0.34, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.95, 0.78, 0.45, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="madeira_botao"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.33, 0.2, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.2, 0.11, 0.05, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="madeira_trilho_cheio"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.95, 0.78, 0.45, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="madeira_trilho"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.2, 0.11, 0.05, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="madeira_painel"]
 content_margin_left = 6.0
@@ -19,64 +77,6 @@ shadow_color = Color(0, 0, 0, 0.45)
 shadow_size = 6
 shadow_offset = Vector2(0, 4)
 
-[sub_resource type="StyleBoxFlat" id="madeira_botao"]
-content_margin_left = 10.0
-content_margin_top = 6.0
-content_margin_right = 10.0
-content_margin_bottom = 7.0
-bg_color = Color(0.33, 0.2, 0.1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-border_color = Color(0.2, 0.11, 0.05, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="madeira_realce"]
-content_margin_left = 10.0
-content_margin_top = 6.0
-content_margin_right = 10.0
-content_margin_bottom = 7.0
-bg_color = Color(0.52, 0.34, 0.18, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-border_color = Color(0.95, 0.78, 0.45, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="madeira_foco"]
-draw_center = false
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.95, 0.78, 0.45, 1)
-
-[sub_resource type="StyleBoxFlat" id="madeira_trilho"]
-content_margin_top = 3.0
-content_margin_bottom = 3.0
-bg_color = Color(0.2, 0.11, 0.05, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="madeira_trilho_cheio"]
-content_margin_top = 3.0
-content_margin_bottom = 3.0
-bg_color = Color(0.95, 0.78, 0.45, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
 [sub_resource type="StyleBoxFlat" id="madeira_placa"]
 content_margin_left = 18.0
 content_margin_top = 4.0
@@ -95,8 +95,8 @@ corner_radius_bottom_left = 3
 
 [resource]
 Button/colors/font_color = Color(0.98, 0.9, 0.7, 1)
-Button/colors/font_pressed_color = Color(1, 0.86, 0.5, 1)
 Button/colors/font_hover_color = Color(1, 0.86, 0.5, 1)
+Button/colors/font_pressed_color = Color(1, 0.86, 0.5, 1)
 Button/styles/focus = SubResource("madeira_foco")
 Button/styles/hover = SubResource("madeira_realce")
 Button/styles/normal = SubResource("madeira_botao")
