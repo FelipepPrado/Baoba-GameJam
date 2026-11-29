@@ -185,6 +185,7 @@ layout_mode = 2
 text = "Volume geral"
 
 [node name="Volume" type="HSlider" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaVolume"]
+texture_filter = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -209,6 +210,7 @@ layout_mode = 2
 text = "Música"
 
 [node name="VolumeMusica" type="HSlider" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaMusica"]
+texture_filter = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -233,6 +235,7 @@ layout_mode = 2
 text = "Efeitos sonoros"
 
 [node name="VolumeEfeitos" type="HSlider" parent="Rolagem/Centro/Painel/Margem/Raiz/ConteudoSom/LinhaEfeitos"]
+texture_filter = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

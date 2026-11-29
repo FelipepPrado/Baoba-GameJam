@@ -1,5 +1,10 @@
 [gd_resource type="Theme" format=3 uid="uid://cg84ll71yui5d"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/slider/trilho.png" id="slider_trilho"]
+[ext_resource type="Texture2D" path="res://assets/ui/slider/preenchido.png" id="slider_preenchido"]
+[ext_resource type="Texture2D" path="res://assets/ui/slider/folha.png" id="slider_folha"]
+[ext_resource type="Texture2D" path="res://assets/ui/slider/folha_realce.png" id="slider_folha_realce"]
+
 [sub_resource type="StyleBoxFlat" id="madeira_foco"]
 draw_center = false
 border_width_left = 1
@@ -93,6 +98,26 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+
+[sub_resource type="StyleBoxEmpty" id="placa_sem_fundo"]
+[sub_resource type="StyleBoxTexture" id="pixel_trilho"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("slider_trilho")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="pixel_preenchido"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("slider_preenchido")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
 [resource]
 Button/colors/font_color = Color(0.98, 0.9, 0.7, 1)
 Button/colors/font_hover_color = Color(1, 0.86, 0.5, 1)
@@ -101,9 +126,11 @@ Button/styles/focus = SubResource("madeira_foco")
 Button/styles/hover = SubResource("madeira_realce")
 Button/styles/normal = SubResource("madeira_botao")
 Button/styles/pressed = SubResource("madeira_realce")
-HSlider/styles/grabber_area = SubResource("madeira_trilho_cheio")
-HSlider/styles/grabber_area_highlight = SubResource("madeira_trilho_cheio")
-HSlider/styles/slider = SubResource("madeira_trilho")
+HSlider/icons/grabber = ExtResource("slider_folha")
+HSlider/icons/grabber_highlight = ExtResource("slider_folha_realce")
+HSlider/styles/grabber_area = SubResource("pixel_preenchido")
+HSlider/styles/grabber_area_highlight = SubResource("pixel_preenchido")
+HSlider/styles/slider = SubResource("pixel_trilho")
 Label/colors/font_color = Color(0.98, 0.92, 0.78, 1)
 Label/colors/font_shadow_color = Color(0.18, 0.1, 0.04, 0.8)
 Label/constants/shadow_offset_x = 1
@@ -113,6 +140,6 @@ Legenda/colors/font_color = Color(1, 0.84, 0.5, 1)
 Legenda/font_sizes/font_size = 13
 PanelContainer/styles/panel = SubResource("madeira_painel")
 Placa/base_type = &"PanelContainer"
-Placa/styles/panel = SubResource("madeira_placa")
+Placa/styles/panel = SubResource("placa_sem_fundo")
 Titulo/base_type = &"Label"
 Titulo/font_sizes/font_size = 24
