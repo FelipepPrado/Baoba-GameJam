@@ -1,14 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/conversa_na_cabana/conversa_na_cabana.gd" id="s"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/horizonte.png" id="ceu"]
-[ext_resource type="PackedScene" path="res://scenes/vila/bosque.tscn" id="bosque"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/tronco.png" id="tronco"]
-[ext_resource type="PackedScene" path="res://scenes/vila/rio.tscn" id="rio"]
+[ext_resource type="PackedScene" path="res://scenes/vila/cenario.tscn" id="cenario"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/avo.tres" id="avo"]
-[ext_resource type="Texture2D" path="res://assets/tiles/vila/grama.png" id="grama"]
-[ext_resource type="Texture2D" path="res://assets/tiles/vila/chao.png" id="chao"]
-[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_1.png" id="casa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_1_flores.png" id="casa"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/neto.tres" id="neto"]
 
 [sub_resource type="StyleBoxFlat" id="balao"]
@@ -30,35 +25,23 @@ corner_radius_bottom_left = 4
 [node name="ConversaNaCabana" type="Node2D"]
 script = ExtResource("s")
 
-[node name="Ceu" type="Sprite2D" parent="."]
-z_index = -5
-texture = ExtResource("ceu")
-centered = false
+[node name="Cenario" parent="." instance=ExtResource("cenario")]
 
-[node name="Bosque" parent="." instance=ExtResource("bosque")]
-position = Vector2(0, 6)
+[node name="Ceu" parent="Cenario"]
+paralaxe = 1.0
 
-[node name="Tronco" type="Sprite2D" parent="."]
-position = Vector2(655, 160)
-texture = ExtResource("tronco")
+[node name="GrandeArvore" parent="Cenario"]
+position = Vector2(1535, 370)
+centro_da_aldeia = 1535.0
 
-[node name="Rio" parent="." instance=ExtResource("rio")]
-position = Vector2(0, 305.4)
-
-[node name="Chao" type="Sprite2D" parent="."]
-position = Vector2(0, 281)
-scale = Vector2(1.2, 1.2)
-texture = ExtResource("chao")
-centered = false
-
-[node name="Cabana" type="Sprite2D" parent="."]
-position = Vector2(449.9, 198.2)
+[node name="Cabana" type="Sprite2D" parent="Cenario/Casas"]
+position = Vector2(449.9, 192.2)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("casa")
 centered = false
 
 [node name="Avo" type="AnimatedSprite2D" parent="."]
-position = Vector2(492, 279)
+position = Vector2(492, 273)
 scale = Vector2(1.2, 1.2)
 sprite_frames = ExtResource("avo")
 animation = &"idle"
@@ -66,7 +49,7 @@ autoplay = "idle"
 offset = Vector2(0, -16)
 
 [node name="Neto" type="AnimatedSprite2D" parent="."]
-position = Vector2(532, 279)
+position = Vector2(532, 273)
 scale = Vector2(1.2, 1.2)
 sprite_frames = ExtResource("neto")
 animation = &"idle"
@@ -74,14 +57,8 @@ autoplay = "idle"
 offset = Vector2(0, -16)
 flip_h = true
 
-[node name="Grama" type="Sprite2D" parent="."]
-position = Vector2(0, 269)
-scale = Vector2(1.2, 1.2)
-texture = ExtResource("grama")
-centered = false
-
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(518, 214)
+position = Vector2(518, 208)
 zoom = Vector2(2.5, 2.5)
 
 [node name="Falas" type="CanvasLayer" parent="."]
@@ -120,3 +97,5 @@ layout_mode = 0
 theme_override_colors/font_color = Color(0.42, 0.34, 0.24, 1)
 theme_override_font_sizes/font_size = 7
 text = "▼"
+
+[editable path="Cenario"]

@@ -4,7 +4,7 @@ Os PNGs em `placeholder/aldeia/` usam pixels inteiros. As cenas e os recursos da
 
 | Uso | Arquivo ou série | Tamanho | Estado |
 | --- | --- | --- | --- |
-| Vila com poço a oeste, pedra ao centro e cestos a leste | vila.png | 1440×360 | Provisório |
+| Vila com poço a oeste, pedra ao centro e cestos a leste (sem uso; os menus mostram `paisagem.tscn`) | vila.png | 1440×360 | Substituído |
 | Planos da vila, com marcos de busca à frente da árvore | horizonte.png, aldeia_frente.png | 1440×360 | Provisório |
 | Montanhas que cobrem a base da árvore | montanhas.png | 1440×360 | Provisório |
 | Tronco da Grande Árvore | tronco.png | 110×230 | Provisório |
@@ -20,18 +20,26 @@ Ao mudar a silhueta de um objeto ou sua posição na vila, atualize as pistas co
 
 ## Vila — arte do Figma
 
-As camadas abaixo vieram da página `Assets` do arquivo `GJ - Design`, no projeto Game Jam do Figma. São PNGs em 1x com filtro Nearest. O chão e a grama se repetem para cobrir os 1440 px do mapa. O bosque usa três planos com paralaxe na vila e na cabana. O rio e os três marcos das pistas continuam como regiões da arte provisória até receberem arte própria.
+As camadas abaixo vieram da página `Assets` do arquivo `GJ - Design`, no projeto Game Jam do Figma, e foram conferidas com o Figma em 28/11/2026. São PNGs em 1x com filtro Nearest. Todas ficam em `scenes/vila/cenario.tscn`, um nó `CamadaDoCenario` por camada, na mesma ordem do painel do Figma (de baixo para cima). O chão e a grama se repetem por `region` para cobrir os 1440 px do mapa. Camadas ocultas no Figma ficam com `visible = false`. O céu, as montanhas, o rio e os três marcos das pistas continuam como arte provisória até receberem arte própria.
 
-| Camada | Arquivo | Tamanho | Estado |
-| --- | --- | --- | --- |
-| Grass 1 | `tiles/vila/grama.png` | 818×20 | Figma |
-| Ground 1 | `tiles/vila/chao.png` | 817×32 | Figma |
-| House2 1 | `sprites/vila/casa_2.png` | 121×69 | Figma |
-| House1 1 | `sprites/vila/casa_1.png` | 121×69 | Figma |
-| House3 1 | `sprites/vila/casa_3.png` | 149×79 | Figma |
-| Tree_Pdistant 1 | `sprites/vila/arvores_distantes.png` | 1440×210 | Figma |
-| Tree_Pmedium 1 | `sprites/vila/arvores_medias.png` | 1440×179 | Figma |
-| Tree_Pclose 1 | `sprites/vila/arvores_proximas.png` | 1440×167 | Figma |
+| Ordem | Camada no Figma | Nó em Cenario | Arquivo | Tamanho | Estado |
+| --- | --- | --- | --- | --- | --- |
+| — | — | Ceu | `placeholder/aldeia/horizonte.png` | 1440×360 | Provisório |
+| — | — | Montanhas | `placeholder/aldeia/montanhas.png` | 1440×360 | Provisório |
+| 1 | Tree_Pdistant 1 (oculta) | ArvoresDistantes | `sprites/vila/arvores_distantes.png` | 1440×210 | Figma |
+| 2 | Tree_Pmedium 1 (oculta) | ArvoresMedias | `sprites/vila/arvores_medias.png` | 1440×179 | Figma |
+| 3 | Big_Tree 1 | GrandeArvore | `sprites/vila/grande_arvore.png` | 336×283 | Figma |
+| 4 | Tree_Pclose 1 | ArvoresProximas | `sprites/vila/arvores_proximas.png` | 1440×167 | Figma |
+| 5 | Ground 1 | Chao | `tiles/vila/chao.png` | 817×32 | Figma |
+| 6 | House1 1 | Casas | `sprites/vila/casa_1.png` | 121×69 | Figma |
+| 7 | House3 1 | Casas | `sprites/vila/casa_3.png` | 149×79 | Figma |
+| 8 | House2 1 | Casas | `sprites/vila/casa_2.png` | 121×69 | Figma |
+| 9 | House1_Flower 1 | Casas | `sprites/vila/casa_1_flores.png` | 121×69 | Figma |
+| — | — | Marcos | `placeholder/aldeia/aldeia_frente.png` (regiões) | — | Provisório |
+| 10 | GrassNew 1 | Grama | `tiles/vila/grama.png` | 818×13 | Figma |
+| — | — | Rio | `placeholder/aldeia/aldeia_frente.png` (região) | 1440×55 | Provisório |
+
+`Grass 1` (818×20) está oculta no Figma e foi substituída por `GrassNew 1`.
 
 ## Interface
 

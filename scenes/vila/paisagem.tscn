@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/vila/cenario.tscn" id="cenario"]
+
+[node name="Paisagem" type="SubViewportContainer"]
+texture_filter = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+stretch = true
+
+[node name="Tela" type="SubViewport" parent="."]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(720, 450)
+render_target_update_mode = 4
+
+[node name="Cenario" parent="Tela" instance=ExtResource("cenario")]
+
+[node name="Camera2D" type="Camera2D" parent="Tela"]
+position = Vector2(720, 180)
+zoom = Vector2(1.25, 1.25)

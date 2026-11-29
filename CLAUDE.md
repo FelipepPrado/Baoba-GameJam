@@ -61,17 +61,20 @@ Os finais são decididos em `final.gd`, com limites `@export` (provisórios: 15 
 - **Puzzles da entrega:** `scenes/puzzles/puzzle_<problema>.tscn`, raiz estendendo `Puzzle` (`comecar(opcao)`, sinais `resolvido` e `status_mudou`). Cada `ProblemaData` aponta para o seu em `puzzle`. O `PuzzleOverlay` da UI mostra o puzzle quando sai `Events.puzzle_iniciado`; ao terminar, emite `Events.puzzle_resolvido` e a vila chama `GameState.construir()`.
 - **Dados:** um `ProblemaData.tres` por problema, com 3 `OpcaoData`. Os três problemas usam as mesmas cenas; só os dados mudam.
 - **Calibragem:** tudo o que ainda vai ser ajustado é `@export` (valores das opções, posição dos 9 objetos, limites dos finais). Não coloque esses números fixos no código.
-- **Grande Árvore:** a copa ultrapassa a largura da tela, com o tronco parcialmente coberto pelas montanhas. A árvore acompanha todo o zoom da câmera e se desloca horizontalmente em paralaxe. Ajuste `paralaxe`, `centro_da_aldeia`, `altura_do_solo` e `largura_copa_na_tela` no nó `GrandeArvore` da cena `vila.tscn`.
+- **Cenário em camadas:** `scenes/vila/cenario.tscn` espelha as camadas da página Assets do Figma ("GJ - Design"). Cada filho de `Cenario` é uma `CamadaDoCenario` (`camada_no_figma`, `luz`, `paralaxe`, `na_frente`), na ordem do painel do Figma de baixo para cima; o `z_index` sai dessa ordem. Camada nova = duplicar uma parecida, trocar a textura e pôr na posição do Figma. Vila, cabana e menus (`paisagem.tscn`) usam a mesma cena; casas e marcos de cada cena vão em `Cenario/Casas` e `Cenario/Marcos`. O `CicloDoCeu` tinge cada camada pela sua `luz`.
+- **Grande Árvore:** camada `Big_Tree 1`. A copa ultrapassa a largura da tela, acompanha o zoom da câmera e se desloca horizontalmente em paralaxe. Ajuste `paralaxe`, `centro_da_aldeia`, `position` (altura do solo) e `scale` no nó `GrandeArvore` de `cenario.tscn`.
 
 ### Árvore de cenas da Vila
 
 ```
 Vila (Node2D)
-├── Fundo (ParallaxBackground)
-├── Cenario (TileMapLayer)
-├── GrandeArvore
-│   ├── Tronco (Sprite2D)
-│   └── Copa (Sprite2D)
+├── Cenario (cenario.tscn, camadas do Figma de trás para a frente)
+│   ├── Ceu, Montanhas (provisórias)
+│   ├── ArvoresDistantes, ArvoresMedias (ocultas, como no Figma)
+│   ├── GrandeArvore (Tronco, Copa)
+│   ├── ArvoresProximas, Chao
+│   ├── Casas, Marcos (preenchidas por cena)
+│   └── Grama, Rio (na frente dos personagens)
 ├── NPCs (NPC_Irrigacao, NPC_Adubo, NPC_Praga)
 ├── ObjetosEscondidos (9 x ObjetoEscondido, 3 por problema)
 ├── LocaisDeConstrucao (3 x LocalDeConstrucao)
