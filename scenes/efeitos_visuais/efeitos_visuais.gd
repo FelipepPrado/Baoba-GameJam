@@ -103,7 +103,7 @@ func _detectar_contexto() -> Contexto:
 	var pai := get_parent()
 	if not pai:
 		return Contexto.VILA
-	if pai is SubViewport:
+	if pai is Paisagem:
 		return Contexto.PAISAGEM
 	if pai.name == "Final":
 		return Contexto.CABANA_NOITE
