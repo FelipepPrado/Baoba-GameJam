@@ -17,19 +17,28 @@ func _ready() -> void:
 	_player = get_parent().get_node_or_null("Player") as Node2D
 	Events.opcao_escolhida.connect(_ativar)
 	Events.objeto_encontrado.connect(_ao_encontrar)
-	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void: em_conversa = true)
+	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void:
+		em_conversa = true
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	)
 	Events.conversa_terminada.connect(func() -> void: em_conversa = false)
 	mouse_entered.connect(func() -> void:
-		if visible and not _recolhendo:
+		if visible and not _recolhendo and not em_conversa:
 			modulate = Color(1.18, 1.18, 1.18, 1.0)
+			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 	)
 	mouse_exited.connect(func() -> void:
 		if not _recolhendo:
 			modulate = Color.WHITE
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 	)
 	## Partida continuada no meio de uma busca: o objeto da escolha volta a aparecer.
 	if GameState.etapa == GameState.Etapa.BUSCANDO:
 		_ativar(GameState.ativo, GameState.escolhida)
+
+
+func _exit_tree() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 func _ativar(iniciado: ProblemaData, escolha: OpcaoData) -> void:
 	_recolhendo = false
@@ -65,6 +74,7 @@ func _input_event(viewport: Viewport, event: InputEvent, _forma: int) -> void:
 
 func _recolher_com_animacao() -> void:
 	_recolhendo = true
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 	GameState.recolher(problema, opcao)
 	_emitir_brilho()
 	var player := get_parent().get_node_or_null("Player") as Node2D

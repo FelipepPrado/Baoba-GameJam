@@ -28,6 +28,8 @@ const PREFIXO_NETO := "Neto: "
 @export var margem_tela := 8.0
 
 var _falante: Node2D
+var _nome_falante := "Avô"
+var _ultimo_char_voz := -1
 var _tween: Tween
 var _aguardando := false
 var _pulando := false
@@ -43,6 +45,7 @@ var _tempo := 0.0
 
 ## Mostra as falas uma por vez e volta quando a última for lida (ou a conversa for pulada).
 func tocar(falas: Array[String]) -> void:
+	EfeitosSonoros.garantir(get_tree())
 	# Avô e neto respiram fora de compasso: quadro inicial e ritmo diferentes.
 	for personagem: AnimatedSprite2D in [avo, neto]:
 		personagem.frame = randi() % maxi(1, personagem.sprite_frames.get_frame_count(&"idle"))
@@ -91,8 +94,10 @@ func _avancar() -> void:
 
 func _dizer(linha: String) -> void:
 	var falante: Node2D = avo
+	_nome_falante = "Avô"
 	if linha.begins_with(PREFIXO_NETO):
 		falante = neto
+		_nome_falante = "Neto"
 		linha = linha.trim_prefix(PREFIXO_NETO)
 	var lento := false
 	if linha.begins_with("(") and linha.find(")") != -1:
@@ -100,6 +105,7 @@ func _dizer(linha: String) -> void:
 		linha = linha.substr(linha.find(")") + 1).strip_edges()
 
 	_falante = falante
+	_ultimo_char_voz = -1
 	texto.text = linha
 	texto.visible_ratio = 0.0
 	var fonte := texto.get_theme_font("font")
@@ -110,7 +116,7 @@ func _dizer(linha: String) -> void:
 	var ritmo := letras_por_segundo_lento if lento else letras_por_segundo
 	_tween = create_tween()
 	_tween.tween_property(balao, "modulate:a", 1.0, duracao_fade)
-	_tween.tween_property(texto, "visible_ratio", 1.0, maxf(0.1, linha.length() / ritmo))
+	_tween.tween_method(_revelar_texto, 0.0, 1.0, maxf(0.1, linha.length() / ritmo))
 	if _tween.is_running():
 		await _tween.finished
 	if _pulando:
@@ -125,6 +131,17 @@ func _dizer(linha: String) -> void:
 	_tween.tween_property(balao, "modulate:a", 0.0, duracao_fade)
 	if _tween.is_running():
 		await _tween.finished
+
+func _revelar_texto(proporcao: float) -> void:
+	texto.visible_ratio = proporcao
+	var total := texto.text.length()
+	var atual := int(proporcao * total)
+	if atual - _ultimo_char_voz >= 4 and atual < total:
+		_ultimo_char_voz = atual
+		var c := texto.text[atual]
+		if c != " " and c != "\n":
+			get_tree().call_group("sfx", "tocar_voz", _nome_falante)
+
 
 ## O balão acompanha a cabeça de quem fala, sem sair da tela.
 func _posicionar_balao() -> void:

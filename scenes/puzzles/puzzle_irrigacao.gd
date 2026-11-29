@@ -79,7 +79,7 @@ func _gui_input(event: InputEvent) -> void:
 	# A peça já está na posição nova; o desenho parte da antiga e gira até ela.
 	_giro[indice] -= sentido * PI * 0.5
 	_giros += 1
-	_som("tocar_foco")
+	_som("tocar_giro")
 	_inundar()
 	_avisar()
 	if _chegou():
@@ -230,12 +230,19 @@ func _draw() -> void:
 	_desenhar_raizes(origem + Vector2(grade.size.x, (_linha_raiz + 0.5) * tamanho_celula))
 
 
+func _cor_agua_opcao() -> Color:
+	match opcao.id if opcao else "":
+		"cultural": return Color(0.28, 0.74, 0.82)
+		"extremista": return Color(0.42, 0.92, 1.0)
+	return cor_agua
+
+
 func _desenhar_peca(centro: Vector2, indice: int) -> void:
 	var mascara := _pecas[indice]
 	var cor := cor_seco
 	if _agua[indice] > 0:
 		var onda := 0.5 + 0.5 * sin(_tempo * 6.0 - _agua[indice] * 0.9)
-		cor = cor_agua.lightened(onda * 0.25)
+		cor = _cor_agua_opcao().lightened(onda * 0.25)
 	draw_set_transform(PixelArte.grade(centro), _giro[indice])
 	# Primeiro o traço da planta (borda clara), depois o canal por dentro. Tudo em
 	# retângulos na grade de pixel; o meio da célula cai numa linha da grade.

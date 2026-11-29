@@ -60,10 +60,24 @@ func _ready() -> void:
 		visual.hide()
 	_player = get_parent().get_node_or_null("Player") as Node2D
 	_configurar_particulas()
-	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void: _em_conversa = true)
+	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void:
+		_em_conversa = true
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	)
 	Events.conversa_terminada.connect(func() -> void: _em_conversa = false)
-	mouse_entered.connect(func() -> void: modulate = Color(1.12, 1.12, 1.12, 1.0))
-	mouse_exited.connect(func() -> void: modulate = Color.WHITE)
+	mouse_entered.connect(func() -> void:
+		if not _em_conversa:
+			modulate = Color(1.12, 1.12, 1.12, 1.0)
+			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+	)
+	mouse_exited.connect(func() -> void:
+		modulate = Color.WHITE
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	)
+
+
+func _exit_tree() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 func _process(delta: float) -> void:
 	if not _eh_vestigio() or _investigado or _em_conversa or not _player:
