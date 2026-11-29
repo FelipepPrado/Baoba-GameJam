@@ -6,7 +6,7 @@
 [sub_resource type="ShaderMaterial" id="mat"]
 shader = ExtResource("sh")
 shader_parameter/ativo = true
-shader_parameter/bloom_intensidade = 0.58
+shader_parameter/bloom_intensidade = 0.0
 shader_parameter/bloom_limiar = 0.79
 shader_parameter/bloom_suavidade = 0.42
 shader_parameter/bloom_raio = 14.0

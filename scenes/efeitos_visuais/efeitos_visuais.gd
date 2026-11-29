@@ -9,6 +9,8 @@ enum Contexto { AUTOMATICO, VILA, CABANA_DIA, CABANA_NOITE, PAISAGEM }
 @export var contexto: Contexto = Contexto.AUTOMATICO
 
 @export_group("Bloom")
+## Desligado por enquanto: o brilho borrava a pixel art. Os valores abaixo ficam para quando voltar.
+@export var usar_bloom := false
 @export_range(0.0, 3.0) var bloom_manha := 0.58
 @export_range(0.0, 3.0) var bloom_por_do_sol := 0.82
 @export_range(0.0, 3.0) var bloom_noite := 0.96
@@ -73,7 +75,8 @@ func _process(_delta: float) -> void:
 	var escala := Opcoes.escala_efeitos()
 	if escala <= 0.001:
 		return
-	_material.set_shader_parameter("bloom_intensidade", (_bloom_base + _pulso_bloom) * escala)
+	var bloom := (_bloom_base + _pulso_bloom) * escala if usar_bloom else 0.0
+	_material.set_shader_parameter("bloom_intensidade", bloom)
 	var extra_conversa := vinheta_conversa_extra if _em_conversa else 0.0
 	_material.set_shader_parameter("vinheta_intensidade", (_vinheta_base + extra_conversa) * lerpf(0.45, 1.0, escala))
 	_material.set_shader_parameter("aberracao", _pulso_aberracao * escala)
