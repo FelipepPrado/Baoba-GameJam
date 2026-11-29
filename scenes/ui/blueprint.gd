@@ -33,6 +33,8 @@ var _plantas: HBoxContainer
 var _adiar: Button
 var _escolhendo := false
 var _abertura := 0
+## Ordem embaralhada das opções por problema, mantida estável se o jogador escolher "Pensar depois".
+var _ordem_por_problema: Dictionary[String, Array] = {}
 
 
 func _ready() -> void:
@@ -71,9 +73,10 @@ func mostrar(problema: ProblemaData) -> void:
 	modulate.a = 1.0
 	_titulo.text = "APARELHO  ·  %s  ·  %s" % [problema.morador.to_upper(), problema.id.to_upper()]
 	_relato.text = problema.relato
+	var opcoes := _opcoes_embaralhadas(problema)
 	var cartoes: Array[Button] = []
-	for i in problema.opcoes.size():
-		var cartao := _planta(problema.opcoes[i], rotulos[i] if i < rotulos.size() else "PLANTA")
+	for i in opcoes.size():
+		var cartao := _planta(opcoes[i], rotulos[i] if i < rotulos.size() else "PLANTA")
 		cartao.modulate.a = 0.0
 		_plantas.add_child(cartao)
 		cartoes.append(cartao)
@@ -106,6 +109,23 @@ func esconder() -> void:
 	if abertura == _abertura:
 		hide()
 		modulate.a = 1.0
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and not _escolhendo and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		adiada.emit()
+
+
+func _opcoes_embaralhadas(problema: ProblemaData) -> Array[OpcaoData]:
+	if not _ordem_por_problema.has(problema.id):
+		var lista: Array[OpcaoData] = []
+		lista.assign(problema.opcoes)
+		lista.shuffle()
+		_ordem_por_problema[problema.id] = lista
+	var resultado: Array[OpcaoData] = []
+	resultado.assign(_ordem_por_problema[problema.id])
+	return resultado
 
 
 func _folha() -> Rect2:

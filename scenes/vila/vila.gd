@@ -10,6 +10,7 @@ var moradores: Array[Node]
 @onready var player: Neto = $Player
 
 func _ready() -> void:
+	EfeitosSonoros.garantir(get_tree())
 	moradores = get_tree().get_nodes_in_group("moradores")
 	for morador: Morador in moradores:
 		for opcao in morador.problema.opcoes:
@@ -26,10 +27,12 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	var perto: Morador = null
+	var menor_dist := alcance_conversa + 1.0
 	for morador: Morador in moradores:
-		if absf(player.position.x - morador.position.x) <= alcance_conversa:
+		var dist := absf(player.position.x - morador.position.x)
+		if dist <= alcance_conversa and dist < menor_dist:
+			menor_dist = dist
 			perto = morador
-			break
 	proximo = perto
 	_avisar(_aviso_do_lugar())
 

@@ -58,6 +58,10 @@ var _hud_na_conversa := false
 @onready var avancar_dica: Label = $MargemDialogo/DialogueBox/Coluna/Avancar
 @onready var blueprint: Blueprint = $Blueprint
 @onready var puzzle_overlay: PuzzleOverlay = $PuzzleOverlay
+var _pausa: PausaOverlay
+var _cartao_objetivo: PanelContainer
+var _painel_objetivo: VBoxContainer
+var _ultimo_char_voz := -1
 var _problema_aberto: ProblemaData
 ## Cada conversa nova invalida a sequência anterior.
 var _sequencia := 0
@@ -67,12 +71,16 @@ signal _avancou
 
 func _ready() -> void:
 	_calcular_maximos()
+	_montar_objetivo_hud()
+	_pausa = PausaOverlay.new()
+	add_child(_pausa)
 	Events.conversa_iniciada.connect(_abrir)
 	blueprint.escolhida.connect(func(opcao: OpcaoData) -> void: Events.escolha_pedida.emit(opcao))
 	blueprint.adiada.connect(Events.conversa_terminada.emit)
 	Events.conversa_terminada.connect(_fechar)
 	Events.dica_pedida.connect(_registrar_dica)
 	Events.opcao_escolhida.connect(_on_opcao_escolhida)
+	Events.objeto_encontrado.connect(_on_objeto_encontrado)
 	Events.puzzle_iniciado.connect(_abrir_puzzle)
 	puzzle_overlay.resolvido.connect(Events.puzzle_resolvido.emit)
 	Events.construcao_iniciada.connect(func(_p: ProblemaData, _o: OpcaoData) -> void: Events.conversa_terminada.emit())
@@ -83,6 +91,12 @@ func _ready() -> void:
 
 func _on_opcao_escolhida(_p: ProblemaData, _o: OpcaoData) -> void:
 	Events.conversa_terminada.emit()
+	params_hud.queue_redraw()
+	_atualizar_objetivo()
+
+func _on_objeto_encontrado() -> void:
+	params_hud.queue_redraw()
+	_atualizar_objetivo()
 
 ## Depois da entrega a conversa continua aberta (faixas e zoom) e o aparelho
 ## mostra o mini puzzle. A obra só começa quando ele termina.
@@ -95,8 +109,83 @@ func _on_construcao_concluida(problema: ProblemaData) -> void:
 	_retorno_de = problema.id
 	_atualizar()
 
-func _registrar_dica(texto: String, _pista: String) -> void:
+func _registrar_dica(texto: String, pista: String) -> void:
 	_falas.assign([texto])
+	GameState.registrar_pista(pista)
+	_atualizar_objetivo()
+
+
+func _montar_objetivo_hud() -> void:
+	_cartao_objetivo = PanelContainer.new()
+	_cartao_objetivo.name = "CartaoAparelho"
+	_cartao_objetivo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cartao_objetivo.theme = ($Faixa as Control).theme
+	_cartao_objetivo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_cartao_objetivo.anchor_left = 1.0
+	_cartao_objetivo.anchor_right = 1.0
+	_cartao_objetivo.anchor_top = 0.0
+	_cartao_objetivo.anchor_bottom = 0.0
+	_cartao_objetivo.offset_left = -224.0
+	_cartao_objetivo.offset_right = -12.0
+	_cartao_objetivo.offset_top = 10.0
+	_cartao_objetivo.offset_bottom = 10.0
+	_cartao_objetivo.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_cartao_objetivo.grow_vertical = Control.GROW_DIRECTION_END
+
+	var estilo := StyleBoxEmpty.new()
+	_cartao_objetivo.add_theme_stylebox_override("panel", estilo)
+	_cartao_objetivo.hide()
+	add_child(_cartao_objetivo)
+
+	_painel_objetivo = VBoxContainer.new()
+	_painel_objetivo.name = "ObjetivoHUD"
+	_painel_objetivo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_painel_objetivo.add_theme_constant_override("separation", 2)
+	_cartao_objetivo.add_child(_painel_objetivo)
+
+
+func _atualizar_objetivo() -> void:
+	if not _painel_objetivo or not _cartao_objetivo:
+		return
+	for filho in _painel_objetivo.get_children():
+		_painel_objetivo.remove_child(filho)
+		filho.queue_free()
+
+	match GameState.etapa:
+		GameState.Etapa.BUSCANDO:
+			if not GameState.escolhida:
+				_cartao_objetivo.hide()
+				return
+			_linha_objetivo(GameState.escolhida.objeto.capitalize(), Color(0.75, 0.93, 1.0), 11)
+			for p in GameState.pistas:
+				_linha_objetivo(p, Color(0.95, 0.94, 0.88), 10)
+			_cartao_objetivo.show()
+		GameState.Etapa.RETORNANDO:
+			if not GameState.escolhida or not GameState.ativo:
+				_cartao_objetivo.hide()
+				return
+			_linha_objetivo("%s  →  %s" % [GameState.escolhida.objeto.capitalize(), GameState.ativo.morador], Color(0.66, 0.96, 0.64), 11)
+			_cartao_objetivo.show()
+		_:
+			_cartao_objetivo.hide()
+
+
+func _linha_objetivo(texto: String, cor: Color, tamanho: int) -> void:
+	_painel_objetivo.add_child(_criar_label_objetivo(texto, cor, tamanho))
+
+
+func _criar_label_objetivo(texto: String, cor: Color, tamanho: int) -> Label:
+	var l := Label.new()
+	l.text = texto
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.custom_minimum_size = Vector2(200.0, 0.0)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", tamanho)
+	l.add_theme_color_override("font_color", cor)
+	l.add_theme_color_override("font_outline_color", Color(0.05, 0.07, 0.06, 0.95))
+	l.add_theme_constant_override("outline_size", 3)
+	return l
 
 ## Comentário sobre a obra pronta mais recente, dito por quem não a construiu.
 func _comentario_cruzado(morador_id: String) -> String:
@@ -164,6 +253,7 @@ func _atualizar() -> void:
 		not _hud_iniciado,
 	)
 	_hud_iniciado = true
+	_atualizar_objetivo()
 	_atualizar_aviso()
 
 ## Rodapé: o aviso da vila com as teclas desenhadas no meio do texto.
@@ -269,9 +359,17 @@ func _fechar() -> void:
 	tween.tween_property(faixa_topo, "offset_bottom", 0.0, duracao_faixas)
 	tween.tween_property(faixa_base, "offset_top", 0.0, duracao_faixas)
 	tween.tween_property($Faixa, "modulate:a", 1.0, duracao_faixas)
+	if _cartao_objetivo:
+		tween.tween_property(_cartao_objetivo, "modulate:a", 1.0, duracao_faixas)
 	tween.tween_property(aparelho, "modulate:a", 0.0, duracao_faixas)
 
 func _unhandled_input(event: InputEvent) -> void:
+	var pode_pausar := (not _em_conversa and not blueprint.visible and GameState.etapa != GameState.Etapa.CONSTRUINDO) \
+		or (puzzle_overlay.visible and GameState.etapa == GameState.Etapa.MONTANDO)
+	if event.is_action_pressed("ui_cancel") and pode_pausar and not _pausa.visible:
+		get_viewport().set_input_as_handled()
+		_pausa.abrir()
+		return
 	# Durante a cinemática, Enter, espaço, E ou clique adiantam a etapa atual.
 	if not painel.visible:
 		return
@@ -325,14 +423,17 @@ func _tocar_cinematica(com_aparelho: bool) -> void:
 	tween.tween_property(faixa_topo, "offset_bottom", altura_faixas, duracao_faixas)
 	tween.tween_property(faixa_base, "offset_top", -altura_faixas, duracao_faixas)
 	tween.tween_property($Faixa, "modulate:a", 1.0 if _hud_na_conversa else 0.0, duracao_faixas)
+	if _cartao_objetivo:
+		tween.tween_property(_cartao_objetivo, "modulate:a", 0.0, duracao_faixas)
 	if not await _passo(tween, sequencia):
 		return
 
 	# 2. O morador explica o problema, letra a letra, uma fala por vez.
 	for i in _falas.size():
 		_mostrar_fala(_falas[i])
+		_ultimo_char_voz = -1
 		tween = create_tween()
-		tween.tween_property(fala, "visible_ratio", 1.0, maxf(0.05, fala.text.length() / letras_por_segundo))
+		tween.tween_method(_revelar_fala, 0.0, 1.0, maxf(0.05, fala.text.length() / letras_por_segundo))
 		if not await _passo(tween, sequencia):
 			return
 		if i < _falas.size() - 1 and not await _esperar_jogador(sequencia):
@@ -387,3 +488,14 @@ func _ativar_aparelho(sequencia: int, solucoes: int) -> bool:
 
 func _texto_analisando(passo: float) -> void:
 	aparelho.text = texto_analisando + ".".repeat(int(passo) % 3 + 1)
+
+
+func _revelar_fala(proporcao: float) -> void:
+	fala.visible_ratio = proporcao
+	var total := fala.text.length()
+	var atual := int(proporcao * total)
+	if atual - _ultimo_char_voz >= 4 and atual < total:
+		_ultimo_char_voz = atual
+		var c := fala.text[atual]
+		if c != " " and c != "\n":
+			get_tree().call_group("sfx", "tocar_voz", nome_falante.text)

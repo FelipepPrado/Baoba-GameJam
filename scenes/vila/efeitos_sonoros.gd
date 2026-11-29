@@ -2,6 +2,8 @@ class_name EfeitosSonoros
 extends Node
 
 const TAXA := 44100
+const CENA_VILA := "res://scenes/vila/vila.tscn"
+const DB_SILENCIO := -80.0
 
 ## Opcional: arraste arquivos .wav/.ogg aqui no Inspector para substituir qualquer som procedural.
 @export_group("Substituir por áudio próprio (opcional)")
@@ -16,6 +18,10 @@ const TAXA := 44100
 @export var som_blueprint: AudioStream
 @export var som_foco: AudioStream
 @export var som_ambiente: AudioStream
+@export var musica_natureza: AudioStream
+@export var musica_tech: AudioStream
+
+static var _instancia: EfeitosSonoros
 
 var _sons: Dictionary[String, AudioStream] = {}
 var _canais: Array[AudioStreamPlayer] = []
@@ -23,12 +29,34 @@ var _proximo_canal := 0
 var _passo_alternar := false
 var _ambiente_vento: AudioStreamPlayer
 var _ambiente_tech: AudioStreamPlayer
+var _musica_nat_player: AudioStreamPlayer
+var _musica_tech_player: AudioStreamPlayer
 var _timer_passaro := 5.0
 var _tween_ambiente: Tween
+var _na_vila := false
+
+
+## Garante um único nó de áudio persistente na raiz, cobrindo Menu, Intro, Vila e Finais.
+static func garantir(arvore: SceneTree) -> EfeitosSonoros:
+	if is_instance_valid(_instancia):
+		_instancia._atualizar_ambiente(false)
+		return _instancia
+	var sfx := EfeitosSonoros.new()
+	sfx.name = "EfeitosSonorosGlobal"
+	arvore.root.add_child.call_deferred(sfx)
+	return sfx
+
 
 func _ready() -> void:
+	if is_instance_valid(_instancia) and _instancia != self:
+		_instancia._aplicar_substituicoes(self)
+		_instancia._atualizar_ambiente(false)
+		queue_free()
+		return
+	_instancia = self
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("sfx")
-	for i in range(8):
+	for i in range(10):
 		var player := AudioStreamPlayer.new()
 		add_child(player)
 		_canais.append(player)
@@ -44,6 +72,10 @@ func _ready() -> void:
 	_sons["blueprint"] = som_blueprint if som_blueprint else _gerar_folha_blueprint()
 	_sons["foco"] = som_foco if som_foco else _gerar_pop_madeira(520.0, 640.0, 0.032, 0.14)
 	_sons["passaro"] = _gerar_passaro()
+	_sons["voz"] = _gerar_voz()
+	_sons["giro"] = _gerar_pop_madeira(380.0, 560.0, 0.045, 0.18)
+	_sons["terra"] = _gerar_passo_organico()
+	_sons["erro"] = _gerar_pop_madeira(210.0, 130.0, 0.09, 0.20)
 
 	_ambiente_vento = AudioStreamPlayer.new()
 	_ambiente_vento.stream = som_ambiente if som_ambiente else _gerar_brisa_loop()
@@ -57,34 +89,93 @@ func _ready() -> void:
 	add_child(_ambiente_tech)
 	_ambiente_tech.play()
 
+	if not _musica_autoload_ativa():
+		_musica_nat_player = AudioStreamPlayer.new()
+		_musica_nat_player.stream = musica_natureza if musica_natureza else _gerar_musica_natureza_loop()
+		_musica_nat_player.volume_db = -22.0
+		add_child(_musica_nat_player)
+		_musica_nat_player.play()
+
+		_musica_tech_player = AudioStreamPlayer.new()
+		_musica_tech_player.stream = musica_tech if musica_tech else _gerar_musica_tech_loop()
+		_musica_tech_player.volume_db = -60.0
+		add_child(_musica_tech_player)
+		_musica_tech_player.play()
+
 	Events.conversa_iniciada.connect(func(_p: ProblemaData) -> void: _tocar("conversa", randf_range(0.96, 1.05), -6.0))
 	Events.dica_pedida.connect(func(_f: String, _p: String) -> void: _tocar("dica", randf_range(0.98, 1.03), -6.0))
 	Events.opcao_escolhida.connect(func(_p: ProblemaData, _o: OpcaoData) -> void: _tocar("escolha", 1.0, -5.0))
 	Events.objeto_encontrado.connect(func() -> void: _tocar("recolher", 1.0, -4.0))
 	Events.construcao_concluida.connect(func(_p: ProblemaData) -> void: _tocar("construcao", 1.0, -3.5))
 	Events.parametros_mudaram.connect(_atualizar_ambiente)
+	_na_vila = _esta_na_vila()
 	_atualizar_ambiente(true)
 
-func _process(delta: float) -> void:
-	if GameState.equilibrio <= 12:
-		_timer_passaro -= delta
-		if _timer_passaro <= 0.0:
-			_timer_passaro = randf_range(8.0, 15.0)
-			_tocar("passaro", randf_range(0.92, 1.12), -18.0)
+
+func _aplicar_substituicoes(outro: EfeitosSonoros) -> void:
+	if outro.som_passo: _sons["passo"] = outro.som_passo
+	if outro.som_isca: _sons["isca"] = outro.som_isca
+	if outro.som_vestigio: _sons["vestigio"] = outro.som_vestigio
+	if outro.som_conversa: _sons["conversa"] = outro.som_conversa
+	if outro.som_dica: _sons["dica"] = outro.som_dica
+	if outro.som_escolha: _sons["escolha"] = outro.som_escolha
+	if outro.som_recolher: _sons["recolher"] = outro.som_recolher
+	if outro.som_construcao: _sons["construcao"] = outro.som_construcao
+	if outro.som_blueprint: _sons["blueprint"] = outro.som_blueprint
+	if outro.som_foco: _sons["foco"] = outro.som_foco
+	if outro.som_ambiente and _ambiente_vento:
+		_ambiente_vento.stream = outro.som_ambiente
+		_ambiente_vento.play()
+	if outro.musica_natureza and _musica_nat_player:
+		_musica_nat_player.stream = outro.musica_natureza
+		_musica_nat_player.play()
+	if outro.musica_tech and _musica_tech_player:
+		_musica_tech_player.stream = outro.musica_tech
+		_musica_tech_player.play()
+
+
+func _exit_tree() -> void:
+	if _instancia == self:
+		_instancia = null
+
+
+func _musica_autoload_ativa() -> bool:
+	var gerenciador := get_node_or_null("/root/Musica")
+	return gerenciador != null and gerenciador.has_method("esta_tocando") and bool(gerenciador.call("esta_tocando"))
+
+func _esta_na_vila() -> bool:
+	var cena := get_tree().current_scene
+	return cena != null and cena.scene_file_path == CENA_VILA
+
+func _process(_delta: float) -> void:
+	var agora := _esta_na_vila()
+	if agora != _na_vila:
+		_na_vila = agora
+		_atualizar_ambiente(false)
 
 func _atualizar_ambiente(imediato := false) -> void:
+	if not _ambiente_vento or not _ambiente_tech:
+		return
 	var t_tech := clampf(float(GameState.equilibrio) / 24.0, 0.0, 1.0)
-	var db_vento := lerpf(-23.0, -30.0, t_tech)
-	var db_tech := -60.0 if t_tech <= 0.05 else lerpf(-34.0, -21.0, t_tech)
+	var db_vento := lerpf(-23.0, -30.0, t_tech) if _na_vila else DB_SILENCIO
+	var db_tech := (DB_SILENCIO if t_tech <= 0.05 else lerpf(-34.0, -21.0, t_tech)) if _na_vila else DB_SILENCIO
+	var db_mus_nat := lerpf(-21.0, -34.0, t_tech)
+	var db_mus_tech := DB_SILENCIO if t_tech <= 0.05 else lerpf(-34.0, -22.0, t_tech)
 	if imediato:
 		_ambiente_vento.volume_db = db_vento
 		_ambiente_tech.volume_db = db_tech
+		if _musica_nat_player: _musica_nat_player.volume_db = db_mus_nat
+		if _musica_tech_player: _musica_tech_player.volume_db = db_mus_tech
 		return
 	if _tween_ambiente:
 		_tween_ambiente.kill()
 	_tween_ambiente = create_tween().set_parallel(true)
 	_tween_ambiente.tween_property(_ambiente_vento, "volume_db", db_vento, 1.2)
 	_tween_ambiente.tween_property(_ambiente_tech, "volume_db", db_tech, 1.2)
+	if _musica_nat_player:
+		_tween_ambiente.tween_property(_musica_nat_player, "volume_db", db_mus_nat, 1.4)
+	if _musica_tech_player:
+		_tween_ambiente.tween_property(_musica_tech_player, "volume_db", db_mus_tech, 1.4)
 
 func tocar_passo() -> void:
 	_passo_alternar = not _passo_alternar
@@ -109,6 +200,28 @@ func tocar_dica() -> void:
 ## Planta montada no mini puzzle da entrega.
 func tocar_puzzle_resolvido() -> void:
 	_tocar("escolha", 1.12, -5.0)
+
+## Pulso suave de fala durante o texto letra a letra, afinado por personagem.
+func tocar_voz(falante: String) -> void:
+	var pitch := 1.0
+	match falante:
+		"Avô": pitch = randf_range(0.72, 0.78)
+		"Neto": pitch = randf_range(1.12, 1.20)
+		"Lina": pitch = randf_range(1.02, 1.08)
+		"Bento": pitch = randf_range(0.84, 0.90)
+		"Tião": pitch = randf_range(0.78, 0.84)
+		"Aparelho": pitch = randf_range(1.36, 1.44)
+		_: pitch = randf_range(0.95, 1.05)
+	_tocar("voz", pitch, -19.0)
+
+func tocar_giro() -> void:
+	_tocar("giro", randf_range(0.92, 1.08), -11.0)
+
+func tocar_terra() -> void:
+	_tocar("terra", randf_range(0.84, 1.02), -10.0)
+
+func tocar_erro() -> void:
+	_tocar("erro", randf_range(0.94, 1.04), -13.0)
 
 func _tocar(nome: String, pitch := 1.0, volume_db := -6.0) -> void:
 	var stream: AudioStream = _sons.get(nome)
@@ -303,4 +416,59 @@ func _gerar_zumbido_tech_loop() -> AudioStreamWAV:
 		var lfo := 0.85 + 0.15 * sin(TAU * 0.5 * t)
 		var onda := sin(TAU * 110.0 * t) * 0.55 + sin(TAU * 165.0 * t) * 0.25 + sin(TAU * 220.0 * t) * 0.20
 		buf[i] = onda * lfo * 0.14
+	return _empacotar_wav(buf, true)
+
+## Sopro curtinho e macio de fala para diálogos.
+func _gerar_voz() -> AudioStreamWAV:
+	var total := int(TAXA * 0.038)
+	var buf := PackedFloat32Array()
+	buf.resize(total)
+	var fase := 0.0
+	for i in range(total):
+		var u := float(i) / float(total)
+		var freq := lerpf(340.0, 390.0, u)
+		fase += TAU * freq / float(TAXA)
+		var env := sin(u * PI) * pow(1.0 - u, 1.3)
+		buf[i] = (sin(fase) * 0.8 + sin(fase * 2.0) * 0.2) * env * 0.22
+	return _empacotar_wav(buf)
+
+## Acorde ambiente calmo em Ré maior (natureza/aldeia), loop contínuo de 6s.
+func _gerar_musica_natureza_loop() -> AudioStreamWAV:
+	var duracao := 6.0
+	var total := int(TAXA * duracao)
+	var buf := PackedFloat32Array()
+	buf.resize(total)
+	# Frequências ajustadas a múltiplos inteiros de 1/6 Hz para loop sem clique.
+	var notas := [146.833, 220.0, 293.667, 370.0]
+	for i in range(total):
+		var t := float(i) / float(TAXA)
+		var u := t / duracao
+		var respiracao := 0.72 + 0.28 * sin(TAU * u)
+		var pulso := 0.85 + 0.15 * sin(TAU * 2.0 * u + 1.1)
+		var soma := 0.0
+		soma += sin(TAU * notas[0] * t) * 0.34
+		soma += sin(TAU * notas[1] * t) * 0.26 * pulso
+		soma += sin(TAU * notas[2] * t) * 0.22
+		soma += sin(TAU * notas[3] * t) * 0.14 * (0.6 + 0.4 * sin(TAU * u + 2.0))
+		buf[i] = soma * respiracao * 0.16
+	return _empacotar_wav(buf, true)
+
+## Pad cristalino sutil que entra quando a aldeia pende para tecnologia, loop de 6s.
+func _gerar_musica_tech_loop() -> AudioStreamWAV:
+	var duracao := 6.0
+	var total := int(TAXA * duracao)
+	var buf := PackedFloat32Array()
+	buf.resize(total)
+	var notas := [220.0, 330.0, 440.0, 554.333]
+	for i in range(total):
+		var t := float(i) / float(TAXA)
+		var u := t / duracao
+		var onda := 0.78 + 0.22 * sin(TAU * u + 0.5)
+		var brilho := 0.5 + 0.5 * sin(TAU * 3.0 * u)
+		var soma := 0.0
+		soma += sin(TAU * notas[0] * t) * 0.30
+		soma += sin(TAU * notas[1] * t) * 0.24
+		soma += sin(TAU * notas[2] * t) * 0.18 * brilho
+		soma += sin(TAU * notas[3] * t) * 0.10 * (1.0 - brilho)
+		buf[i] = soma * onda * 0.14
 	return _empacotar_wav(buf, true)

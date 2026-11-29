@@ -11,6 +11,7 @@ const TEXTO_CONFIRMAR := "Apagar o progresso e recomeçar?"
 func _ready() -> void:
 	## Primeira cena do jogo: carrega as opções salvas (som, letra) antes de qualquer tela.
 	Opcoes.iniciar(get_tree())
+	EfeitosSonoros.garantir(get_tree())
 	var continuar := GameState.tem_progresso()
 	%Jogar.text = "Continuar" if continuar else "Jogar"
 	%Jogar.pressed.connect(_jogar.bind(continuar))

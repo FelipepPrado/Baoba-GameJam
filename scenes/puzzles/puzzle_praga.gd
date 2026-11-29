@@ -69,6 +69,7 @@ func _process(delta: float) -> void:
 	if _planta_viva() < 0:
 		_pragas.clear()
 		_replantar_em = tempo_replantar
+		_som("tocar_erro")
 		status_mudou.emit("A praga comeu a horta! Replantando...")
 
 
@@ -86,6 +87,7 @@ func _gui_input(event: InputEvent) -> void:
 			pega = praga
 	_efeito(clique.position, pega != null)
 	if not pega:
+		_som("tocar_erro")
 		return
 	_pragas.erase(pega)
 	_pegas += 1
@@ -237,7 +239,25 @@ func _desenhar_efeito(efeito: Efeito) -> void:
 		draw_arc(efeito.posicao, 4.0 + t * 8.0, 0.0, TAU, 16, Color(cor_linha, 0.4 * (1.0 - t)), 1.0)
 		return
 	var cor := Color(_cor_da_opcao(), 1.0 - t)
-	draw_arc(efeito.posicao, 6.0 + t * 18.0, 0.0, TAU, 24, cor, 2.0)
-	for k in 4:
-		var direcao := Vector2.from_angle(PI * 0.25 + k * PI * 0.5)
-		draw_line(efeito.posicao + direcao * (4.0 + t * 10.0), efeito.posicao + direcao * (8.0 + t * 16.0), cor, 1.5)
+	match opcao.id if opcao else "":
+		"cultural":
+			# Folhinhas de erva repelente se espalhando.
+			draw_arc(efeito.posicao, 5.0 + t * 14.0, 0.0, TAU, 20, cor, 1.5)
+			for k in 5:
+				var ang := k * TAU / 5.0 + t * 1.4
+				var pos := efeito.posicao + Vector2.from_angle(ang) * (5.0 + t * 14.0)
+				draw_circle(pos, 2.6 * (1.0 - t * 0.5), cor)
+		"extremista":
+			# Trava bio-tecnológica em quadrado/mira ciano.
+			var raio := 7.0 + t * 14.0
+			draw_rect(Rect2(efeito.posicao - Vector2.ONE * raio, Vector2.ONE * raio * 2.0), cor, false, 1.8)
+			for k in 4:
+				var dir := Vector2.from_angle(k * PI * 0.5)
+				draw_line(efeito.posicao + dir * (4.0 + t * 8.0), efeito.posicao + dir * (10.0 + t * 16.0), cor, 1.5)
+		_:
+			# Joaninha estilizada + anel suave.
+			draw_arc(efeito.posicao, 6.0 + t * 18.0, 0.0, TAU, 24, cor, 2.0)
+			var joaninha := efeito.posicao + Vector2(0.0, -t * 10.0)
+			draw_circle(joaninha, 3.8 * (1.0 - t * 0.4), Color(0.92, 0.28, 0.22, 1.0 - t))
+			draw_circle(joaninha + Vector2(-1.2, -0.8), 1.0, Color(0.1, 0.1, 0.1, 1.0 - t))
+			draw_circle(joaninha + Vector2(1.2, 0.8), 1.0, Color(0.1, 0.1, 0.1, 1.0 - t))

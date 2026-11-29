@@ -9,6 +9,7 @@ var etapa := Etapa.LIVRE
 var ativo: ProblemaData
 var escolhida: OpcaoData
 var resolvidos: Dictionary[String, OpcaoData] = {}
+var pistas: Array[String] = []
 var satisfacao := 0
 var equilibrio := 0
 
@@ -17,8 +18,16 @@ func reiniciar() -> void:
 	ativo = null
 	escolhida = null
 	resolvidos.clear()
+	pistas.clear()
 	satisfacao = 0
 	equilibrio = 0
+
+func registrar_pista(pista: String) -> void:
+	var curta := pista.strip_edges()
+	if curta.is_empty() or pistas.has(curta):
+		return
+	pistas.append(curta)
+	salvar()
 
 func escolher(problema: ProblemaData, opcao: OpcaoData) -> void:
 	if etapa != Etapa.LIVRE or resolvidos.has(problema.id) or not problema.opcoes.has(opcao):
@@ -26,12 +35,14 @@ func escolher(problema: ProblemaData, opcao: OpcaoData) -> void:
 	ativo = problema
 	escolhida = opcao
 	etapa = Etapa.BUSCANDO
+	pistas.clear()
 	salvar()
 	Events.opcao_escolhida.emit(ativo, escolhida)
 
 func recolher(problema: ProblemaData, opcao: OpcaoData) -> void:
 	if etapa == Etapa.BUSCANDO and problema == ativo and opcao == escolhida:
 		etapa = Etapa.RETORNANDO
+		pistas.clear()
 		salvar()
 		Events.objeto_encontrado.emit()
 
@@ -55,6 +66,7 @@ func aplicar_resultado(problema: ProblemaData) -> void:
 	ativo = null
 	escolhida = null
 	etapa = Etapa.LIVRE
+	pistas.clear()
 	salvar()
 	Events.parametros_mudaram.emit()
 	Events.construcao_concluida.emit(problema)
@@ -80,6 +92,7 @@ func salvar() -> void:
 	cfg.set_value("progresso", "ativo", ativo.id if ativo else "")
 	cfg.set_value("progresso", "escolhida", escolhida.id if escolhida else "")
 	cfg.set_value("progresso", "resolvidos", mapa)
+	cfg.set_value("progresso", "pistas", pistas)
 	cfg.set_value("progresso", "satisfacao", satisfacao)
 	cfg.set_value("progresso", "equilibrio", equilibrio)
 	cfg.save(SAVE)
@@ -110,6 +123,12 @@ func carregar() -> bool:
 		ativo = null
 		escolhida = null
 		etapa = Etapa.LIVRE
+	pistas.clear()
+	if etapa == Etapa.BUSCANDO:
+		var salvas: Array = cfg.get_value("progresso", "pistas", [])
+		for p in salvas:
+			if p is String and not p.is_empty():
+				pistas.append(p)
 	return true
 
 func tem_progresso() -> bool:

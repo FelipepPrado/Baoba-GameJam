@@ -50,7 +50,7 @@ func _gui_input(event: InputEvent) -> void:
 	accept_event()
 	_adubar(indice, true)
 	_jogadas += 1
-	_som("tocar_foco")
+	_som("tocar_terra")
 	_avisar()
 	if _fertil.count(0) == 0:
 		_comemorar()
@@ -178,6 +178,24 @@ func _desenhar_fertil(retangulo: Rect2, indice: int) -> void:
 		draw_line(base, topo, cor_broto, 1.5)
 		draw_circle(topo + Vector2(-3.0, 0.0), 2.6, cor_broto)
 		draw_circle(topo + Vector2(3.0, -1.0), 2.6, cor_broto)
+	# Detalhe visual conforme a escolha (compostagem / medidor de pH / nanorrobôs).
+	match opcao.id if opcao else "":
+		"cultural":
+			for k in 3:
+				var p := retangulo.position + Vector2(8.0 + k * 16.0, tamanho.y - 6.0 - (k % 2) * 3.0)
+				draw_rect(Rect2(p, Vector2(2.5, 2.5)), Color(0.76, 0.60, 0.32, 0.85))
+		"equilibrada":
+			var led := retangulo.end - Vector2(7.0, 7.0)
+			draw_circle(led, 3.0, Color(0.12, 0.20, 0.16))
+			draw_circle(led, 1.8, Color(0.55, 0.96, 0.58))
+		"extremista":
+			var pulso := 0.35 + 0.35 * sin(_tempo * 5.0 + indice * 0.9)
+			var c_nano := Color(0.45, 0.92, 1.0, pulso)
+			draw_line(retangulo.position + Vector2(6.0, 6.0), Vector2(retangulo.end.x - 6.0, retangulo.position.y + 6.0), c_nano, 1.0)
+			for k in 3:
+				var nx := retangulo.position.x + 10.0 + k * 15.0 + sin(_tempo * 3.0 + k + indice) * 2.0
+				var ny := retangulo.end.y - 8.0
+				draw_circle(Vector2(nx, ny), 1.6, c_nano)
 
 
 func _desenhar_cansada(retangulo: Rect2, indice: int) -> void:
