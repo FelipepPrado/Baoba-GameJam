@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" path="res://assets/tiles/vila/chao.png" id="terra"]
 [ext_resource type="Texture2D" path="res://assets/tiles/vila/grama.png" id="grama"]
 [ext_resource type="PackedScene" path="res://scenes/vila/rio.tscn" id="rio"]
+[ext_resource type="Script" path="res://scenes/vila/atmosfera.gd" id="atmosfera"]
+[ext_resource type="PackedScene" path="res://scenes/folhas/folhas.tscn" id="folhas"]
 
 [node name="Cenario" type="Node2D"]
 script = ExtResource("cenario")
@@ -188,3 +190,8 @@ script = ExtResource("camada")
 na_frente = true
 
 [node name="Arte" parent="Rio" instance=ExtResource("rio")]
+
+[node name="Atmosfera" type="Node2D" parent="."]
+script = ExtResource("atmosfera")
+
+[node name="Folhas" parent="." instance=ExtResource("folhas")]
