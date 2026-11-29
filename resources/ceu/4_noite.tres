@@ -1,11 +1,10 @@
-[gd_resource type="Resource" script_class="FaseDoCeu" format=3]
+[gd_resource type="Resource" script_class="FaseDoCeu" format=3 uid="uid://db7g5hytosr1o"]
 
-[ext_resource type="Script" path="res://resources/fase_do_ceu.gd" id="1"]
+[ext_resource type="Script" uid="uid://cygf34ru87fki" path="res://resources/fase_do_ceu.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
 nome = "Noite"
-cor_ceu = Color(1, 1, 1, 1)
 cor_distante = Color(0.42, 0.48, 0.66, 1)
 cor_arvore = Color(0.55, 0.59, 0.72, 1)
 cor_mundo = Color(0.62, 0.66, 0.76, 1)
