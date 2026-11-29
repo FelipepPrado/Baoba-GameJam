@@ -118,14 +118,8 @@ tipo_dica = 2
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(128, 275)
 
-<<<<<<< HEAD
-[node name="Atmosfera" type="Node2D" parent="."]
-script = ExtResource("atmosfera")
-
 [node name="AmbienciaLuminosa" parent="." instance=ExtResource("ambiencia")]
 
-=======
->>>>>>> origin/develop
 [node name="EfeitosSonoros" type="Node" parent="."]
 script = ExtResource("sfx")
 
