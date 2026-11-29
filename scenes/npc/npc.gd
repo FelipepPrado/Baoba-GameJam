@@ -2,6 +2,7 @@ class_name Morador
 extends Area2D
 
 enum TipoDica { POSICAO, FORMATO, REFERENCIA }
+enum Indicador { CONVERSA, DICA, ENTREGA }
 @export var problema: ProblemaData
 ## Animações do morador (precisa de "idle"), em assets/sprites/personagens/.
 @export var animacoes: SpriteFrames
@@ -14,8 +15,8 @@ var _fase := 0.0
 var _dica_dada := false
 var _player: Node2D
 @onready var visual: AnimatedSprite2D = $Visual
-@onready var status_label: Label = $Status
-@onready var _altura_status: float = status_label.position.y
+@onready var status: Sprite2D = $Status
+@onready var _altura_status: float = status.position.y
 
 func _ready() -> void:
 	visual.sprite_frames = animacoes
@@ -43,8 +44,8 @@ func _pular() -> void:
 
 func _process(delta: float) -> void:
 	_tempo += delta
-	if status_label.visible:
-		status_label.position.y = _altura_status + sin(_tempo * 4.2 + _fase) * 2.5
+	if status.visible:
+		status.position.y = _altura_status + roundf(sin(_tempo * 4.2 + _fase))
 	if _player and absf(_player.position.x - position.x) <= 120.0:
 		visual.flip_h = _player.position.x < position.x
 
@@ -56,27 +57,24 @@ func _atualizar_status() -> void:
 	match GameState.etapa:
 		GameState.Etapa.LIVRE:
 			if not GameState.resolvidos.has(problema.id):
-				status_label.text = "!"
-				status_label.add_theme_color_override("font_color", Color(0.98, 0.82, 0.42))
-				status_label.show()
+				status.frame = Indicador.CONVERSA
+				status.show()
 			else:
-				status_label.hide()
+				status.hide()
 		GameState.Etapa.BUSCANDO:
 			if not _dica_dada:
-				status_label.text = "?"
-				status_label.add_theme_color_override("font_color", Color(0.55, 0.88, 1.0))
-				status_label.show()
+				status.frame = Indicador.DICA
+				status.show()
 			else:
-				status_label.hide()
+				status.hide()
 		GameState.Etapa.RETORNANDO:
 			if GameState.ativo == problema:
-				status_label.text = "★"
-				status_label.add_theme_color_override("font_color", Color(0.62, 0.98, 0.68))
-				status_label.show()
+				status.frame = Indicador.ENTREGA
+				status.show()
 			else:
-				status_label.hide()
+				status.hide()
 		_:
-			status_label.hide()
+			status.hide()
 
 ## O que o morador diz enquanto o jogador procura o objeto da opção ativa.
 ## Quem pediu a obra e quem já tem a sua pronta seguem o roteiro (dica_propria e
