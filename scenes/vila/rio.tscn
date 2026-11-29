@@ -7,7 +7,6 @@
 shader = ExtResource("reflexo")
 
 [node name="Rio" type="Sprite2D"]
-z_index = 6
 texture_filter = 1
 material = SubResource("material")
 texture = ExtResource("agua")

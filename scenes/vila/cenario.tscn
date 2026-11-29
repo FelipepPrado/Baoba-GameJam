@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/vila/cenario.gd" id="cenario"]
+[ext_resource type="Script" path="res://scenes/vila/camada_do_cenario.gd" id="camada"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/horizonte.png" id="ceu"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/montanhas.png" id="montanhas"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/arvores_distantes.png" id="distantes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/arvores_medias.png" id="medias"]
+[ext_resource type="PackedScene" path="res://scenes/vila/grande_arvore.tscn" id="grande_arvore"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/arvores_proximas.png" id="proximas"]
+[ext_resource type="Texture2D" path="res://assets/tiles/vila/chao.png" id="terra"]
+[ext_resource type="Texture2D" path="res://assets/tiles/vila/grama.png" id="grama"]
+[ext_resource type="PackedScene" path="res://scenes/vila/rio.tscn" id="rio"]
+
+[node name="Cenario" type="Node2D"]
+script = ExtResource("cenario")
+
+[node name="Ceu" type="Node2D" parent="."]
+position = Vector2(720, 180)
+script = ExtResource("camada")
+luz = 0
+paralaxe = 0.03
+
+[node name="Arte" type="Sprite2D" parent="Ceu"]
+texture = ExtResource("ceu")
+
+[node name="Montanhas" type="Node2D" parent="."]
+position = Vector2(720, 180)
+script = ExtResource("camada")
+luz = 1
+paralaxe = 0.08
+
+[node name="Arte" type="Sprite2D" parent="Montanhas"]
+texture = ExtResource("montanhas")
+
+[node name="ArvoresDistantes" type="Node2D" parent="."]
+visible = false
+position = Vector2(720, 155)
+script = ExtResource("camada")
+camada_no_figma = "Tree_Pdistant 1"
+luz = 1
+paralaxe = 0.16
+
+[node name="Arte" type="Sprite2D" parent="ArvoresDistantes"]
+texture = ExtResource("distantes")
+
+[node name="ArvoresMedias" type="Node2D" parent="."]
+visible = false
+position = Vector2(720, 171.5)
+script = ExtResource("camada")
+camada_no_figma = "Tree_Pmedium 1"
+luz = 1
+paralaxe = 0.34
+
+[node name="Arte" type="Sprite2D" parent="ArvoresMedias"]
+texture = ExtResource("medias")
+
+[node name="GrandeArvore" parent="." instance=ExtResource("grande_arvore")]
+
+[node name="ArvoresProximas" type="Node2D" parent="."]
+position = Vector2(720, 191.5)
+script = ExtResource("camada")
+camada_no_figma = "Tree_Pclose 1"
+luz = 1
+paralaxe = 0.56
+
+[node name="Arte" type="Sprite2D" parent="ArvoresProximas"]
+texture = ExtResource("proximas")
+
+[node name="Chao" type="Node2D" parent="."]
+position = Vector2(0, 275)
+scale = Vector2(1.2, 1.2)
+script = ExtResource("camada")
+camada_no_figma = "Ground 1"
+
+[node name="Arte" type="Sprite2D" parent="Chao"]
+texture_repeat = 2
+texture = ExtResource("terra")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1200, 32)
+
+[node name="Casas" type="Node2D" parent="."]
+script = ExtResource("camada")
+camada_no_figma = "House1 1, House3 1, House2 1, House1_Flower 1"
+
+[node name="Marcos" type="Node2D" parent="."]
+script = ExtResource("camada")
+
+[node name="Grama" type="Node2D" parent="."]
+position = Vector2(0, 267.8)
+scale = Vector2(1.2, 1.2)
+script = ExtResource("camada")
+camada_no_figma = "GrassNew 1"
+na_frente = true
+
+[node name="Arte" type="Sprite2D" parent="Grama"]
+texture_repeat = 2
+texture = ExtResource("grama")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1200, 13)
+
+[node name="Rio" type="Node2D" parent="."]
+position = Vector2(0, 305)
+script = ExtResource("camada")
+na_frente = true
+
+[node name="Arte" parent="Rio" instance=ExtResource("rio")]

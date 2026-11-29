@@ -1,16 +1,18 @@
-extends Node2D
+extends CamadaDoCenario
 
-## A Grande Árvore vive no mundo, como em Kingdom: o zoom da câmera a aumenta
-## junto com o resto da vila. Só a posição horizontal tem paralaxe, com a mesma
-## convenção de camada_paralaxe.gd (0 = presa à câmera, 1 = presa ao mundo).
-## Ajustes em Vila > GrandeArvore, no Inspector.
-@export_group("Paralaxe")
-@export_range(0.0, 1.0) var paralaxe := 0.35
-@export_group("Enquadramento")
-@export var centro_da_aldeia := 720.0
-@export var altura_do_solo := 230.0
-## Escala fixa em unidades do mundo (não depende da tela nem do zoom).
-@export_range(0.3, 4.0) var escala := 0.9
+## A Grande Árvore é a camada "Big_Tree 1" do cenário. Vive no mundo, como em
+## Kingdom: o zoom da câmera a aumenta junto com o resto da vila. A paralaxe
+## horizontal vem de CamadaDoCenario; a altura do solo é position.y e o
+## tamanho é scale, ambos no nó GrandeArvore de cenario.tscn.
+## Quanto a copa balança com o vento (radianos). Árvore gigante: bem pouco.
+@export_range(0.0, 0.05) var balanco := 0.002
+@export_group("Névoa")
+## Cor do ar que cobre a árvore e a deixa chapada, como algo distante.
+@export var nevoa_cor := Color(0.66, 0.8, 0.78)
+## 0 = sem névoa, 1 = só a cor da névoa.
+@export_range(0.0, 1.0) var nevoa := 0.35
+## Névoa extra na base (tronco e raízes), subindo do chão da floresta.
+@export_range(0.0, 1.0) var nevoa_embaixo := 0.25
 @onready var copa: Sprite2D = $Copa
 @onready var tronco: Sprite2D = $Tronco
 
@@ -19,16 +21,22 @@ var _balanco_forca := 1.0
 var _tween_cor: Tween
 
 func _ready() -> void:
+	super()
+	var material := copa.material as ShaderMaterial
+	if material:
+		material.set_shader_parameter("cor_nevoa", nevoa_cor)
+		material.set_shader_parameter("intensidade", nevoa)
+		material.set_shader_parameter("mais_embaixo", nevoa_embaixo)
 	Events.parametros_mudaram.connect(_atualizar_arvore)
 	_atualizar_arvore(true)
 
 func _process(delta: float) -> void:
+	super(delta)
 	_tempo += delta
-	copa.rotation = sin(_tempo * 1.1) * 0.012 * _balanco_forca
-	var tela := get_viewport_rect().size
-	var centro: Vector2 = get_canvas_transform().affine_inverse() * (tela * 0.5)
-	position = Vector2(centro.x * (1.0 - paralaxe) + centro_da_aldeia * paralaxe, altura_do_solo)
-	scale = Vector2.ONE * escala
+	copa.rotation = sin(_tempo * 0.6) * balanco * _balanco_forca
+	var material := copa.material as ShaderMaterial
+	if material:
+		material.set_shader_parameter("tinta", modulate * copa.modulate)
 
 func _atualizar_arvore(imediato := false) -> void:
 	var t := clampf(float(GameState.equilibrio) / 24.0, -1.0, 1.0)
