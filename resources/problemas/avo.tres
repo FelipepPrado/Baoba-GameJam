@@ -7,4 +7,4 @@ script = ExtResource("p")
 id = "avo"
 morador = "Avô"
 relato = "O avô indica os primeiros passos."
-conversa = Array[String](["Essa é a nossa casa, meu neto. Daqui você enxerga a aldeia inteira.", "Neto: Por onde eu começo, vô?", "Pelo povo. Ande pela aldeia e converse com quem encontrar. Cada um sabe do seu problema melhor do que eu.", "Quem tem um balão sobre a cabeça precisa de ajuda. Chegue perto e aperte E. Comece por quem você quiser.", "Se ficar perdido, volte aqui. Eu ainda sei uma coisa ou outra."])
+conversa = Array[String](["Neto: Por onde eu começo, vô?", "Pelo povo. Ande pela aldeia e converse com quem encontrar. Cada um sabe do seu problema melhor do que eu.", "Se ficar perdido, volte aqui. Eu ainda sei uma coisa ou outra."])

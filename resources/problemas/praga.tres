@@ -24,7 +24,7 @@ dica_referencia = "Vi algo junto da pedra alta."
 local = "junto da pedra alta, no centro da aldeia"
 satisfacao = 8
 equilibrio = -11
-dica_propria = "Plantas repelentes e mão na terra. Dá trabalho, mas é honesto. As sementes devem estar [local]. Procura direito."
+dica_propria = "Plantas repelentes e mão na terra. Dá trabalho, mas é honesto. O ramo de erva deve estar [local]. Procura direito."
 dicas_para_outros = Dictionary[String, String]({
 "adubo": "O povo gastou as forças na praga e sobrou pouco para o resto. Pense nisso antes da próxima escolha. O adubo está [local].",
 "irrigacao": "A cata manual toma o dia de todo mundo, e a aldeia reclama do cansaço. Funcionou, mas custou caro. Para a água, procura [local]."
@@ -47,7 +47,7 @@ dica_referencia = "Olhe em volta dos cestos de palha."
 local = "perto dos cestos de palha, na ponta leste"
 satisfacao = 12
 equilibrio = -1
-dica_propria = "Joaninhas e armadilhas, inteligente. A caixa com as armadilhas está [local]. Vai lá buscar."
+dica_propria = "Joaninhas e armadilhas, inteligente. A placa adesiva está [local]. Vai lá buscar."
 dicas_para_outros = Dictionary[String, String]({
 "adubo": "A plantação respira de novo, então ponto para você. Para o adubo, procura [local].",
 "irrigacao": "As joaninhas limparam as folhas, e as armadilhas seguram o resto. Boa escolha. Agora a água: olha [local]."
