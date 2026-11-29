@@ -10,8 +10,9 @@ const ARQUIVO_FINAIS := "user://finais.cfg"
 const TOTAL_FINAIS := 4
 const PROBLEMAS_ORDEM: Array[String] = ["irrigacao", "adubo", "praga"]
 
-@export var limite_equilibrio := 10
-@export var satisfacao_minima := 28
+@export var limite_equilibrio := 13
+@export var limite_cauteloso := 6
+@export var satisfacao_minima := 30
 @export var fase_final: FaseDoCeu = preload("res://resources/ceu/4_noite.tres")
 @export var cor_personagens := Color(0.78, 0.82, 0.9, 1.0)
 
@@ -22,11 +23,11 @@ const PROBLEMAS_ORDEM: Array[String] = ["irrigacao", "adubo", "praga"]
 	"Agora posso descansar em paz. A Grande Árvore está em boas mãos, e a aldeia também.",
 	"Estou orgulhoso de você. Vá, cuide dela.",
 ]
-## Equilíbrio dentro do limite, mas a satisfação não chegou ao mínimo.
+## Equilíbrio compensado perto de zero (um extremo de cada lado), mas com desgaste na satisfação.
 @export var falas_cauteloso: Array[String] = [
-	"Você manteve o prumo, meu neto, mas a aldeia ainda precisa de coragem para florescer.",
-	"Nem tudo precisa ser contido para ser seguro. Às vezes, cuidar também é ousar um pouco mais.",
-	"Continue ouvindo a aldeia e a terra. O caminho está aberto diante de você.",
+	"Você segurou a balança de pé, meu neto, mas compensar um extremo com o outro deixou marcas.",
+	"Onde faltou ferramenta, o povo cansou; onde sobrou máquina, o coração da aldeia teve medo.",
+	"A harmonia de verdade nasce quando o novo e a raiz caminham juntos. Continue ouvindo a terra.",
 ]
 @export var falas_preocupado: Array[String] = [
 	"(quase sem voz) Então foi isso... Você escolheu a máquina antes de ouvir a terra.",
@@ -69,7 +70,7 @@ func _aplicar_noite() -> void:
 func _tipo_do_final() -> String:
 	if absi(GameState.equilibrio) <= limite_equilibrio and GameState.satisfacao >= satisfacao_minima:
 		return "orgulhoso"
-	if absi(GameState.equilibrio) <= limite_equilibrio:
+	if absi(GameState.equilibrio) <= limite_cauteloso:
 		return "cauteloso"
 	if GameState.equilibrio > 0:
 		return "preocupado"
@@ -122,10 +123,25 @@ func _cor_do_final(tipo: String) -> Color:
 		_: return Color(0.94, 0.66, 0.42)
 
 
-func _rotulo_equilibrio() -> String:
-	if absi(GameState.equilibrio) <= limite_equilibrio:
-		return "Em harmonia"
-	return "Pendeu para a tecnologia" if GameState.equilibrio > 0 else "Pendeu para a tradição"
+func _rotulo_equilibrio(tipo: String) -> String:
+	match tipo:
+		"orgulhoso": return "Em harmonia"
+		"cauteloso": return "Extremos compensados"
+		"preocupado": return "Pendeu para a tecnologia"
+		_: return "Pendeu para a tradição"
+
+
+func _satisfacao_percentual() -> int:
+	var maxima := 0
+	for id_prob in PROBLEMAS_ORDEM:
+		var prob := GameState.problema_por_id(id_prob)
+		if not prob or prob.opcoes.is_empty():
+			continue
+		var melhor := -1000
+		for opc in prob.opcoes:
+			melhor = maxi(melhor, opc.satisfacao)
+		maxima += melhor
+	return roundi(100.0 * GameState.satisfacao / float(maxi(1, maxima)))
 
 
 func _mostrar_resumo(tipo: String, descobertos: int) -> void:
@@ -150,7 +166,7 @@ func _mostrar_resumo(tipo: String, descobertos: int) -> void:
 	raiz.add_child(centro)
 
 	var painel := PanelContainer.new()
-	painel.custom_minimum_size = Vector2(440, 0)
+	painel.custom_minimum_size = Vector2(460, 0)
 	var estilo := StyleBoxFlat.new()
 	estilo.bg_color = Color(0.10, 0.15, 0.13, 0.96)
 	estilo.border_color = _cor_do_final(tipo)
@@ -166,14 +182,14 @@ func _mostrar_resumo(tipo: String, descobertos: int) -> void:
 	var titulo := Label.new()
 	titulo.text = _titulo_do_final(tipo)
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	titulo.add_theme_font_size_override("font_size", 18)
+	titulo.add_theme_font_size_override("font_size", 16)
 	titulo.add_theme_color_override("font_color", _cor_do_final(tipo))
 	col.add_child(titulo)
 
 	var sub := Label.new()
 	sub.text = "%d de %d finais descobertos" % [descobertos, TOTAL_FINAIS]
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.add_theme_font_size_override("font_size", 11)
+	sub.add_theme_font_size_override("font_size", 10)
 	sub.add_theme_color_override("font_color", Color(0.84, 0.88, 0.80))
 	col.add_child(sub)
 
@@ -186,16 +202,17 @@ func _mostrar_resumo(tipo: String, descobertos: int) -> void:
 		var opc: OpcaoData = GameState.resolvidos.get(id_prob)
 		if prob and opc:
 			var l := Label.new()
+			l.theme_type_variation = &"Narrativa"
 			l.text = "· %s: %s" % [prob.morador, opc.descricao]
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.add_theme_font_size_override("font_size", 12)
+			l.add_theme_font_size_override("font_size", 13)
 			escolhas_box.add_child(l)
 
 	var stats := Label.new()
-	stats.text = "Satisfação: %d   ·   Equilíbrio: %s" % [GameState.satisfacao, _rotulo_equilibrio()]
+	stats.text = "Satisfação: %d%%  ·  %s" % [_satisfacao_percentual(), _rotulo_equilibrio(tipo)]
 	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stats.add_theme_font_size_override("font_size", 12)
+	stats.add_theme_font_size_override("font_size", 10)
 	stats.add_theme_color_override("font_color", Color(0.95, 0.82, 0.55))
 	col.add_child(stats)
 
@@ -206,13 +223,13 @@ func _mostrar_resumo(tipo: String, descobertos: int) -> void:
 
 	var btn_creditos := Button.new()
 	btn_creditos.text = "Ver créditos"
-	btn_creditos.add_theme_font_size_override("font_size", 12)
+	btn_creditos.add_theme_font_size_override("font_size", 11)
 	btn_creditos.pressed.connect(func() -> void: Transicao.ir_para(get_tree(), CREDITOS, 1.0))
 	botoes.add_child(btn_creditos)
 
 	var btn_jogar := Button.new()
 	btn_jogar.text = "Jogar novamente"
-	btn_jogar.add_theme_font_size_override("font_size", 12)
+	btn_jogar.add_theme_font_size_override("font_size", 11)
 	btn_jogar.pressed.connect(func() -> void:
 		GameState.reiniciar()
 		GameState.limpar_progresso()

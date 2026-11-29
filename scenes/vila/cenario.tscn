@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" path="res://scenes/vila/cenario.gd" id="cenario"]
 [ext_resource type="Script" path="res://scenes/vila/camada_do_cenario.gd" id="camada"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/horizonte.png" id="ceu"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/horizonte_sem_nuvens.png" id="ceu"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/nuvens.png" id="nuvens"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/nuvens_frente.png" id="nuvens_frente"]
+[ext_resource type="Script" path="res://scenes/vila/nuvem.gd" id="nuvem_script"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/sol.png" id="sol"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/montanhas.png" id="montanhas"]
 [ext_resource type="Texture2D" path="res://assets/sprites/vila/arvores_distantes.png" id="distantes"]
@@ -29,6 +32,47 @@ texture = ExtResource("ceu")
 position = Vector2(100, -30)
 texture = ExtResource("sol")
 
+[node name="Nuvens" type="Node2D" parent="."]
+position = Vector2(720, 180)
+script = ExtResource("camada")
+luz = 0
+paralaxe = 0.08
+
+[node name="NuvemLarga" type="Sprite2D" parent="Nuvens"]
+position = Vector2(-500, -95)
+texture_filter = 1
+texture = ExtResource("nuvens")
+hframes = 4
+script = ExtResource("nuvem_script")
+velocidade = 6.0
+
+[node name="NuvemAlta" type="Sprite2D" parent="Nuvens"]
+position = Vector2(-160, -90)
+texture_filter = 1
+texture = ExtResource("nuvens")
+hframes = 4
+frame = 1
+script = ExtResource("nuvem_script")
+velocidade = 10.0
+
+[node name="NuvemDupla" type="Sprite2D" parent="Nuvens"]
+position = Vector2(185, -86)
+texture_filter = 1
+texture = ExtResource("nuvens")
+hframes = 4
+frame = 2
+script = ExtResource("nuvem_script")
+velocidade = 4.0
+
+[node name="NuvemFina" type="Sprite2D" parent="Nuvens"]
+position = Vector2(520, -95)
+texture_filter = 1
+texture = ExtResource("nuvens")
+hframes = 4
+frame = 3
+script = ExtResource("nuvem_script")
+velocidade = 7.0
+
 [node name="Montanhas" type="Node2D" parent="."]
 position = Vector2(720, 180)
 script = ExtResource("camada")
@@ -40,9 +84,9 @@ texture = ExtResource("montanhas")
 
 [node name="ArvoresDistantes" type="Node2D" parent="."]
 visible = false
-position = Vector2(720, 155)
+position = Vector2(720, 160)
 script = ExtResource("camada")
-camada_no_figma = "Tree_Pdistant 1"
+camada_no_figma = "Tree_Pdistant 2"
 luz = 1
 paralaxe = 0.16
 
@@ -50,22 +94,54 @@ paralaxe = 0.16
 texture = ExtResource("distantes")
 
 [node name="ArvoresMedias" type="Node2D" parent="."]
-visible = false
-position = Vector2(720, 171.5)
+position = Vector2(720, 245.3)
 script = ExtResource("camada")
-camada_no_figma = "Tree_Pmedium 1"
+camada_no_figma = "Tree_Pmedium 2"
 luz = 1
-paralaxe = 0.34
+paralaxe = 0.08
 
 [node name="Arte" type="Sprite2D" parent="ArvoresMedias"]
+scale = Vector2(0.36, 0.36)
+texture_repeat = 2
 texture = ExtResource("medias")
+region_enabled = true
+region_rect = Rect2(1240, 0, 4000, 167)
 
 [node name="GrandeArvore" parent="." instance=ExtResource("grande_arvore")]
+
+[node name="NuvensFrente" type="Node2D" parent="."]
+position = Vector2(720, 180)
+script = ExtResource("camada")
+luz = 0
+paralaxe = 0.27
+
+[node name="NuvemSobreCopaOeste" type="Sprite2D" parent="NuvensFrente"]
+position = Vector2(-251, -131)
+texture_filter = 1
+texture = ExtResource("nuvens_frente")
+hframes = 4
+frame = 2
+script = ExtResource("nuvem_script")
+velocidade = 5.0
+altura_minima = -131.0
+altura_maxima = -115.0
+
+[node name="NuvemSobreCopaLeste" type="Sprite2D" parent="NuvensFrente"]
+position = Vector2(204, -119)
+texture_filter = 1
+texture = ExtResource("nuvens_frente")
+hframes = 4
+frame = 1
+flip_h = true
+script = ExtResource("nuvem_script")
+velocidade = 8.0
+altura_minima = -131.0
+altura_maxima = -115.0
 
 [node name="ArvoresProximas" type="Node2D" parent="."]
 position = Vector2(720, 191.5)
 script = ExtResource("camada")
-camada_no_figma = "Tree_Pclose 1"
+camada_no_figma = "Tree_Pclose 2"
 luz = 1
 paralaxe = 0.56
 
@@ -87,7 +163,7 @@ region_rect = Rect2(0, 0, 1200, 32)
 
 [node name="Casas" type="Node2D" parent="."]
 script = ExtResource("camada")
-camada_no_figma = "House1 1, House3 1, House2 1, House1_Flower 1"
+camada_no_figma = "House3 1, House1_Flower 1, House2N 1"
 
 [node name="Marcos" type="Node2D" parent="."]
 script = ExtResource("camada")

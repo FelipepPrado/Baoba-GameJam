@@ -85,7 +85,11 @@ func fechar() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and not _configuracoes and event.is_action_pressed("ui_cancel"):
+	if not visible or _configuracoes:
+		return
+	var tecla := event as InputEventKey
+	var atalho_p := tecla != null and tecla.pressed and not tecla.echo and tecla.physical_keycode == KEY_P
+	if event.is_action_pressed("ui_cancel") or atalho_p:
 		get_viewport().set_input_as_handled()
 		fechar()
 

@@ -6,7 +6,7 @@ const AGRADECIMENTO_PADRAO := "Olhe o que construímos juntos. Obrigado pela aju
 const PREFIXO_NETO := "Neto: "
 const PREFIXO_APARELHO := "Aparelho: "
 const PROBLEMAS: Array[String] = ["irrigacao", "adubo", "praga"]
-const TEXTO_CONTINUAR := "Enter · Continuar  ▼"
+const TEXTO_CONTINUAR := "Enter · Continuar  »"
 
 ## Aviso de interação vindo da vila, como "[E] Conversar com Lina":
 ## cada [..] vira uma tecla desenhada.
@@ -59,6 +59,7 @@ var _hud_na_conversa := false
 @onready var blueprint: Blueprint = $Blueprint
 @onready var puzzle_overlay: PuzzleOverlay = $PuzzleOverlay
 var _pausa: PausaOverlay
+var _botao_pausa: Button
 var _cartao_objetivo: PanelContainer
 var _painel_objetivo: VBoxContainer
 var _ultimo_char_voz := -1
@@ -71,6 +72,7 @@ signal _avancou
 
 func _ready() -> void:
 	_calcular_maximos()
+	_montar_botao_pausa()
 	_montar_objetivo_hud()
 	_pausa = PausaOverlay.new()
 	add_child(_pausa)
@@ -115,6 +117,44 @@ func _registrar_dica(texto: String, pista: String) -> void:
 	_atualizar_objetivo()
 
 
+func _montar_botao_pausa() -> void:
+	_botao_pausa = Button.new()
+	_botao_pausa.name = "BotaoPausa"
+	_botao_pausa.text = "II  P"
+	_botao_pausa.theme = ($Faixa as Control).theme
+	_botao_pausa.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_botao_pausa.focus_mode = Control.FOCUS_NONE
+	_botao_pausa.anchor_left = 1.0
+	_botao_pausa.anchor_right = 1.0
+	_botao_pausa.anchor_top = 0.0
+	_botao_pausa.anchor_bottom = 0.0
+	_botao_pausa.offset_left = -64.0
+	_botao_pausa.offset_right = -12.0
+	_botao_pausa.offset_top = 10.0
+	_botao_pausa.offset_bottom = 32.0
+	_botao_pausa.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_botao_pausa.add_theme_font_size_override("font_size", 10)
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(0.08, 0.14, 0.13, 0.72)
+	normal.border_color = Color(0.35, 0.46, 0.40, 0.85)
+	normal.set_border_width_all(1)
+	normal.content_margin_left = 7.0
+	normal.content_margin_right = 7.0
+	normal.content_margin_top = 3.0
+	normal.content_margin_bottom = 3.0
+	var realce := normal.duplicate() as StyleBoxFlat
+	realce.bg_color = Color(0.18, 0.29, 0.25, 0.92)
+	realce.border_color = Color(0.89, 0.77, 0.50, 0.95)
+	_botao_pausa.add_theme_stylebox_override("normal", normal)
+	_botao_pausa.add_theme_stylebox_override("hover", realce)
+	_botao_pausa.add_theme_stylebox_override("pressed", realce)
+	_botao_pausa.pressed.connect(func() -> void:
+		if _pode_pausar() and not _pausa.visible:
+			_pausa.abrir()
+	)
+	add_child(_botao_pausa)
+
+
 func _montar_objetivo_hud() -> void:
 	_cartao_objetivo = PanelContainer.new()
 	_cartao_objetivo.name = "CartaoAparelho"
@@ -125,10 +165,10 @@ func _montar_objetivo_hud() -> void:
 	_cartao_objetivo.anchor_right = 1.0
 	_cartao_objetivo.anchor_top = 0.0
 	_cartao_objetivo.anchor_bottom = 0.0
-	_cartao_objetivo.offset_left = -224.0
+	_cartao_objetivo.offset_left = -236.0
 	_cartao_objetivo.offset_right = -12.0
-	_cartao_objetivo.offset_top = 10.0
-	_cartao_objetivo.offset_bottom = 10.0
+	_cartao_objetivo.offset_top = 38.0
+	_cartao_objetivo.offset_bottom = 38.0
 	_cartao_objetivo.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_cartao_objetivo.grow_vertical = Control.GROW_DIRECTION_END
 
@@ -156,29 +196,31 @@ func _atualizar_objetivo() -> void:
 			if not GameState.escolhida:
 				_cartao_objetivo.hide()
 				return
-			_linha_objetivo(GameState.escolhida.objeto.capitalize(), Color(0.75, 0.93, 1.0), 11)
+			_linha_objetivo(GameState.escolhida.objeto.capitalize(), Color(0.75, 0.93, 1.0), 10, false)
 			for p in GameState.pistas:
-				_linha_objetivo(p, Color(0.95, 0.94, 0.88), 10)
+				_linha_objetivo(p, Color(0.95, 0.94, 0.88), 12, true)
 			_cartao_objetivo.show()
 		GameState.Etapa.RETORNANDO:
 			if not GameState.escolhida or not GameState.ativo:
 				_cartao_objetivo.hide()
 				return
-			_linha_objetivo("%s  →  %s" % [GameState.escolhida.objeto.capitalize(), GameState.ativo.morador], Color(0.66, 0.96, 0.64), 11)
+			_linha_objetivo("%s  »  %s" % [GameState.escolhida.objeto.capitalize(), GameState.ativo.morador], Color(0.66, 0.96, 0.64), 10, false)
 			_cartao_objetivo.show()
 		_:
 			_cartao_objetivo.hide()
 
 
-func _linha_objetivo(texto: String, cor: Color, tamanho: int) -> void:
-	_painel_objetivo.add_child(_criar_label_objetivo(texto, cor, tamanho))
+func _linha_objetivo(texto: String, cor: Color, tamanho: int, narrativa := false) -> void:
+	_painel_objetivo.add_child(_criar_label_objetivo(texto, cor, tamanho, narrativa))
 
 
-func _criar_label_objetivo(texto: String, cor: Color, tamanho: int) -> Label:
+func _criar_label_objetivo(texto: String, cor: Color, tamanho: int, narrativa := false) -> Label:
 	var l := Label.new()
+	if narrativa:
+		l.theme_type_variation = &"Narrativa"
 	l.text = texto
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.custom_minimum_size = Vector2(200.0, 0.0)
+	l.custom_minimum_size = Vector2(216.0, 0.0)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size", tamanho)
@@ -361,12 +403,23 @@ func _fechar() -> void:
 	tween.tween_property($Faixa, "modulate:a", 1.0, duracao_faixas)
 	if _cartao_objetivo:
 		tween.tween_property(_cartao_objetivo, "modulate:a", 1.0, duracao_faixas)
+	if _botao_pausa:
+		_botao_pausa.mouse_filter = Control.MOUSE_FILTER_STOP
+		tween.tween_property(_botao_pausa, "modulate:a", 1.0, duracao_faixas)
 	tween.tween_property(aparelho, "modulate:a", 0.0, duracao_faixas)
 
-func _unhandled_input(event: InputEvent) -> void:
-	var pode_pausar := (not _em_conversa and not blueprint.visible and GameState.etapa != GameState.Etapa.CONSTRUINDO) \
+func _pode_pausar() -> bool:
+	return (not _em_conversa and not blueprint.visible and GameState.etapa != GameState.Etapa.CONSTRUINDO) \
 		or (puzzle_overlay.visible and GameState.etapa == GameState.Etapa.MONTANDO)
-	if event.is_action_pressed("ui_cancel") and pode_pausar and not _pausa.visible:
+
+func _eh_atalho_pausa(event: InputEvent) -> bool:
+	if event.is_action_pressed("ui_cancel"):
+		return true
+	var tecla := event as InputEventKey
+	return tecla != null and tecla.pressed and not tecla.echo and tecla.physical_keycode == KEY_P
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _eh_atalho_pausa(event) and _pode_pausar() and not _pausa.visible:
 		get_viewport().set_input_as_handled()
 		_pausa.abrir()
 		return
@@ -415,7 +468,7 @@ func _tocar_cinematica(com_aparelho: bool) -> void:
 		botao.disabled = true
 	fala.visible_ratio = 0.0
 	aparelho.modulate.a = 0.0
-	avancar_dica.text = "▼" if _avancos >= avancos_para_aprender else TEXTO_CONTINUAR
+	avancar_dica.text = "»" if _avancos >= avancos_para_aprender else TEXTO_CONTINUAR
 	avancar_dica.show()
 
 	# 1. Faixas de cinema entram e o HUD sai.
@@ -425,6 +478,9 @@ func _tocar_cinematica(com_aparelho: bool) -> void:
 	tween.tween_property($Faixa, "modulate:a", 1.0 if _hud_na_conversa else 0.0, duracao_faixas)
 	if _cartao_objetivo:
 		tween.tween_property(_cartao_objetivo, "modulate:a", 0.0, duracao_faixas)
+	if _botao_pausa:
+		_botao_pausa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tween.tween_property(_botao_pausa, "modulate:a", 0.0, duracao_faixas)
 	if not await _passo(tween, sequencia):
 		return
 

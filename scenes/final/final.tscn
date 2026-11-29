@@ -14,3 +14,9 @@ texture = ExtResource("ceu_noturno")
 
 [node name="Sol" parent="Cenario/Ceu"]
 visible = false
+
+[node name="Nuvens" parent="Cenario"]
+visible = false
+
+[node name="NuvensFrente" parent="Cenario"]
+visible = false

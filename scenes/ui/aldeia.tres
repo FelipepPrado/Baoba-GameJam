@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://dav40xal0li52"]
 
 [ext_resource type="FontFile" uid="uid://b74v57lgf3van" path="res://assets/fonts/pixelify_sans.ttf" id="pixel"]
+[ext_resource type="FontFile" path="res://assets/fonts/silkscreen.ttf" id="silk"]
 
 [sub_resource type="StyleBoxFlat" id="foco"]
 content_margin_left = 0.0
@@ -69,21 +70,47 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.28, 0.38, 0.31, 1)
 
+[sub_resource type="StyleBoxEmpty" id="so_texto"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+
 [resource]
-default_font = ExtResource("pixel")
-default_font_size = 15
+default_font = ExtResource("silk")
+default_font_size = 12
 Button/colors/font_color = Color(0.97, 0.95, 0.87, 1)
+Button/font_sizes/font_size = 12
 Button/styles/focus = SubResource("foco")
 Button/styles/hover = SubResource("realce")
 Button/styles/normal = SubResource("botao")
 Button/styles/pressed = SubResource("realce")
+BotaoTexto/base_type = &"Button"
+BotaoTexto/colors/font_color = Color(0.86, 0.82, 0.7, 1)
+BotaoTexto/colors/font_focus_color = Color(1, 0.93, 0.66, 1)
+BotaoTexto/colors/font_hover_color = Color(1, 0.93, 0.66, 1)
+BotaoTexto/colors/font_hover_pressed_color = Color(1, 0.93, 0.66, 1)
+BotaoTexto/colors/font_outline_color = Color(0.04, 0.08, 0.07, 1)
+BotaoTexto/colors/font_pressed_color = Color(1, 1, 1, 1)
+BotaoTexto/constants/outline_size = 5
+BotaoTexto/font_sizes/font_size = 17
+BotaoTexto/styles/disabled = SubResource("so_texto")
+BotaoTexto/styles/focus = SubResource("so_texto")
+BotaoTexto/styles/hover = SubResource("so_texto")
+BotaoTexto/styles/hover_pressed = SubResource("so_texto")
+BotaoTexto/styles/normal = SubResource("so_texto")
+BotaoTexto/styles/pressed = SubResource("so_texto")
 HSlider/styles/grabber_area = SubResource("trilho_cheio")
 HSlider/styles/grabber_area_highlight = SubResource("trilho_cheio")
 HSlider/styles/slider = SubResource("trilho")
 Label/colors/font_color = Color(0.97, 0.95, 0.87, 1)
 Legenda/base_type = &"Label"
 Legenda/colors/font_color = Color(0.9, 0.79, 0.57, 1)
-Legenda/font_sizes/font_size = 13
+Legenda/font_sizes/font_size = 11
+Narrativa/base_type = &"Label"
+Narrativa/colors/font_color = Color(0.97, 0.95, 0.87, 1)
+Narrativa/font_sizes/font_size = 14
+Narrativa/fonts/font = ExtResource("pixel")
 PanelContainer/styles/panel = SubResource("painel")
 Titulo/base_type = &"Label"
-Titulo/font_sizes/font_size = 29
+Titulo/font_sizes/font_size = 24

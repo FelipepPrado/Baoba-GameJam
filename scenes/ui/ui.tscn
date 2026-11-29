@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scenes/ui/params_hud.gd" id="params_hud"]
 [ext_resource type="Texture2D" path="res://assets/ui/caixa_dialogo.png" id="caixa"]
 [ext_resource type="FontFile" path="res://assets/fonts/pixelify_sans.ttf" id="pixel"]
+[ext_resource type="FontFile" path="res://assets/fonts/silkscreen.ttf" id="silk"]
 
 [sub_resource type="StyleBoxTexture" id="caixa"]
 content_margin_left = 22.0
@@ -32,7 +33,7 @@ border_width_bottom = 2
 border_color = Color(0.16, 0.11, 0.07, 1)
 
 [sub_resource type="Theme" id="tema_hud"]
-default_font = ExtResource("pixel")
+default_font = ExtResource("silk")
 Tecla/base_type = &"Label"
 Tecla/colors/font_color = Color(0.2, 0.14, 0.08, 1)
 Tecla/font_sizes/font_size = 10
@@ -93,6 +94,8 @@ Button/colors/font_color = Color(0.97, 0.95, 0.87, 1)
 Button/colors/font_hover_color = Color(1, 0.97, 0.88, 1)
 Button/colors/font_focus_color = Color(1, 0.97, 0.88, 1)
 Button/colors/font_disabled_color = Color(0.6, 0.62, 0.55, 1)
+Button/font_sizes/font_size = 11
+Button/fonts/font = ExtResource("silk")
 Button/styles/disabled = SubResource("botao_caixa")
 Button/styles/focus = SubResource("botao_caixa_foco")
 Button/styles/hover = SubResource("botao_caixa_realce")
@@ -101,7 +104,8 @@ Button/styles/pressed = SubResource("botao_caixa_realce")
 Label/colors/font_color = Color(0.97, 0.95, 0.87, 1)
 Falante/base_type = &"Label"
 Falante/colors/font_color = Color(1, 0.83, 0.53, 1)
-Falante/font_sizes/font_size = 16
+Falante/font_sizes/font_size = 13
+Falante/fonts/font = ExtResource("silk")
 Falante/styles/normal = SubResource("placa_falante")
 PanelContainer/styles/panel = SubResource("caixa")
 
@@ -151,12 +155,13 @@ texture_filter = 2
 layout_mode = 0
 offset_left = 16.0
 offset_top = 9.0
-offset_right = 400.0
+offset_right = 480.0
 offset_bottom = 27.0
 theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.25, 0.4, 1)
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = ExtResource("silk")
+theme_override_font_sizes/font_size = 11
 text = "APARELHO ATIVADO  ·  analisando soluções"
 
 [node name="Faixa" type="MarginContainer" parent="." unique_id=1099929675]
@@ -197,7 +202,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.97, 0.95, 0.87, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.06, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 
 [node name="MargemDialogo" type="VBoxContainer" parent="." unique_id=1113371452]
 anchors_preset = 7
@@ -240,8 +245,9 @@ autowrap_mode = 3
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.78, 0.45, 1)
-theme_override_font_sizes/font_size = 11
-text = "Enter · Continuar  ▼"
+theme_override_fonts/font = ExtResource("silk")
+theme_override_font_sizes/font_size = 10
+text = "Enter · Continuar  »"
 horizontal_alignment = 2
 
 [node name="DecisionOverlay" type="VBoxContainer" parent="MargemDialogo/DialogueBox/Coluna" unique_id=1234761201]

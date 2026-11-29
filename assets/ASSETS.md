@@ -4,7 +4,8 @@ Os PNGs em `placeholder/aldeia/` usam pixels inteiros. As cenas e os recursos da
 
 | Uso | Arquivo ou série | Tamanho | Estado |
 | --- | --- | --- | --- |
-| Planos da vila, com marcos de busca à frente da árvore | horizonte.png, aldeia_frente.png | 1440×360 | Provisório |
+| Planos da vila, com marcos de busca à frente da árvore | horizonte_sem_nuvens.png, aldeia_frente.png | 1440×360 | Provisório |
+| Nuvens móveis atrás da árvore e claras sobre a copa, com formatos diferentes | nuvens.png, nuvens_frente.png | 4 quadros de 148×62 cada | Provisório |
 | Céu em pixels da conversa final à noite (substitui o horizonte só em `scenes/final/final.tscn`) | ceu_noturno.svg | 1440×360 | Provisório |
 | Sol, separado do céu para andar a cada fase (`Cenario/Ceu/Sol`, posição em `resources/ceu/*.tres`) | sol.png | 97×97 | Provisório |
 | Montanhas que cobrem a base da árvore | montanhas.png | 1440×360 | Provisório |
@@ -24,29 +25,33 @@ As camadas abaixo vieram da página `Assets` do arquivo `GJ - Design`, no projet
 
 | Ordem | Camada no Figma | Nó em Cenario | Arquivo | Tamanho | Estado |
 | --- | --- | --- | --- | --- | --- |
-| — | — | Ceu | `placeholder/aldeia/horizonte.png` | 1440×360 | Provisório |
+| — | — | Ceu | `placeholder/aldeia/horizonte_sem_nuvens.png` | 1440×360 | Provisório |
+| — | — | Nuvens | `placeholder/aldeia/nuvens.png` | 4 × 148×62 | Provisório |
 | — | — | Ceu/Sol | `placeholder/aldeia/sol.png` | 97×97 | Provisório |
 | — | — | Montanhas | `placeholder/aldeia/montanhas.png` | 1440×360 | Provisório |
-| 1 | Tree_Pdistant 1 (oculta) | ArvoresDistantes | `sprites/vila/arvores_distantes.png` | 1440×210 | Figma |
-| 2 | Tree_Pmedium 1 (oculta) | ArvoresMedias | `sprites/vila/arvores_medias.png` | 1440×179 | Figma |
+| 1 | Tree_Pdistant 2 (oculta) | ArvoresDistantes | `sprites/vila/arvores_distantes.png` | 1440×167 | Figma |
+| 2 | Tree_Pmedium 2 (escala 0.36, no lugar dos pinheiros antigos) | ArvoresMedias | `sprites/vila/arvores_medias.png` | 1440×167, repetida | Figma |
 | 3 | Big_Tree 1 | GrandeArvore | `sprites/vila/grande_arvore.png` | 336×283 | Figma |
-| 4 | Tree_Pclose 1 | ArvoresProximas | `sprites/vila/arvores_proximas.png` | 1440×167 | Figma |
+| — | — | NuvensFrente | `placeholder/aldeia/nuvens_frente.png` | 4 × 148×62 | Provisório |
+| 4 | Tree_Pclose 2 | ArvoresProximas | `sprites/vila/arvores_proximas.png` | 1440×167 | Figma |
 | 5 | Ground 1 | Chao | `tiles/vila/chao.png` | 817×32 | Figma |
 | 6 | House1 1 | — | (removida; a vila usa `casa_1_flores.png`) | 121×69 | Sem uso |
 | 7 | House3 1 | Casas | `sprites/vila/casa_3.png` | 149×79 | Figma |
-| 8 | House2 1 | Casas | `sprites/vila/casa_2.png` | 121×69 | Figma |
+| 8 | House2 1 | — | `sprites/vila/casa_2.png` (substituída por `casa_2n.png`) | 121×69 | Sem uso |
+| 8 | House2N 1 | Casas (CasaOeste) | `sprites/vila/casa_2n.png` | 121×69 | Figma |
 | 9 | House1_Flower 1 | Casas | `sprites/vila/casa_1_flores.png` | 121×69 | Figma |
 | — | — | Marcos | `placeholder/aldeia/aldeia_frente.png` (regiões) | — | Provisório |
 | 10 | GrassNew 1 | Grama | `tiles/vila/grama.png` | 818×13 | Figma |
 | — | — | Rio | `placeholder/aldeia/aldeia_frente.png` (região) | 1440×55 | Provisório |
 
-`Grass 1` (818×20) está oculta no Figma e foi substituída por `GrassNew 1`.
+`Grass 1` (818×20) está oculta no Figma e foi substituída por `GrassNew 1`. As árvores `Tree_P* 1` também estão ocultas. Das versões `2`, só `Tree_Pclose 2` aparece no Figma. No jogo, `Tree_Pmedium 2` aparece com escala 0.36 no nó `Arte` (o PNG do Figma sem edição) na linha onde ficavam os pinheiros de `montanhas.png`, atrás da Grande Árvore e com a paralaxe lenta das montanhas (0.08). A distante continua oculta.
 
 ## Interface
 
 | Uso | Arquivo | Estado |
 | --- | --- | --- |
-| Fonte pixel da HUD, diálogos, menus e avisos | `fonts/pixelify_sans.ttf` | Final; Pixelify Sans, SIL OFL 1.1 (`fonts/OFL-pixelify-sans.txt`) |
+| Fonte pixel de títulos, botões, teclas, HUD e aparelho | `fonts/silkscreen.ttf` | Final; Silkscreen, SIL OFL 1.1 (`fonts/OFL-silkscreen.txt`) |
+| Fonte pixel das falas, descrições narrativas e créditos | `fonts/pixelify_sans.ttf` | Final; Pixelify Sans, SIL OFL 1.1 (`fonts/OFL-pixelify-sans.txt`) |
 
 ## Arte do Figma (arquivo "GJ - Design", página Assets)
 

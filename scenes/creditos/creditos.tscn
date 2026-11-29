@@ -26,7 +26,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 
 [node name="Painel" type="PanelContainer" parent="Centro"]
-custom_minimum_size = Vector2(380, 0)
+custom_minimum_size = Vector2(430, 0)
 theme = ExtResource("madeira")
 
 [node name="Margem" type="MarginContainer" parent="Centro/Painel"]
@@ -63,12 +63,14 @@ custom_minimum_size = Vector2(30, 0)
 
 [node name="Jogo" type="Label" parent="Centro/Painel/Margem/Linhas"]
 theme_type_variation = &"Legenda"
-text = "À sombra da Grande Árvore"
+text = "Baobá"
 horizontal_alignment = 1
 
 [node name="Equipe" type="Label" parent="Centro/Painel/Margem/Linhas"]
 unique_name_in_owner = true
+theme_type_variation = &"Narrativa"
 theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 14
 text = "Equipe"
 autowrap_mode = 3
 

@@ -5,11 +5,14 @@ extends Node2D
 ## Usada pela intro e pelos finais: a cena filha chama `await tocar(falas)`.
 ## Linhas que começam com "Neto: " são do neto; as outras, do avô.
 ## Uma rubrica no começo da linha, como "(voz fraca) ...", não aparece: só deixa a fala mais lenta.
-## Enter, espaço, E ou clique avançam; Esc pula a conversa.
+## Enter, espaço, E ou clique avançam; um botão discreto com confirmação permite pular.
 
 signal _avancou
 
 const PREFIXO_NETO := "Neto: "
+const TEMA_UI := preload("res://scenes/ui/aldeia.tres")
+const TEXTO_PULAR := "Pular »"
+const TEXTO_CONFIRMAR_PULAR := "Confirmar pular »"
 
 @export_group("Ritmo")
 @export var letras_por_segundo := 30.0
@@ -34,6 +37,7 @@ var _tween: Tween
 var _aguardando := false
 var _pulando := false
 var _tempo := 0.0
+var _botao_pular: Button
 
 @onready var avo: AnimatedSprite2D = $Avo
 @onready var neto: AnimatedSprite2D = $Neto
@@ -52,6 +56,7 @@ func tocar(falas: Array[String]) -> void:
 		personagem.speed_scale = randf_range(0.85, 1.15)
 	balao.modulate.a = 0.0
 	seguir.hide()
+	_montar_botao_pular()
 	ponta.draw.connect(_desenhar_ponta)
 	ponta.queue_redraw()
 	await get_tree().create_timer(pausa_antes).timeout
@@ -59,6 +64,9 @@ func tocar(falas: Array[String]) -> void:
 		if _pulando:
 			break
 		await _dizer(linha)
+	if _botao_pular:
+		_botao_pular.queue_free()
+		_botao_pular = null
 	if not _pulando:
 		await get_tree().create_timer(pausa_depois).timeout
 
@@ -69,16 +77,61 @@ func _process(delta: float) -> void:
 	_posicionar_balao()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		_pulando = true
-		_avancar()
-		return
 	var avancar: bool = event.is_action_pressed("ui_accept") or event.is_action_pressed("interagir") \
 		or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT)
 	if avancar:
+		if _botao_pular and _botao_pular.text != TEXTO_PULAR:
+			_botao_pular.text = TEXTO_PULAR
 		get_viewport().set_input_as_handled()
 		_avancar()
+
+func _montar_botao_pular() -> void:
+	var camada := $Falas as CanvasLayer
+	if not camada or _botao_pular:
+		return
+	_botao_pular = Button.new()
+	_botao_pular.name = "BotaoPular"
+	_botao_pular.theme = TEMA_UI
+	_botao_pular.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_botao_pular.text = TEXTO_PULAR
+	_botao_pular.focus_mode = Control.FOCUS_NONE
+	_botao_pular.anchor_left = 1.0
+	_botao_pular.anchor_right = 1.0
+	_botao_pular.anchor_top = 1.0
+	_botao_pular.anchor_bottom = 1.0
+	_botao_pular.offset_left = -92.0
+	_botao_pular.offset_right = -12.0
+	_botao_pular.offset_top = -32.0
+	_botao_pular.offset_bottom = -10.0
+	_botao_pular.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_botao_pular.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_botao_pular.add_theme_font_size_override("font_size", 10)
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(0.06, 0.11, 0.10, 0.65)
+	normal.border_color = Color(0.35, 0.44, 0.38, 0.78)
+	normal.set_border_width_all(1)
+	normal.content_margin_left = 8.0
+	normal.content_margin_right = 8.0
+	normal.content_margin_top = 4.0
+	normal.content_margin_bottom = 4.0
+	var realce := normal.duplicate() as StyleBoxFlat
+	realce.bg_color = Color(0.16, 0.27, 0.23, 0.92)
+	realce.border_color = Color(0.89, 0.77, 0.50, 0.95)
+	_botao_pular.add_theme_stylebox_override("normal", normal)
+	_botao_pular.add_theme_stylebox_override("hover", realce)
+	_botao_pular.add_theme_stylebox_override("pressed", realce)
+	_botao_pular.pressed.connect(_clicar_pular)
+	camada.add_child(_botao_pular)
+
+func _clicar_pular() -> void:
+	if not _botao_pular:
+		return
+	if _botao_pular.text != TEXTO_CONFIRMAR_PULAR:
+		_botao_pular.text = TEXTO_CONFIRMAR_PULAR
+		get_tree().call_group("sfx", "tocar_foco")
+		return
+	_pulando = true
+	_avancar()
 
 ## Um clique faz uma coisa só: completa o texto que está aparecendo ou, se já
 ## está completo, passa para a próxima fala. Ao pular (Esc), faz as duas.

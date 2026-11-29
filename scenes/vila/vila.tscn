@@ -15,7 +15,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/aldeia_frente.png" id="frente"]
 [ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_1_flores.png" id="casa_figma_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_2.png" id="casa_figma_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_2n.png" id="casa_figma_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_3.png" id="casa_figma_3"]
 [ext_resource type="Script" path="res://scenes/vila/atmosfera.gd" id="atmosfera"]
 [ext_resource type="Script" path="res://scenes/vila/efeitos_sonoros.gd" id="sfx"]

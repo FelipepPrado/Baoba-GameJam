@@ -58,6 +58,7 @@ func _ready() -> void:
 	add_to_group("sfx")
 	for i in range(10):
 		var player := AudioStreamPlayer.new()
+		player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 		add_child(player)
 		_canais.append(player)
 
@@ -78,12 +79,14 @@ func _ready() -> void:
 	_sons["erro"] = _gerar_pop_madeira(210.0, 130.0, 0.09, 0.20)
 
 	_ambiente_vento = AudioStreamPlayer.new()
+	_ambiente_vento.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	_ambiente_vento.stream = som_ambiente if som_ambiente else _gerar_brisa_loop()
 	_ambiente_vento.volume_db = -24.0
 	add_child(_ambiente_vento)
 	_ambiente_vento.play()
 
 	_ambiente_tech = AudioStreamPlayer.new()
+	_ambiente_tech.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	_ambiente_tech.stream = _gerar_zumbido_tech_loop()
 	_ambiente_tech.volume_db = -60.0
 	add_child(_ambiente_tech)
@@ -91,12 +94,14 @@ func _ready() -> void:
 
 	if not _musica_autoload_ativa():
 		_musica_nat_player = AudioStreamPlayer.new()
+		_musica_nat_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 		_musica_nat_player.stream = musica_natureza if musica_natureza else _gerar_musica_natureza_loop()
 		_musica_nat_player.volume_db = -22.0
 		add_child(_musica_nat_player)
 		_musica_nat_player.play()
 
 		_musica_tech_player = AudioStreamPlayer.new()
+		_musica_tech_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 		_musica_tech_player.stream = musica_tech if musica_tech else _gerar_musica_tech_loop()
 		_musica_tech_player.volume_db = -60.0
 		add_child(_musica_tech_player)
