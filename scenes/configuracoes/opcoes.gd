@@ -94,8 +94,9 @@ static func aplicar_som() -> void:
 	_volume_do_barramento(BARRAMENTO_MUSICA, volume_musica)
 	_volume_do_barramento(BARRAMENTO_EFEITOS, volume_efeitos)
 
-## Cria os barramentos Musica e Efeitos (ligados ao Master) se ainda não existem.
-## Quem toca som chama isto antes de escolher o barramento do seu player.
+## Os barramentos Musica e Efeitos vêm de default_bus_layout.tres: na web eles precisam
+## existir desde a abertura, senão o navegador não toca o que vai para eles.
+## Isto só os cria como reserva, caso o layout falte.
 static func garantir_barramentos() -> void:
 	for nome: StringName in [BARRAMENTO_MUSICA, BARRAMENTO_EFEITOS]:
 		if AudioServer.get_bus_index(nome) == -1:
