@@ -45,6 +45,7 @@ func _ready() -> void:
 	_conteudo.add_theme_constant_override("separation", 8)
 	add_child(_conteudo)
 	_titulo = _label(11, cor_linha)
+	_titulo.theme_type_variation = &"Titulo"
 	_relato = _label(14, Color(0.9, 0.96, 1.0), true)
 	_relato.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_conteudo.add_child(_titulo)
@@ -173,6 +174,7 @@ func _planta(opcao: OpcaoData, rotulo: String) -> Button:
 	cartao.add_child(coluna)
 
 	var titulo := _label(10, cor_linha)
+	titulo.theme_type_variation = &"Titulo"
 	titulo.text = rotulo
 	coluna.add_child(titulo)
 	var desenho := TextureRect.new()

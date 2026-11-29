@@ -180,6 +180,7 @@ func _mostrar_resumo(tipo: String, descobertos: int) -> void:
 	painel.add_child(col)
 
 	var titulo := Label.new()
+	titulo.theme_type_variation = &"Titulo"
 	titulo.text = _titulo_do_final(tipo)
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.add_theme_font_size_override("font_size", 16)
@@ -189,7 +190,7 @@ func _mostrar_resumo(tipo: String, descobertos: int) -> void:
 	var sub := Label.new()
 	sub.text = "%d de %d finais descobertos" % [descobertos, TOTAL_FINAIS]
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.add_theme_font_size_override("font_size", 10)
+	sub.add_theme_font_size_override("font_size", 11)
 	sub.add_theme_color_override("font_color", Color(0.84, 0.88, 0.80))
 	col.add_child(sub)
 
@@ -212,7 +213,7 @@ func _mostrar_resumo(tipo: String, descobertos: int) -> void:
 	stats.text = "Satisfação: %d%%  ·  %s" % [_satisfacao_percentual(), _rotulo_equilibrio(tipo)]
 	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stats.add_theme_font_size_override("font_size", 10)
+	stats.add_theme_font_size_override("font_size", 12)
 	stats.add_theme_color_override("font_color", Color(0.95, 0.82, 0.55))
 	col.add_child(stats)
 

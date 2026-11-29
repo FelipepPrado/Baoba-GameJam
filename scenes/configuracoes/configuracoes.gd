@@ -87,6 +87,7 @@ func _tecla(texto: String, largura: float = 28.0) -> Control:
 	caixa.custom_minimum_size = Vector2(largura, 28.0)
 	caixa.add_theme_stylebox_override("panel", %Painel.get_theme_stylebox("normal", "Button"))
 	var rotulo := Label.new()
+	rotulo.theme_type_variation = &"Tecla"
 	rotulo.text = texto
 	rotulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rotulo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
