@@ -43,8 +43,8 @@ func _emitir_poeira_obra(opcao_id: String) -> void:
 	p.gravity = Vector2(0.0, 55.0)
 	p.initial_velocity_min = 24.0
 	p.initial_velocity_max = 60.0
-	p.scale_amount_min = 1.8
-	p.scale_amount_max = 3.4
+	p.scale_amount_min = 2.0
+	p.scale_amount_max = 3.0
 	match opcao_id:
 		"cultural": p.color = Color(0.94, 0.84, 0.52, 0.9)
 		"extremista": p.color = Color(0.45, 0.88, 1.0, 0.9)

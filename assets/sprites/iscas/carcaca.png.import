@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0tw4d6koaqbe"
-path="res://.godot/imported/vila.png-eb4bf068db970b94208381f38484bbfb.ctex"
+uid="uid://cq5jkmaoedh85"
+path="res://.godot/imported/carcaca.png-6026350d25a8b6b05e5c4d5158f08fd5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/aldeia/vila.png"
-dest_files=["res://.godot/imported/vila.png-eb4bf068db970b94208381f38484bbfb.ctex"]
+source_file="res://assets/sprites/iscas/carcaca.png"
+dest_files=["res://.godot/imported/carcaca.png-6026350d25a8b6b05e5c4d5158f08fd5.ctex"]
 
 [params]
 

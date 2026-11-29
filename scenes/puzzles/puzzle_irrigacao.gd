@@ -197,7 +197,8 @@ func _dentro(celula: Vector2i) -> bool:
 
 
 func _origem() -> Vector2:
-	return (size - Vector2(colunas, linhas) * tamanho_celula) * 0.5
+	# Na grade de pixel, para os canos de células vizinhas emendarem sem fresta.
+	return PixelArte.grade((size - Vector2(colunas, linhas) * tamanho_celula) * 0.5)
 
 
 func _celula_em(ponto: Vector2) -> int:
@@ -238,55 +239,64 @@ func _cor_agua_opcao() -> Color:
 
 func _desenhar_peca(centro: Vector2, indice: int) -> void:
 	var mascara := _pecas[indice]
-	var meio := tamanho_celula * 0.5
-	var largura := tamanho_celula * 0.3
 	var cor := cor_seco
 	if _agua[indice] > 0:
 		var onda := 0.5 + 0.5 * sin(_tempo * 6.0 - _agua[indice] * 0.9)
 		cor = _cor_agua_opcao().lightened(onda * 0.25)
-	draw_set_transform(centro, _giro[indice])
-	# Primeiro o traço da planta (borda clara), depois o canal por dentro.
+	draw_set_transform(PixelArte.grade(centro), _giro[indice])
+	# Primeiro o traço da planta (borda clara), depois o canal por dentro. Tudo em
+	# retângulos na grade de pixel; o meio da célula cai numa linha da grade.
 	for camada in 2:
-		var espessura := largura + (4.0 if camada == 0 else 0.0)
 		var tinta := Color(cor_linha, 0.85) if camada == 0 else cor
+		var meia := _meia_largura() + (PixelArte.TAMANHO if camada == 0 else 0.0)
+		var meio := tamanho_celula * 0.5
+		PixelArte.retangulo(self, Rect2(-meia, -meia, meia * 2.0, meia * 2.0), tinta)
 		for i in DIRECOES.size():
 			if mascara & (1 << i):
-				draw_line(Vector2.ZERO, Vector2(DIRECOES[i]) * meio, tinta, espessura)
-		draw_circle(Vector2.ZERO, espessura * 0.5, tinta)
+				var d := Vector2(DIRECOES[i])
+				var braco := Rect2(-meia, -meia, meia * 2.0, meia * 2.0)
+				braco = braco.expand(d * meio + Vector2(d.y, d.x) * meia).expand(d * meio - Vector2(d.y, d.x) * meia)
+				PixelArte.retangulo(self, braco, tinta)
 	draw_set_transform(Vector2.ZERO)
 
 
+## Metade da largura do canal, em blocos inteiros de pixel.
+func _meia_largura() -> float:
+	return maxf(PixelArte.TAMANHO, roundf(tamanho_celula * 0.15 / PixelArte.TAMANHO) * PixelArte.TAMANHO)
+
+
 func _desenhar_canal(de: Vector2, ate: Vector2, cor: Color) -> void:
-	var largura := tamanho_celula * 0.3
-	draw_line(de, ate, Color(cor_linha, 0.85), largura + 4.0)
-	draw_line(de, ate, cor, largura)
+	var meia := _meia_largura()
+	var faixa := Rect2(de, Vector2.ZERO).expand(ate)
+	PixelArte.retangulo(self, faixa.grow_individual(0.0, meia + PixelArte.TAMANHO, 0.0, meia + PixelArte.TAMANHO), Color(cor_linha, 0.85))
+	PixelArte.retangulo(self, faixa.grow_individual(0.0, meia, 0.0, meia), cor)
 
 
 func _desenhar_fonte(borda: Vector2) -> void:
-	var centro := borda + Vector2(-margem_lateral * 0.5, 0.0)
+	var centro := PixelArte.grade(borda + Vector2(-margem_lateral * 0.5, 0.0))
 	_desenhar_canal(centro, borda, cor_agua)
-	draw_circle(centro, 17.0, Color(cor_linha, 0.85))
-	draw_circle(centro, 15.0, cor_agua.darkened(0.2))
+	PixelArte.circulo(self, centro, 17.0, Color(cor_linha, 0.85))
+	PixelArte.circulo(self, centro, 15.0, cor_agua.darkened(0.2))
 	for onda in 2:
 		var pontos := PackedVector2Array()
-		for k in 7:
-			pontos.append(centro + Vector2(-9.0 + k * 3.0, -3.0 + onda * 6.0 + sin(_tempo * 3.0 + onda + k * 1.2) * 1.5))
-		draw_polyline(pontos, cor_agua.lightened(0.5), 1.5)
+		for k in 5:
+			var desloca := 2.0 if (k + int(_tempo * 3.0) + onda) % 2 == 0 else 0.0
+			pontos.append(centro + Vector2(-8.0 + k * 4.0, -4.0 + onda * 7.0 + desloca))
+		PixelArte.caminho(self, pontos, cor_agua.lightened(0.5))
 	_texto(centro + Vector2(-margem_lateral * 0.5, 30.0), _nome_fonte(), 11, cor_linha, margem_lateral, HORIZONTAL_ALIGNMENT_CENTER)
 
 
 func _desenhar_raizes(borda: Vector2) -> void:
-	var centro := borda + Vector2(margem_lateral * 0.5, 0.0)
+	var centro := PixelArte.grade(borda + Vector2(margem_lateral * 0.5, 0.0))
 	_desenhar_canal(borda, centro, cor_agua if terminado else cor_seco)
 	var viva := cor_raiz if terminado else Color(cor_linha, 0.55)
-	# Pulo quando a água chega, depois fica um pouco maior.
-	var escala := 1.0 + sin(_crescer * PI) * 0.35 + _crescer * 0.15
-	draw_set_transform(centro, 0.0, Vector2.ONE * escala)
-	draw_circle(Vector2.ZERO, 12.0, Color(0.32, 0.22, 0.14))
+	# Pulo quando a água chega, depois fica um pouco maior. A escala muda o
+	# tamanho do desenho, não o dos blocos.
+	var e := 1.0 + sin(_crescer * PI) * 0.35 + _crescer * 0.15
+	PixelArte.circulo(self, centro, 12.0 * e, Color(0.32, 0.22, 0.14))
 	for lado in [-1.0, 0.0, 1.0]:
-		draw_line(Vector2(lado * 4.0, 4.0), Vector2(lado * 9.0, 11.0), viva, 1.5)
-	draw_line(Vector2.ZERO, Vector2(0.0, -16.0), viva, 2.0)
-	draw_circle(Vector2(-5.0, -15.0), 4.5, viva)
-	draw_circle(Vector2(5.0, -18.0), 4.5, viva)
-	draw_set_transform(Vector2.ZERO)
+		PixelArte.linha(self, centro + Vector2(lado * 4.0, 4.0) * e, centro + Vector2(lado * 9.0, 11.0) * e, viva)
+	PixelArte.linha(self, centro, centro + Vector2(0.0, -16.0) * e, viva)
+	PixelArte.circulo(self, centro + Vector2(-5.0, -15.0) * e, 4.5 * e, viva)
+	PixelArte.circulo(self, centro + Vector2(5.0, -18.0) * e, 4.5 * e, viva)
 	_texto(centro + Vector2(-margem_lateral * 0.5, 30.0), nome_destino, 11, cor_linha, margem_lateral, HORIZONTAL_ALIGNMENT_CENTER)

@@ -28,7 +28,8 @@ float folha(vec2 p, float giro) {
 	p = mat2(vec2(c, s), vec2(-s, c)) * p;
 	p.x /= 0.5;
 	float d = length(p) + 0.25 * p.y;
-	return smoothstep(1.0, 0.55, d);
+	// Borda dura, como pixel art: a folha está ou não está no pixel.
+	return step(d, 0.8);
 }
 
 void fragment() {

@@ -5,10 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://c641n8xvu382y" path="res://assets/placeholder/aldeia/obra_2.png" id="c2"]
 [ext_resource type="Script" uid="uid://ckbm2yrwthxsk" path="res://resources/opcao_data.gd" id="o"]
 [ext_resource type="Script" uid="uid://d2f72qeb24u5u" path="res://resources/problema_data.gd" id="p"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/puzzle_irrigacao.tscn" id="puzzle"]
 [ext_resource type="Texture2D" uid="uid://igg8wl3aqspm" path="res://assets/placeholder/aldeia/enxada.png" id="t0"]
 [ext_resource type="Texture2D" uid="uid://daygam5dklsj7" path="res://assets/placeholder/aldeia/bobina.png" id="t1"]
 [ext_resource type="Texture2D" uid="uid://dh48vy1d4c8ag" path="res://assets/placeholder/aldeia/antena.png" id="t2"]
-[ext_resource type="PackedScene" path="res://scenes/puzzles/puzzle_irrigacao.tscn" id="puzzle"]
 
 [sub_resource type="Resource" id="op0"]
 script = ExtResource("o")
@@ -17,7 +17,7 @@ descricao = "Abrir canais em mutirão"
 objeto = "enxada"
 textura = ExtResource("t0")
 construcao = ExtResource("c0")
-posicao = Vector2(221, 256)
+posicao = Vector2(221, 275)
 dica_posicao = "Procure no lado oeste da aldeia."
 dica_formato = "Tem um cabo fino e uma lâmina de lado."
 dica_referencia = "Dê uma olhada perto do poço coberto."
@@ -25,7 +25,10 @@ local = "perto do poço coberto, no lado oeste"
 satisfacao = 11
 equilibrio = -10
 dica_propria = "Os canais precisam de mãos, meu bem. Procura as ferramentas de cavar [local]. Foi lá que guardei as velhas pás."
-dicas_para_outros = Dictionary[String, String]({"adubo": "Os mutirões deixaram o povo exausto, e tem gente com as costas doendo. Mas a água chegou. Procura o adubo [local].", "praga": "Está todo mundo cansado, sabe? Quase ninguém tem ânimo para mais nada. Se quer ajudar com a praga, olha [local]."})
+dicas_para_outros = Dictionary[String, String]({
+"adubo": "Os mutirões deixaram o povo exausto, e tem gente com as costas doendo. Mas a água chegou. Procura o adubo [local].",
+"praga": "Está todo mundo cansado, sabe? Quase ninguém tem ânimo para mais nada. Se quer ajudar com a praga, olha [local]."
+})
 comentario_em_andamento = "A Lina está chamando todo mundo para abrir os canais. Amanhã cedo eu levo minha enxada."
 comentario_pronto = "Vi o mutirão nos canais da Lina. A terra agradece, mas o pessoal voltou bem cansado."
 agradecimento = "Os canais ficaram com a cara da aldeia. Deu trabalho, mas cavamos juntos. Obrigada!"
@@ -37,7 +40,7 @@ descricao = "Instalar cisternas com gotejamento"
 objeto = "bobina de mangueira"
 textura = ExtResource("t1")
 construcao = ExtResource("c1")
-posicao = Vector2(757, 250)
+posicao = Vector2(757, 275)
 dica_posicao = "Procure no centro da aldeia."
 dica_formato = "Procure um aro escuro com um vão no centro."
 dica_referencia = "Vi algo junto da pedra alta."
@@ -45,7 +48,10 @@ local = "junto da pedra alta, no centro da aldeia"
 satisfacao = 9
 equilibrio = 2
 dica_propria = "Esse jeito é bom, e eu confio. As peças do gotejamento devem estar [local]. Olha com calma, que são pequenas."
-dicas_para_outros = Dictionary[String, String]({"adubo": "Meu querido, o gotejamento está um sonho, a água chega em cada fileira e as crianças até riem ao ver. Para o adubo, procura [local].", "praga": "A cisterna encheu na última chuva, graças a você. Quanto à praga, dá uma olhada [local]."})
+dicas_para_outros = Dictionary[String, String]({
+"adubo": "Meu querido, o gotejamento está um sonho, a água chega em cada fileira e as crianças até riem ao ver. Para o adubo, procura [local].",
+"praga": "A cisterna encheu na última chuva, graças a você. Quanto à praga, dá uma olhada [local]."
+})
 comentario_em_andamento = "Dizem que a Lina vai guardar a chuva em cisternas e soltar gota por gota. Esperto, né?"
 comentario_pronto = "As cisternas com gotejamento da Lina ficaram ótimas. Água na medida certa."
 agradecimento = "A água chega na hora certa e ninguém precisou esquecer o que sabia. Obrigada!"
@@ -57,7 +63,7 @@ descricao = "Erguer torres de controle climático"
 objeto = "antena"
 textura = ExtResource("t2")
 construcao = ExtResource("c2")
-posicao = Vector2(1168, 254)
+posicao = Vector2(1200, 275)
 dica_posicao = "Procure na ponta leste da aldeia."
 dica_formato = "É uma haste com duas barras atravessadas."
 dica_referencia = "Olhe em volta dos cestos de palha."
@@ -65,7 +71,10 @@ local = "perto dos cestos de palha, na ponta leste"
 satisfacao = 13
 equilibrio = 14
 dica_propria = "Esses aparelhos são novidade pra mim, mas confio em você. A peça deve estar [local]. Cuidado ao mexer, tá?"
-dicas_para_outros = Dictionary[String, String]({"adubo": "As torres bagunçaram o céu. Choveu onde não devia e secou onde precisava, e o povo tem medo. Para o adubo, tente [local].", "praga": "Não vou fingir que está tudo bem. A aldeia anda assustada com aquelas torres. A praga, procure [local]. Já tenho preocupação demais."})
+dicas_para_outros = Dictionary[String, String]({
+"adubo": "As torres bagunçaram o céu. Choveu onde não devia e secou onde precisava, e o povo tem medo. Para o adubo, tente [local].",
+"praga": "Não vou fingir que está tudo bem. A aldeia anda assustada com aquelas torres. A praga, procure [local]. Já tenho preocupação demais."
+})
 comentario_em_andamento = "Torres que mandam na chuva? Fico pensando no que o seu avô diria disso..."
 comentario_pronto = "Aquelas torres da Lina fazem um zumbido estranho... resolvem rápido, mas dão um arrepio."
 agradecimento = "A chuva agora vem quando a torre quer. Funciona, mas sinto falta de olhar o céu."

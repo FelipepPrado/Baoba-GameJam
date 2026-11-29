@@ -150,7 +150,7 @@ func _draw() -> void:
 	for i in _fertil.size():
 		var retangulo := _retangulo(i)
 		var escala := 1.0 + sin(clampf(_salto[i], 0.0, 1.0) * PI) * 0.14
-		draw_set_transform(retangulo.get_center(), 0.0, Vector2.ONE * escala)
+		draw_set_transform(PixelArte.grade(retangulo.get_center()), 0.0, Vector2.ONE * escala)
 		var local := Rect2(-retangulo.size * 0.5, retangulo.size)
 		if _fertil[i]:
 			_desenhar_fertil(local, i)
@@ -169,15 +169,15 @@ func _desenhar_fertil(retangulo: Rect2, indice: int) -> void:
 	var tamanho := retangulo.size
 	for sulco in 3:
 		var y := retangulo.position.y + tamanho.y * (0.3 + sulco * 0.25)
-		draw_line(Vector2(retangulo.position.x + 5.0, y), Vector2(retangulo.end.x - 5.0, y), cor_fertil.darkened(0.3), 2.0)
-	# Brotos balançando, um por sulco.
+		PixelArte.retangulo(self, Rect2(retangulo.position.x + 5.0, y - 1.0, tamanho.x - 10.0, 2.0), cor_fertil.darkened(0.3))
+	# Brotos balançando, um por sulco: o topo pula de bloco em bloco.
 	for broto in 3:
 		var base := retangulo.position + Vector2(tamanho.x * (0.25 + broto * 0.25), tamanho.y * (0.3 + broto * 0.25))
-		var balanco := sin(_tempo * 2.2 + indice + broto) * 1.5
+		var balanco := roundf(sin(_tempo * 2.2 + indice + broto)) * PixelArte.TAMANHO
 		var topo := base + Vector2(balanco, -8.0)
-		draw_line(base, topo, cor_broto, 1.5)
-		draw_circle(topo + Vector2(-3.0, 0.0), 2.6, cor_broto)
-		draw_circle(topo + Vector2(3.0, -1.0), 2.6, cor_broto)
+		PixelArte.linha(self, base, topo, cor_broto)
+		PixelArte.circulo(self, topo + Vector2(-3.0, 0.0), 2.8, cor_broto)
+		PixelArte.circulo(self, topo + Vector2(3.0, -1.0), 2.8, cor_broto)
 	# Detalhe visual conforme a escolha (compostagem / medidor de pH / nanorrobôs).
 	match opcao.id if opcao else "":
 		"cultural":
@@ -186,16 +186,16 @@ func _desenhar_fertil(retangulo: Rect2, indice: int) -> void:
 				draw_rect(Rect2(p, Vector2(2.5, 2.5)), Color(0.76, 0.60, 0.32, 0.85))
 		"equilibrada":
 			var led := retangulo.end - Vector2(7.0, 7.0)
-			draw_circle(led, 3.0, Color(0.12, 0.20, 0.16))
-			draw_circle(led, 1.8, Color(0.55, 0.96, 0.58))
+			PixelArte.circulo(self, led, 3.0, Color(0.12, 0.20, 0.16))
+			PixelArte.circulo(self, led, 1.8, Color(0.55, 0.96, 0.58))
 		"extremista":
 			var pulso := 0.35 + 0.35 * sin(_tempo * 5.0 + indice * 0.9)
 			var c_nano := Color(0.45, 0.92, 1.0, pulso)
-			draw_line(retangulo.position + Vector2(6.0, 6.0), Vector2(retangulo.end.x - 6.0, retangulo.position.y + 6.0), c_nano, 1.0)
+			PixelArte.linha(self, retangulo.position + Vector2(6.0, 6.0), Vector2(retangulo.end.x - 6.0, retangulo.position.y + 6.0), c_nano)
 			for k in 3:
 				var nx := retangulo.position.x + 10.0 + k * 15.0 + sin(_tempo * 3.0 + k + indice) * 2.0
 				var ny := retangulo.end.y - 8.0
-				draw_circle(Vector2(nx, ny), 1.6, c_nano)
+				PixelArte.circulo(self, Vector2(nx, ny), 1.6, c_nano)
 
 
 func _desenhar_cansada(retangulo: Rect2, indice: int) -> void:
@@ -212,4 +212,4 @@ func _desenhar_cansada(retangulo: Rect2, indice: int) -> void:
 		var pontos := PackedVector2Array()
 		for ponto in rachadura:
 			pontos.append(retangulo.get_center() + Vector2(ponto.x * lado, ponto.y) * tamanho)
-		draw_polyline(pontos, cor_rachadura, 1.5)
+		PixelArte.caminho(self, pontos, cor_rachadura)

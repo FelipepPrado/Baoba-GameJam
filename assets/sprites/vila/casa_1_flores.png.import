@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqe4pakobyrkn"
-path="res://.godot/imported/bento.png-46e53403ec7d23024ade0bed07034d43.ctex"
+uid="uid://dly5mpqqoceb3"
+path="res://.godot/imported/casa_1_flores.png-bb08013fd949ce728bfadd4935479d63.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/aldeia/bento.png"
-dest_files=["res://.godot/imported/bento.png-46e53403ec7d23024ade0bed07034d43.ctex"]
+source_file="res://assets/sprites/vila/casa_1_flores.png"
+dest_files=["res://.godot/imported/casa_1_flores.png-bb08013fd949ce728bfadd4935479d63.ctex"]
 
 [params]
 

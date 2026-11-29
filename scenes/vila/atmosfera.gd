@@ -24,8 +24,8 @@ func _ready() -> void:
 	_natureza.gravity = Vector2(4.0, 8.0)
 	_natureza.initial_velocity_min = 6.0
 	_natureza.initial_velocity_max = 16.0
-	_natureza.scale_amount_min = 1.5
-	_natureza.scale_amount_max = 2.8
+	_natureza.scale_amount_min = 2.0
+	_natureza.scale_amount_max = 2.0
 	_natureza.color = Color(1.0, 0.94, 0.62, 0.75)
 	add_child(_natureza)
 
@@ -43,8 +43,8 @@ func _ready() -> void:
 	_tech.gravity = Vector2(0.0, -10.0)
 	_tech.initial_velocity_min = 12.0
 	_tech.initial_velocity_max = 26.0
-	_tech.scale_amount_min = 1.2
-	_tech.scale_amount_max = 2.2
+	_tech.scale_amount_min = 1.0
+	_tech.scale_amount_max = 1.0
 	_tech.color = Color(0.42, 0.86, 1.0, 0.8)
 	add_child(_tech)
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2ammniy0q58h"
-path="res://.godot/imported/casa_1.png-884a73c0c0252850e36f75dd6b79664b.ctex"
+uid="uid://dbkollobg3qd7"
+path="res://.godot/imported/placa.png-fe705a4053e716ba7be9959b0b2b8618.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/vila/casa_1.png"
-dest_files=["res://.godot/imported/casa_1.png-884a73c0c0252850e36f75dd6b79664b.ctex"]
+source_file="res://assets/sprites/iscas/placa.png"
+dest_files=["res://.godot/imported/placa.png-fe705a4053e716ba7be9959b0b2b8618.ctex"]
 
 [params]
 

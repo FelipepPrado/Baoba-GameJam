@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/aldeia/vila.png" id="fundo"]
+[ext_resource type="PackedScene" path="res://scenes/vila/paisagem.tscn" id="paisagem"]
 [ext_resource type="Script" path="res://scenes/configuracoes/configuracoes.gd" id="s"]
 
 [node name="Configuracoes" type="Control"]
@@ -11,13 +11,7 @@ theme = ExtResource("tema")
 texture_filter = 2
 script = ExtResource("s")
 
-[node name="Paisagem" type="TextureRect" parent="."]
-anchor_right = 1.0
-anchor_bottom = 1.0
-texture = ExtResource("fundo")
-expand_mode = 1
-stretch_mode = 6
-mouse_filter = 2
+[node name="Paisagem" parent="." instance=ExtResource("paisagem")]
 
 [node name="Veu" type="ColorRect" parent="."]
 anchor_right = 1.0

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blqyp2gbvxhjd"
-path="res://.godot/imported/rosa.png-82205504cace05fb8412ce76348328a1.ctex"
+uid="uid://rsyiju405okr"
+path="res://.godot/imported/vaso.png-4eec7b7e63f77d54f1ed77af19eb1913.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/aldeia/rosa.png"
-dest_files=["res://.godot/imported/rosa.png-82205504cace05fb8412ce76348328a1.ctex"]
+source_file="res://assets/sprites/iscas/vaso.png"
+dest_files=["res://.godot/imported/vaso.png-4eec7b7e63f77d54f1ed77af19eb1913.ctex"]
 
 [params]
 

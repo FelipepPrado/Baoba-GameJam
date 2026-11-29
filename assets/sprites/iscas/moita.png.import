@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgmnsva8q70oo"
-path="res://.godot/imported/copa.png-7b99e549159f556bc1bf30edfc728dbc.ctex"
+uid="uid://dtiaw4m3wuklc"
+path="res://.godot/imported/moita.png-bd83b23ee93460aa172ae0a403cef57c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/aldeia/copa.png"
-dest_files=["res://.godot/imported/copa.png-7b99e549159f556bc1bf30edfc728dbc.ctex"]
+source_file="res://assets/sprites/iscas/moita.png"
+dest_files=["res://.godot/imported/moita.png-bd83b23ee93460aa172ae0a403cef57c.ctex"]
 
 [params]
 

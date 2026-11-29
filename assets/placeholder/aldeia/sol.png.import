@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cepe1cpmt0arc"
-path="res://.godot/imported/tronco.png-1d26195e94d7aec73bbb0416557b3911.ctex"
+uid="uid://bshhc05ciy5m4"
+path="res://.godot/imported/sol.png-0289b3b5525ee05e0e380971dc365f34.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/aldeia/tronco.png"
-dest_files=["res://.godot/imported/tronco.png-1d26195e94d7aec73bbb0416557b3911.ctex"]
+source_file="res://assets/placeholder/aldeia/sol.png"
+dest_files=["res://.godot/imported/sol.png-0289b3b5525ee05e0e380971dc365f34.ctex"]
 
 [params]
 

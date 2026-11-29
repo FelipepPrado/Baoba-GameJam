@@ -13,6 +13,7 @@ func _ready() -> void:
 	_posicao_inicial = opcao.posicao
 	position = _posicao_inicial
 	$Visual.texture = opcao.textura
+	_apoiar_no_chao()
 	_player = get_parent().get_node_or_null("Player") as Node2D
 	Events.opcao_escolhida.connect(_ativar)
 	Events.objeto_encontrado.connect(_ao_encontrar)
@@ -101,9 +102,22 @@ func _emitir_brilho() -> void:
 	brilho.gravity = Vector2(0.0, 20.0)
 	brilho.initial_velocity_min = 24.0
 	brilho.initial_velocity_max = 58.0
-	brilho.scale_amount_min = 1.5
-	brilho.scale_amount_max = 3.0
+	brilho.scale_amount_min = 2.0
+	brilho.scale_amount_max = 2.0
 	brilho.color = Color(0.98, 0.88, 0.45, 0.95)
 	get_parent().add_child(brilho)
 	brilho.emitting = true
 	get_tree().create_timer(0.8).timeout.connect(brilho.queue_free)
+
+
+## A posição do objeto é o chão: sobe o sprite até o último pixel visível da arte
+## (não a borda transparente da imagem) encostar nela. A área de clique acompanha.
+func _apoiar_no_chao() -> void:
+	var visual := $Visual as Sprite2D
+	if not opcao.textura:
+		return
+	var imagem := opcao.textura.get_image()
+	var usado := imagem.get_used_rect() if imagem else Rect2i(Vector2i.ZERO, opcao.textura.get_size())
+	var base := usado.end.y - opcao.textura.get_height() * 0.5
+	visual.position.y = -base * visual.scale.y
+	$Alvo.position.y = visual.position.y

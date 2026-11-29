@@ -52,8 +52,8 @@ func _ready() -> void:
 	_poeira.gravity = Vector2(0.0, 45.0)
 	_poeira.initial_velocity_min = 8.0
 	_poeira.initial_velocity_max = 18.0
-	_poeira.scale_amount_min = 1.2
-	_poeira.scale_amount_max = 2.2
+	_poeira.scale_amount_min = 2.0
+	_poeira.scale_amount_max = 2.0
 	_poeira.color = Color(0.88, 0.84, 0.72, 0.55)
 	add_child(_poeira)
 

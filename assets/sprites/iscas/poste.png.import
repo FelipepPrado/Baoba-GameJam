@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs3toai0x4gxn"
-path="res://.godot/imported/lina.png-2ee3dbc7a0d4a9f8b5c1207a8871fbab.ctex"
+uid="uid://b587fhe6134gd"
+path="res://.godot/imported/poste.png-779d516603c64196c17d3cc9b6ecd116.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/aldeia/lina.png"
-dest_files=["res://.godot/imported/lina.png-2ee3dbc7a0d4a9f8b5c1207a8871fbab.ctex"]
+source_file="res://assets/sprites/iscas/poste.png"
+dest_files=["res://.godot/imported/poste.png-779d516603c64196c17d3cc9b6ecd116.ctex"]
 
 [params]
 

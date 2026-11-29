@@ -54,6 +54,8 @@ var _tween: Tween
 func _ready() -> void:
 	if textura:
 		visual.texture = textura
+		# Pé do sprite no chão (a origem da isca), pelo tamanho da própria arte.
+		visual.position = Vector2(0.0, -roundf(textura.get_height() * 0.5))
 	else:
 		visual.hide()
 	_player = get_parent().get_node_or_null("Player") as Node2D
