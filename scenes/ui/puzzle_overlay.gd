@@ -42,6 +42,8 @@ var _recomecar: Button
 var _pular: Button
 var _terminando := false
 var _abertura := 0
+## Altura da folha: o mínimo de `tamanho_folha`, ou mais quando textos e puzzle pedem mais.
+var _altura_folha := 0.0
 
 
 func _ready() -> void:
@@ -54,6 +56,7 @@ func _ready() -> void:
 	add_child(_conteudo)
 	_titulo = _label(11, cor_linha)
 	_titulo.theme_type_variation = &"Titulo"
+	_titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_conteudo.add_child(_titulo)
 	_instrucao = _label(13, Color(0.9, 0.96, 1.0), true)
 	_instrucao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -66,6 +69,7 @@ func _ready() -> void:
 	_conteudo.add_child(rodape)
 	_status = _label(12, cor_linha)
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rodape.add_child(_status)
 	_recomecar = _botao("Recomeçar", func() -> void:
 		if _puzzle and not _terminando:
@@ -93,11 +97,14 @@ func mostrar(problema: ProblemaData, opcao: OpcaoData) -> void:
 		resolvido.emit.call_deferred()
 		return
 	_area.add_child(_puzzle)
-	_puzzle.status_mudou.connect(func(texto: String) -> void: _status.text = texto)
+	_puzzle.status_mudou.connect(func(texto: String) -> void:
+		_status.text = texto
+		_posicionar.call_deferred())
 	_puzzle.resolvido.connect(_ao_resolver)
 	_puzzle.comecar(opcao)
 	_titulo.text = texto_titulo % _puzzle.titulo
 	_instrucao.text = _puzzle.instrucao
+	_posicionar()
 	_recomecar.disabled = false
 	_pular.disabled = false
 	_pular.hide()
@@ -149,14 +156,32 @@ func _tirar_puzzle() -> void:
 
 
 func _folha() -> Rect2:
-	var espaco_extra := maxi(0, Opcoes.tamanho_da_letra(16) - 16) * 6.0
-	var tamanho := (tamanho_folha + Vector2(0, espaco_extra)).min(size - Vector2(24, 24))
+	var altura := maxf(tamanho_folha.y, _altura_folha)
+	var tamanho := Vector2(tamanho_folha.x, altura).min(size - Vector2(24, 24))
 	return Rect2((size - tamanho) * 0.5, tamanho)
+
+
+## Mede os textos com a letra de agora e dimensiona a folha pelo conteúdo: título, instrução,
+## o puzzle (com o tamanho mínimo dele) e o rodapé. Letra grande aumenta a folha em vez de vazar.
+func _medir() -> void:
+	var margem := 28.0
+	var largura := minf(tamanho_folha.x, size.x - 24.0) - margem
+	_titulo.custom_minimum_size.y = FolhaBlueprint.altura_do_texto(_titulo, largura)
+	_instrucao.custom_minimum_size.y = FolhaBlueprint.altura_do_texto(_instrucao, largura)
+	# O status divide a linha com os botões; mede só a largura que sobra para ele.
+	var largura_botoes := _recomecar.get_combined_minimum_size().x + _pular.get_combined_minimum_size().x + 16.0
+	_status.custom_minimum_size.y = FolhaBlueprint.altura_do_texto(_status, maxf(40.0, largura - largura_botoes))
+	var separacao := float(_conteudo.get_theme_constant(&"separation"))
+	var rodape := maxf(_status.custom_minimum_size.y, _recomecar.get_combined_minimum_size().y)
+	var puzzle := _puzzle.get_combined_minimum_size().y if _puzzle else 0.0
+	_altura_folha = _titulo.custom_minimum_size.y + _instrucao.custom_minimum_size.y + puzzle \
+			+ rodape + separacao * 3.0 + margem
 
 
 func _posicionar() -> void:
 	if not _conteudo:
 		return
+	_medir()
 	var folha := _folha().grow(-14.0)
 	# A instrução quebra linha pela própria largura. Na primeira abertura ela ainda
 	# tem largura 0, mede uma letra por linha e o puzzle sai da folha. Dá a largura
@@ -167,6 +192,7 @@ func _posicionar() -> void:
 	# Volta ao tamanho da folha; o container nunca encolhe sozinho.
 	_conteudo.size = Vector2.ZERO
 	_conteudo.size = folha.size
+	queue_redraw()
 
 
 func _draw() -> void:

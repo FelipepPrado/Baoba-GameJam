@@ -470,8 +470,9 @@ func _tocar_cinematica(com_aparelho: bool) -> void:
 
 	# 1. Faixas de cinema entram e o HUD sai.
 	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(faixa_topo, "offset_bottom", altura_faixas, duracao_faixas)
-	tween.tween_property(faixa_base, "offset_top", -altura_faixas, duracao_faixas)
+	var altura := _altura_das_faixas()
+	tween.tween_property(faixa_topo, "offset_bottom", altura, duracao_faixas)
+	tween.tween_property(faixa_base, "offset_top", -altura, duracao_faixas)
 	tween.tween_property($Faixa, "modulate:a", 1.0 if _hud_na_conversa else 0.0, duracao_faixas)
 	if _cartao_objetivo:
 		tween.tween_property(_cartao_objetivo, "modulate:a", 0.0, duracao_faixas)
@@ -517,6 +518,10 @@ func _tocar_cinematica(com_aparelho: bool) -> void:
 		botao.disabled = false
 	if not botoes.is_empty():
 		(botoes[0] as Button).grab_focus()
+
+## As faixas de cinema crescem junto com a letra, para o texto do aparelho caber nelas.
+func _altura_das_faixas() -> float:
+	return maxf(altura_faixas, aparelho.get_combined_minimum_size().y + aparelho.offset_top * 2.0)
 
 func _ativar_aparelho(sequencia: int, solucoes: int) -> bool:
 	var largura := ($Cinematica as Control).size.x
