@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/personagens/indicadores.png" id="indicadores"]
 
 [node name="NPC" type="Area2D"]
+z_index = 1
 script = ExtResource("s")
 
 [node name="Visual" type="AnimatedSprite2D" parent="."]

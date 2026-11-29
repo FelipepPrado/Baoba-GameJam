@@ -4,6 +4,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/neto.tres" id="quadros"]
 
 [node name="Player" type="CharacterBody2D"]
+z_index = 1
 script = ExtResource("s")
 camera_conversa_y = -30.0
 
