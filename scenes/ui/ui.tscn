@@ -178,7 +178,7 @@ mouse_filter = 2
 
 [node name="ParamsHUD" type="Control" parent="Faixa/Linhas" unique_id=214455985]
 layout_mode = 2
-mouse_filter = 2
+mouse_filter = 1
 script = ExtResource("params_hud")
 
 [node name="Rodape" type="HBoxContainer" parent="." unique_id=457456393]

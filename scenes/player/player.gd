@@ -4,7 +4,7 @@ const LIMITE_ESQUERDO := 16.0
 const LIMITE_DIREITO := 1424.0
 const SHADER_LUZ := preload("res://scenes/efeitos_visuais/luz_suave.gdshader")
 
-@export var velocidade := 170.0
+@export var velocidade := 120.0
 @export var distancia_conversa := 24.0
 @export var velocidade_aproximacao := 100.0
 @export var camera_base_y := -88.0
