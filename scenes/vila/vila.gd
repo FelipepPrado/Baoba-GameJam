@@ -20,8 +20,11 @@ func _ready() -> void:
 			add_child(objeto)
 	Events.escolha_pedida.connect(_escolher)
 	Events.entrega_pedida.connect(_entregar)
-	Events.puzzle_resolvido.connect(GameState.construir)
-	Events.conversa_terminada.connect(func() -> void: interlocutor = null)
+	# Métodos da vila (e não GameState.construir ou lambdas): o Godot desfaz essas
+	# conexões quando a vila sai da cena. Ligado direto no GameState, voltar para a
+	# vila acusava "already connected".
+	Events.puzzle_resolvido.connect(_construir)
+	Events.conversa_terminada.connect(_soltar_interlocutor)
 	Events.construcao_concluida.connect(_concluir)
 	GameState.salvar()
 
@@ -66,6 +69,12 @@ func _escolher(opcao: OpcaoData) -> void:
 func _entregar() -> void:
 	if interlocutor:
 		GameState.entregar(interlocutor.problema)
+
+func _construir() -> void:
+	GameState.construir()
+
+func _soltar_interlocutor() -> void:
+	interlocutor = null
 
 ## Logo depois da obra, quem pediu comenta o impacto (a UI mostra o retorno).
 ## Na última obra, o final só começa quando essa conversa termina.
