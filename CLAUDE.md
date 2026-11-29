@@ -43,12 +43,13 @@ Não há rituais na cultura da aldeia. A tradição aparece no conhecimento e na
 - `equilibrio`: negativo = tradição, positivo = tecnologia. O ideal é perto de 0.
 - Os dois aparecem sempre no HUD.
 
-Os finais são decididos em `final.gd`, com limites `@export` (provisórios: 15 e 30):
+Os 4 finais são decididos em `final.gd`, com limites `@export` (`limite_equilibrio = 13`, `limite_cauteloso = 6`, `satisfacao_minima = 30`):
 
 | Final | Condição |
 | --- | --- |
 | Orgulhoso | `abs(equilibrio) <= limite_equilibrio` e `satisfacao >= satisfacao_minima` |
-| Preocupado | senão, `equilibrio >= 0` |
+| Cauteloso | senão, `abs(equilibrio) <= limite_cauteloso` (compensou extremos com desgaste) |
+| Preocupado | senão, `equilibrio > 0` |
 | Decepcionado | senão, `equilibrio < 0` |
 
 ## Arquitetura
@@ -113,7 +114,4 @@ res://
 
 ## Em aberto
 
-- Valores finais de calibragem de cada opção
-- Posição dos 9 objetos no mapa
-- Falas do avô em cada final
-- Arte dos 9 objetos camuflados
+- Substituição opcional dos sprites provisórios restantes pelos assets finais do Figma, se entrarem antes do envio

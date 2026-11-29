@@ -16,7 +16,7 @@ const PX := 1.5
 @export var lados_equilibrio := 3
 @export var duracao_animacao := 0.55
 ## Fração do equilíbrio considerada em harmonia (0 a 1).
-@export_range(0.0, 1.0) var zona_harmonia := 0.24
+@export_range(0.0, 1.0) var zona_harmonia := 0.38
 
 @export_group("Cores")
 ## Contorno ameixa escuro (mesma família das sombras das casas da vila).

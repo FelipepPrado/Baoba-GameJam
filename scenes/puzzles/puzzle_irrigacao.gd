@@ -15,7 +15,7 @@ const DIRECOES: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, V
 @export var linhas := 4
 @export var tamanho_celula := 44.0
 ## Espaço de cada lado da grade para a fonte e as raízes.
-@export var margem_lateral := 78.0
+@export var margem_lateral := 90.0
 ## Chance de uma peça fora do caminho ser um T, que abre desvios.
 @export_range(0.0, 1.0) var chance_t := 0.25
 @export var cor_agua := Color(0.36, 0.78, 1.0)
@@ -283,7 +283,7 @@ func _desenhar_fonte(borda: Vector2) -> void:
 			var desloca := 2.0 if (k + int(_tempo * 3.0) + onda) % 2 == 0 else 0.0
 			pontos.append(centro + Vector2(-8.0 + k * 4.0, -4.0 + onda * 7.0 + desloca))
 		PixelArte.caminho(self, pontos, cor_agua.lightened(0.5))
-	_texto(centro + Vector2(-margem_lateral * 0.5, 30.0), _nome_fonte(), 11, cor_linha, margem_lateral, HORIZONTAL_ALIGNMENT_CENTER)
+	_texto(centro + Vector2(-margem_lateral * 0.5, 30.0), _nome_fonte(), 9, cor_linha, margem_lateral, HORIZONTAL_ALIGNMENT_CENTER)
 
 
 func _desenhar_raizes(borda: Vector2) -> void:
@@ -299,4 +299,4 @@ func _desenhar_raizes(borda: Vector2) -> void:
 	PixelArte.linha(self, centro, centro + Vector2(0.0, -16.0) * e, viva)
 	PixelArte.circulo(self, centro + Vector2(-5.0, -15.0) * e, 4.5 * e, viva)
 	PixelArte.circulo(self, centro + Vector2(5.0, -18.0) * e, 4.5 * e, viva)
-	_texto(centro + Vector2(-margem_lateral * 0.5, 30.0), nome_destino, 11, cor_linha, margem_lateral, HORIZONTAL_ALIGNMENT_CENTER)
+	_texto(centro + Vector2(-margem_lateral * 0.5, 30.0), nome_destino, 9, cor_linha, margem_lateral, HORIZONTAL_ALIGNMENT_CENTER)

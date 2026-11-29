@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/npc/npc.gd" id="s"]
-[ext_resource type="FontFile" path="res://assets/fonts/pixelify_sans.ttf" id="pixel"]
+[ext_resource type="FontFile" path="res://assets/fonts/silkscreen.ttf" id="silk"]
 
 [node name="NPC" type="Area2D"]
 script = ExtResource("s")
@@ -17,6 +17,6 @@ offset_left = -16.0
 offset_right = 16.0
 offset_top = -61.0
 theme_override_font_sizes/font_size = 12
-theme_override_fonts/font = ExtResource("pixel")
+theme_override_fonts/font = ExtResource("silk")
 theme_override_constants/outline_size = 3
 horizontal_alignment = 1

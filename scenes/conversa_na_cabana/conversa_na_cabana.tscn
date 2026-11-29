@@ -5,6 +5,8 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/avo.tres" id="avo"]
 [ext_resource type="Texture2D" path="res://assets/sprites/vila/casa_1_flores.png" id="casa"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/personagens/neto.tres" id="neto"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixelify_sans.ttf" id="pixel"]
+[ext_resource type="FontFile" path="res://assets/fonts/silkscreen.ttf" id="silk"]
 
 [sub_resource type="StyleBoxFlat" id="balao"]
 content_margin_left = 7.0
@@ -80,6 +82,7 @@ theme_override_styles/panel = SubResource("balao")
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 0.16, 0.11, 1)
+theme_override_fonts/font = ExtResource("pixel")
 theme_override_font_sizes/font_size = 11
 autowrap_mode = 3
 
@@ -95,7 +98,8 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 0
 theme_override_colors/font_color = Color(0.42, 0.34, 0.24, 1)
-theme_override_font_sizes/font_size = 7
-text = "▼"
+theme_override_fonts/font = ExtResource("silk")
+theme_override_font_sizes/font_size = 8
+text = "»"
 
 [editable path="Cenario"]

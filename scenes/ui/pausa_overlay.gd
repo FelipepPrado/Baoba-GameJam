@@ -31,7 +31,7 @@ func _ready() -> void:
 	add_child(centro)
 
 	var painel := PanelContainer.new()
-	painel.custom_minimum_size = Vector2(360, 0)
+	painel.custom_minimum_size = Vector2(390, 0)
 	var estilo := StyleBoxFlat.new()
 	estilo.bg_color = Color(0.11, 0.16, 0.14, 0.96)
 	estilo.border_color = Color(0.89, 0.77, 0.5, 0.9)
@@ -143,7 +143,11 @@ func fechar() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
+	if not visible:
+		return
+	var tecla := event as InputEventKey
+	var atalho_p := tecla != null and tecla.pressed and not tecla.echo and tecla.physical_keycode == KEY_P
+	if event.is_action_pressed("ui_cancel") or atalho_p:
 		get_viewport().set_input_as_handled()
 		fechar()
 
@@ -188,13 +192,13 @@ func _voltar_menu() -> void:
 func _rotulo(texto: String) -> Label:
 	var l := Label.new()
 	l.text = texto
-	l.add_theme_font_size_override("font_size", 12)
+	l.add_theme_font_size_override("font_size", 11)
 	return l
 
 
 func _botao(texto: String, acao: Callable) -> Button:
 	var b := Button.new()
 	b.text = texto
-	b.add_theme_font_size_override("font_size", 12)
+	b.add_theme_font_size_override("font_size", 11)
 	b.pressed.connect(acao)
 	return b

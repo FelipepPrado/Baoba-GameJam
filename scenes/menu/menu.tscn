@@ -38,13 +38,15 @@ theme_override_constants/separation = 10
 
 [node name="Titulo" type="Label" parent="Centro/Painel/Margem/Linhas"]
 theme_type_variation = &"Titulo"
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 22
 text = "À sombra da Grande Árvore"
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Subtitulo" type="Label" parent="Centro/Painel/Margem/Linhas"]
-theme_type_variation = &"Legenda"
+theme_type_variation = &"Narrativa"
+theme_override_colors/font_color = Color(0.9, 0.79, 0.57, 1)
+theme_override_font_sizes/font_size = 14
 text = "Avançar para o futuro sem arrancar a raiz"
 horizontal_alignment = 1
 autowrap_mode = 3
