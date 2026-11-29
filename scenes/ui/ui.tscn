@@ -33,8 +33,9 @@ border_width_bottom = 2
 border_color = Color(0.16, 0.11, 0.07, 1)
 
 [sub_resource type="Theme" id="tema_hud"]
-default_font = ExtResource("silk")
+default_font = ExtResource("pixel")
 Tecla/base_type = &"Label"
+Tecla/fonts/font = ExtResource("silk")
 Tecla/colors/font_color = Color(0.2, 0.14, 0.08, 1)
 Tecla/font_sizes/font_size = 10
 Tecla/styles/normal = SubResource("tecla")
@@ -202,7 +203,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.97, 0.95, 0.87, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.06, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 12
 
 [node name="MargemDialogo" type="VBoxContainer" parent="." unique_id=1113371452]
 anchors_preset = 7
@@ -245,8 +246,7 @@ autowrap_mode = 3
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.78, 0.45, 1)
-theme_override_fonts/font = ExtResource("silk")
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 11
 text = "Enter · Continuar  »"
 horizontal_alignment = 2
 

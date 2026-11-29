@@ -1,6 +1,7 @@
-[gd_scene format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
+[ext_resource type="Theme" path="res://scenes/ui/madeira.tres" id="madeira"]
 [ext_resource type="PackedScene" path="res://scenes/vila/paisagem.tscn" id="paisagem"]
 [ext_resource type="Script" path="res://scenes/creditos/creditos.gd" id="s"]
 
@@ -26,6 +27,7 @@ mouse_filter = 2
 
 [node name="Painel" type="PanelContainer" parent="Centro"]
 custom_minimum_size = Vector2(430, 0)
+theme = ExtResource("madeira")
 
 [node name="Margem" type="MarginContainer" parent="Centro/Painel"]
 theme_override_constants/margin_left = 26
@@ -36,14 +38,32 @@ theme_override_constants/margin_bottom = 18
 [node name="Linhas" type="VBoxContainer" parent="Centro/Painel/Margem"]
 theme_override_constants/separation = 10
 
-[node name="Titulo" type="Label" parent="Centro/Painel/Margem/Linhas"]
+[node name="Cabecalho" type="HBoxContainer" parent="Centro/Painel/Margem/Linhas"]
+theme_override_constants/separation = 8
+
+[node name="Voltar" type="Button" parent="Centro/Painel/Margem/Linhas/Cabecalho"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 30)
+text = "X"
+
+[node name="PlacaTitulo" type="PanelContainer" parent="Centro/Painel/Margem/Linhas/Cabecalho"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_type_variation = &"Placa"
+
+[node name="Titulo" type="Label" parent="Centro/Painel/Margem/Linhas/Cabecalho/PlacaTitulo"]
+layout_mode = 2
 theme_type_variation = &"Titulo"
 text = "Créditos"
 horizontal_alignment = 1
 
+[node name="Espaco" type="Control" parent="Centro/Painel/Margem/Linhas/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(30, 0)
+
 [node name="Jogo" type="Label" parent="Centro/Painel/Margem/Linhas"]
 theme_type_variation = &"Legenda"
-text = "À sombra da Grande Árvore"
+text = "Baobá"
 horizontal_alignment = 1
 
 [node name="Equipe" type="Label" parent="Centro/Painel/Margem/Linhas"]
@@ -59,7 +79,3 @@ theme_type_variation = &"Legenda"
 text = "Game jam de 24 horas  ·  Feito em Godot 4.7"
 horizontal_alignment = 1
 autowrap_mode = 3
-
-[node name="Voltar" type="Button" parent="Centro/Painel/Margem/Linhas"]
-unique_name_in_owner = true
-text = "Voltar"

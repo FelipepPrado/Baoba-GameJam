@@ -74,6 +74,8 @@ func _aplicar(imediato: bool) -> void:
 
 	for camada: CamadaDoCenario in get_tree().get_nodes_in_group(CamadaDoCenario.GRUPO):
 		var cor := fase.cor(camada.luz)
+		if noite and (camada.name == "Nuvens" or camada.name == "NuvensFrente"):
+			cor = Color(0.36, 0.42, 0.58, 0.45)
 		if imediato:
 			camada.modulate = cor
 		else:

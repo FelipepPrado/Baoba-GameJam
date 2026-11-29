@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://scenes/ui/aldeia.tres" id="tema"]
+[ext_resource type="Script" path="res://scenes/splash/splash.gd" id="s"]
+
+[node name="Splash" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("tema")
+texture_filter = 2
+script = ExtResource("s")
+
+[node name="Fundo" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.07, 0.06, 1)
+mouse_filter = 2
+
+[node name="Centro" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Conteudo" type="VBoxContainer" parent="Centro"]
+unique_name_in_owner = true
+theme_override_constants/separation = 10
+
+[node name="Logo" type="TextureRect" parent="Centro/Conteudo"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(128, 128)
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Centro/Conteudo"]
+unique_name_in_owner = true
+theme_type_variation = &"Titulo"
+text = "Game Jam Cuca"
+horizontal_alignment = 1
+
+[node name="Legenda" type="Label" parent="Centro/Conteudo"]
+unique_name_in_owner = true
+theme_type_variation = &"Legenda"
+text = "apresenta"
+horizontal_alignment = 1
