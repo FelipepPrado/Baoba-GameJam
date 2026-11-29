@@ -28,7 +28,6 @@
 
 [ext_resource type="Texture2D" path="res://assets/sprites/iscas/moita.png" id="isca_moita"]
 [ext_resource type="Texture2D" path="res://assets/sprites/iscas/vaso.png" id="isca_vaso"]
-[ext_resource type="Texture2D" path="res://assets/sprites/iscas/placa.png" id="isca_placa"]
 [ext_resource type="Texture2D" path="res://assets/sprites/iscas/carcaca.png" id="isca_carcaca"]
 [ext_resource type="Texture2D" path="res://assets/sprites/iscas/poste.png" id="isca_poste"]
 
@@ -172,28 +171,22 @@ scale = Vector2(1.2, 1.2)
 tipo = 0
 textura = ExtResource("isca_moita")
 
-[node name="Vestigio_placa" parent="." instance=ExtResource("isca")]
-position = Vector2(435, 275)
-scale = Vector2(1.2, 1.2)
-tipo = 3
-textura = ExtResource("isca_placa")
-
 [node name="Vestigio_carcaca" parent="." instance=ExtResource("isca")]
 position = Vector2(640, 275)
 scale = Vector2(1.2, 1.2)
-tipo = 4
+tipo = 3
 textura = ExtResource("isca_carcaca")
 
 [node name="Vestigio_poste" parent="." instance=ExtResource("isca")]
 position = Vector2(1045, 275)
 scale = Vector2(1.2, 1.2)
-tipo = 5
+tipo = 4
 textura = ExtResource("isca_poste")
 
 [node name="Vestigio_terminal" parent="." instance=ExtResource("isca")]
 position = Vector2(1420, 275)
 scale = Vector2(1.2, 1.2)
-tipo = 4
+tipo = 3
 textura = ExtResource("isca_carcaca")
 
 [node name="CicloDoCeu" type="Node" parent="."]

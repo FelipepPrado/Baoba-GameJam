@@ -4,6 +4,8 @@ extends CanvasLayer
 ## (resources/problemas/*.tres, grupo "Falas depois da escolha").
 const AGRADECIMENTO_PADRAO := "Olhe o que construímos juntos. Obrigado pela ajuda!"
 const PREFIXO_NETO := "Neto: "
+## Nome que aparece no balão e que afina a voz (efeitos_sonoros.gd); o prefixo acima só marca a linha.
+const NOME_NETO := "João"
 const PREFIXO_APARELHO := "Aparelho: "
 const PROBLEMAS: Array[String] = ["irrigacao", "adubo", "praga"]
 const MADEIRA := preload("res://scenes/ui/madeira.tres")
@@ -415,7 +417,7 @@ func _conselho_do_avo() -> String:
 ## Mostra uma fala no balão de diálogo. Linhas que começam com "Neto: " são do neto.
 func _mostrar_fala(linha: String) -> void:
 	if linha.begins_with(PREFIXO_NETO):
-		nome_falante.text = "Neto"
+		nome_falante.text = NOME_NETO
 		fala.text = linha.trim_prefix(PREFIXO_NETO)
 	elif linha.begins_with(PREFIXO_APARELHO):
 		nome_falante.text = "Aparelho"
@@ -510,8 +512,9 @@ func _tocar_cinematica(com_aparelho: bool) -> void:
 
 	# 1. Faixas de cinema entram e o HUD sai.
 	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(faixa_topo, "offset_bottom", altura_faixas, duracao_faixas)
-	tween.tween_property(faixa_base, "offset_top", -altura_faixas, duracao_faixas)
+	var altura := _altura_das_faixas()
+	tween.tween_property(faixa_topo, "offset_bottom", altura, duracao_faixas)
+	tween.tween_property(faixa_base, "offset_top", -altura, duracao_faixas)
 	tween.tween_property($Faixa, "modulate:a", 1.0 if _hud_na_conversa else 0.0, duracao_faixas)
 	if _cartao_objetivo:
 		tween.tween_property(_cartao_objetivo, "modulate:a", 0.0, duracao_faixas)
@@ -557,6 +560,10 @@ func _tocar_cinematica(com_aparelho: bool) -> void:
 		botao.disabled = false
 	if not botoes.is_empty():
 		(botoes[0] as Button).grab_focus()
+
+## As faixas de cinema crescem junto com a letra, para o texto do aparelho caber nelas.
+func _altura_das_faixas() -> float:
+	return maxf(altura_faixas, aparelho.get_combined_minimum_size().y + aparelho.offset_top * 2.0)
 
 func _ativar_aparelho(sequencia: int, solucoes: int) -> bool:
 	var largura := ($Cinematica as Control).size.x

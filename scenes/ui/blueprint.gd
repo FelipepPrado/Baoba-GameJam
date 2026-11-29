@@ -15,7 +15,11 @@ signal adiada
 @export var cor_linha := Color(0.55, 0.85, 1.0)
 @export var passo_grade := 12.0
 @export_group("Plantas")
+## Tamanho mínimo de cada planta; cresce sozinha quando a letra ou a descrição pedem mais espaço.
 @export var tamanho_planta := Vector2(178, 196)
+## Altura que o desenho da construção ocupa quando há espaço, e o mínimo quando falta.
+@export var altura_desenho := 92.0
+@export var altura_desenho_minima := 48.0
 @export var cor_desenho := Color(0.78, 0.93, 1.0, 0.95)
 @export var rotulos: PackedStringArray = ["PLANTA A", "PLANTA B", "PLANTA C"]
 @export_group("Ritmo")
@@ -33,6 +37,8 @@ var _plantas: HBoxContainer
 var _adiar: Button
 var _escolhendo := false
 var _abertura := 0
+## Altura da folha: o mínimo de `tamanho_folha`, ou mais quando o texto não cabe.
+var _altura_folha := 0.0
 ## Ordem embaralhada das opções por problema, mantida estável se o jogador escolher "Pensar depois".
 var _ordem_por_problema: Dictionary[String, Array] = {}
 
@@ -48,6 +54,7 @@ func _ready() -> void:
 	_titulo.theme_type_variation = &"Titulo"
 	_relato = _label(14, Color(0.9, 0.96, 1.0), true)
 	_relato.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_conteudo.add_child(_titulo)
 	_conteudo.add_child(_relato)
 	_plantas = HBoxContainer.new()
@@ -130,19 +137,50 @@ func _opcoes_embaralhadas(problema: ProblemaData) -> Array[OpcaoData]:
 
 
 func _folha() -> Rect2:
-	var espaco_extra := maxi(0, Opcoes.tamanho_da_letra(16) - 16) * 15.0
-	var tamanho := (tamanho_folha + Vector2(0, espaco_extra)).min(size - Vector2(24, 24))
+	var altura := maxf(tamanho_folha.y, _altura_folha)
+	var tamanho := Vector2(tamanho_folha.x, altura).min(size - Vector2(24, 24))
 	return Rect2((size - tamanho) * 0.5, tamanho)
+
+
+## Mede os textos com a letra de agora e dimensiona a folha e as plantas pelo conteúdo.
+## Letra grande ou descrição longa aumentam a folha (até o limite da tela) em vez de vazar.
+func _medir() -> void:
+	var margem := 28.0
+	var largura := minf(tamanho_folha.x, size.x - 24.0) - margem
+	_titulo.custom_minimum_size.y = FolhaBlueprint.altura_do_texto(_titulo, largura)
+	_relato.custom_minimum_size.y = FolhaBlueprint.altura_do_texto(_relato, largura)
+	var separacao := float(_conteudo.get_theme_constant(&"separation"))
+	var fixo := _titulo.custom_minimum_size.y + _relato.custom_minimum_size.y \
+			+ _adiar.get_combined_minimum_size().y + separacao * 3.0
+	# Cada planta: margens da coluna, título, desenho e descrição. Todas ficam da altura da maior.
+	var texto_maximo := 0.0
+	for cartao in _plantas.get_children():
+		var titulo: Label = cartao.get_meta(&"titulo")
+		var descricao: Label = cartao.get_meta(&"descricao")
+		var largura_planta: float = (cartao as Button).custom_minimum_size.x - 20.0
+		var gasto := FolhaBlueprint.altura_do_texto(titulo, largura_planta) \
+				+ FolhaBlueprint.altura_do_texto(descricao, largura_planta)
+		texto_maximo = maxf(texto_maximo, gasto)
+	var reserva := 16.0 + 6.0 * 2.0 + texto_maximo
+	var ideal := maxf(tamanho_planta.y, reserva + altura_desenho)
+	var minima := reserva + altura_desenho_minima
+	var disponivel := size.y - 24.0 - margem - fixo
+	var altura_planta := clampf(ideal, minima, maxf(minima, disponivel))
+	for cartao in _plantas.get_children():
+		(cartao as Button).custom_minimum_size.y = altura_planta
+	_altura_folha = fixo + altura_planta + margem
 
 
 func _posicionar() -> void:
 	if not _conteudo:
 		return
+	_medir()
 	var folha := _folha().grow(-14.0)
 	_conteudo.position = folha.position
 	# Volta ao tamanho da folha; o container nunca encolhe sozinho.
 	_conteudo.size = Vector2.ZERO
 	_conteudo.size = folha.size
+	queue_redraw()
 
 
 func _draw() -> void:
@@ -152,8 +190,7 @@ func _draw() -> void:
 
 func _planta(opcao: OpcaoData, rotulo: String) -> Button:
 	var cartao := Button.new()
-	var espaco_extra := maxi(0, Opcoes.tamanho_da_letra(14) - 14) * 8.0
-	cartao.custom_minimum_size = tamanho_planta + Vector2(0, espaco_extra)
+	cartao.custom_minimum_size = tamanho_planta
 	cartao.add_theme_stylebox_override("normal", _estilo(Color(cor_linha, 0.45), 0.0))
 	cartao.add_theme_stylebox_override("hover", _estilo(cor_linha, 0.08))
 	cartao.add_theme_stylebox_override("focus", _estilo(Color(1.0, 0.86, 0.5), 0.1))
@@ -176,14 +213,16 @@ func _planta(opcao: OpcaoData, rotulo: String) -> Button:
 	var titulo := _label(10, cor_linha)
 	titulo.theme_type_variation = &"Titulo"
 	titulo.text = rotulo
+	titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	coluna.add_child(titulo)
 	var desenho := TextureRect.new()
 	desenho.texture = opcao.construcao
 	desenho.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	desenho.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	desenho.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	# Reserva mais espaço para a descrição quando a fonte aumenta.
-	desenho.custom_minimum_size = Vector2(0, 92.0 - espaco_extra * 0.4)
+	# Ocupa o que sobra da planta; _medir reserva o resto para os textos.
+	desenho.custom_minimum_size = Vector2(0, altura_desenho_minima)
+	desenho.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	desenho.material = _material_desenho()
 	desenho.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	coluna.add_child(desenho)
@@ -192,6 +231,8 @@ func _planta(opcao: OpcaoData, rotulo: String) -> Button:
 	descricao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	descricao.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	coluna.add_child(descricao)
+	cartao.set_meta(&"titulo", titulo)
+	cartao.set_meta(&"descricao", descricao)
 	return cartao
 
 

@@ -9,7 +9,7 @@ Termos do jogo e como aparecem no código. Use estes nomes de forma consistente.
 | Velho mundo | A sociedade tecnológica que colapsou | — |
 | Aldeia / Vila | A comunidade que se reconstrói; o mapa jogável | `Vila.tscn` |
 | Grande Árvore | Árvore centenária no meio da vila; sua copa cobre a vila inteira | `GrandeArvore`, `Copa`, `Tronco` |
-| Menino / Neto | O personagem controlado pelo jogador | `Player` |
+| Menino / Neto (João) | O personagem controlado pelo jogador; o nome dele nos balões é João | `Player` |
 | Avô | Xamã doente que viveu o velho mundo; aparece só no início e no final | `Intro.tscn`, `Final.tscn` |
 | NPC | Morador com um problema; relata o problema, dá dicas e comenta o resultado | `NPC`, `NPC_Irrigacao`… |
 | Aparelho auricular | Dispositivo azul vibrante herdado do avô; mostra as 3 opções | `DecisionOverlay` |

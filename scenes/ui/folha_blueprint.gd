@@ -63,3 +63,17 @@ static func cantoneiras(tela: CanvasItem, papel: Rect2, cor: Color, braco := 14.
 static func contornar(label: Label) -> void:
 	label.add_theme_color_override("font_outline_color", Color(0.02, 0.08, 0.16, 0.9))
 	label.add_theme_constant_override("outline_size", 4)
+
+## Altura que o texto de um Label ocupa na largura dada, com a fonte e o tamanho de letra de agora.
+## Serve para dimensionar a folha pelo conteúdo: o Label com quebra de linha só sabe a altura
+## depois de ter largura, e a folha precisa dela antes de se posicionar.
+static func altura_do_texto(label: Label, largura: float) -> float:
+	var fonte := label.get_theme_font(&"font")
+	var tamanho := label.get_theme_font_size(&"font_size")
+	var linha := fonte.get_height(tamanho)
+	if label.text.is_empty() or largura <= 0.0:
+		return linha
+	var quebra := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
+	var altura := fonte.get_multiline_string_size(label.text, label.horizontal_alignment, largura, tamanho, -1, quebra).y
+	var linhas := maxi(1, roundi(altura / linha))
+	return altura + float(label.get_theme_constant(&"line_spacing") * linhas)

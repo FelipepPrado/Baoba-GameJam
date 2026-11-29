@@ -10,6 +10,8 @@ extends Node2D
 signal _avancou
 
 const PREFIXO_NETO := "Neto: "
+## Nome que aparece no balão e que afina a voz (efeitos_sonoros.gd); o prefixo acima só marca a linha.
+const NOME_NETO := "João"
 const TEMA_UI := preload("res://scenes/ui/aldeia.tres")
 const MADEIRA := preload("res://scenes/ui/madeira.tres")
 const TEXTO_PULAR := "Pular »"
@@ -146,7 +148,7 @@ func _dizer(linha: String) -> void:
 	_nome_falante = "Avô"
 	if linha.begins_with(PREFIXO_NETO):
 		falante = neto
-		_nome_falante = "Neto"
+		_nome_falante = NOME_NETO
 		linha = linha.trim_prefix(PREFIXO_NETO)
 	var lento := false
 	if linha.begins_with("(") and linha.find(")") != -1:
