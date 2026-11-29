@@ -5,17 +5,17 @@ extends RefCounted
 ## Fica separado do progresso: "Novo jogo" não apaga estas opções.
 ## Não é autoload: o menu inicial chama Opcoes.iniciar(get_tree()) uma vez, ao abrir o jogo.
 
-enum Comandos { SETAS_E_WASD, SO_SETAS, SO_WASD }
+enum Comandos { SETAS, WASD }
 enum Letra { PEQUENA, MEDIA, GRANDE, MUITO_GRANDE }
 
 const ARQUIVO := "user://configuracoes.cfg"
 const META_FONTE_BASE := &"fonte_base"
-const NOMES_COMANDOS: Array[String] = ["Setas e WASD", "Só setas", "Só WASD"]
+const NOMES_COMANDOS: Array[String] = ["Setas", "A / D"]
 const NOMES_LETRA: Array[String] = ["Pequena", "Média", "Grande", "Muito grande"]
 ## Quanto cada tamanho multiplica as fontes do jogo. Calibre aqui.
 const ESCALA_LETRA: Array[float] = [0.85, 1.0, 1.3, 1.5]
 
-static var comandos: Comandos = Comandos.SETAS_E_WASD
+static var comandos: Comandos = Comandos.SETAS
 static var letra: Letra = Letra.MEDIA
 static var volume := 1.0
 static var mudo := false
@@ -32,10 +32,10 @@ static func iniciar(arvore: SceneTree) -> void:
 	_escalar_fontes(arvore.root)
 
 static func usa_setas() -> bool:
-	return comandos != Comandos.SO_WASD
+	return comandos == Comandos.SETAS
 
 static func usa_wasd() -> bool:
-	return comandos != Comandos.SO_SETAS
+	return comandos == Comandos.WASD
 
 static func definir_comandos(valor: Comandos) -> void:
 	comandos = valor
@@ -96,7 +96,7 @@ static func _carregar() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(ARQUIVO) != OK:
 		return
-	comandos = clampi(cfg.get_value("jogo", "comandos", Comandos.SETAS_E_WASD), 0, Comandos.size() - 1) as Comandos
+	comandos = clampi(cfg.get_value("jogo", "comandos", Comandos.SETAS), 0, Comandos.size() - 1) as Comandos
 	letra = clampi(cfg.get_value("jogo", "letra", Letra.MEDIA), 0, Letra.size() - 1) as Letra
 	volume = clampf(cfg.get_value("som", "volume", 1.0), 0.0, 1.0)
 	mudo = cfg.get_value("som", "mudo", false)
