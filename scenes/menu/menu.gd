@@ -33,6 +33,8 @@ var _abrindo := false
 var _veu_normal := 0.0
 var _tween: Tween
 
+var _botao_focado: Button
+
 func _ready() -> void:
 	## Primeira cena do jogo: carrega as opções salvas (som, letra) antes de qualquer tela.
 	Opcoes.iniciar(get_tree())
@@ -47,12 +49,19 @@ func _ready() -> void:
 	for botao: Button in %Botoes.get_children():
 		## Mouse e teclado mostram o mesmo destaque: passar o mouse já dá o foco.
 		botao.mouse_entered.connect(botao.grab_focus)
+		botao.focus_entered.connect(_trocar_botao.bind(botao))
 	_veu_normal = %Veu.color.a
 	if _abertura_tocada:
 		%Jogar.grab_focus()
 		return
 	_abertura_tocada = true
 	_tocar_abertura()
+
+## Tic leve ao passar de um botão do menu para outro. O primeiro foco, ao abrir, fica mudo.
+func _trocar_botao(botao: Button) -> void:
+	if _botao_focado and _botao_focado != botao:
+		get_tree().call_group("sfx", "tocar_foco")
+	_botao_focado = botao
 
 func _tocar_abertura() -> void:
 	_abrindo = true
