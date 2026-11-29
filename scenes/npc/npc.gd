@@ -54,6 +54,10 @@ func _on_nova_busca(_p: ProblemaData, _o: OpcaoData) -> void:
 	_atualizar_status()
 
 func _atualizar_status() -> void:
+	# O avô (sem opções) não pede obra nem dá pista: sem indicador.
+	if problema.opcoes.is_empty():
+		status.hide()
+		return
 	match GameState.etapa:
 		GameState.Etapa.LIVRE:
 			if not GameState.resolvidos.has(problema.id):

@@ -8,6 +8,10 @@ var proximo: Morador
 var interlocutor: Morador
 var moradores: Array[Node]
 @onready var player: Neto = $Player
+## O avô conversa, mas não pede obra: fica fora do grupo "moradores".
+@onready var avo: Morador = $Avo
+## O avô puxa a primeira conversa uma vez por jogo aberto.
+static var avo_apresentou := false
 
 func _ready() -> void:
 	EfeitosSonoros.garantir(get_tree())
@@ -27,11 +31,15 @@ func _ready() -> void:
 	Events.conversa_terminada.connect(_soltar_interlocutor)
 	Events.construcao_concluida.connect(_concluir)
 	GameState.salvar()
+	# Primeira conversa obrigatória: no começo da partida o avô dá a iniciativa.
+	if not avo_apresentou and GameState.resolvidos.is_empty() and GameState.etapa == GameState.Etapa.LIVRE:
+		avo_apresentou = true
+		_iniciar_conversa.call_deferred(avo)
 
 func _physics_process(_delta: float) -> void:
 	var perto: Morador = null
 	var menor_dist := alcance_conversa + 1.0
-	for morador: Morador in moradores:
+	for morador: Morador in moradores + [avo]:
 		var dist := absf(player.position.x - morador.position.x)
 		if dist <= alcance_conversa and dist < menor_dist:
 			menor_dist = dist
@@ -59,7 +67,7 @@ func _iniciar_conversa(morador: Morador) -> void:
 	interlocutor = morador
 	await player.aproximar_para_conversa(morador.position.x)
 	Events.conversa_iniciada.emit(morador.problema)
-	if GameState.etapa == GameState.Etapa.BUSCANDO:
+	if GameState.etapa == GameState.Etapa.BUSCANDO and morador != avo:
 		Events.dica_pedida.emit(morador.dica(GameState.escolhida), morador.pista(GameState.escolhida))
 
 func _escolher(opcao: OpcaoData) -> void:
